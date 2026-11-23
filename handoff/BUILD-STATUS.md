@@ -90,6 +90,7 @@ The design already marks `advent-product-videos` and `advent-note-faq` as custom
 - **Collections updated:** template assignments on Preorders, New to Preorder, Coming Soon, Just Arrived, Roleplaying, Accessories; descriptions on Board Games, Preorders, Roleplaying, Accessories from the design.
 - **Metafield definitions added:** collection `advent.seo_heading`, `advent.seo_text`. Board Games has sample copy.
 - **Files:** 16 design images uploaded.
+- **Google Tag Manager (24 November 2026, on the live theme):** container `GTM-TCCNXF3M`. The head snippet is in Theme settings > Custom HTML > HTML for `<head>` tag (Enterprise's native field). The `<noscript>` iframe sits straight after `<body>` in `layout/theme.liquid`, which is an Enterprise file, so it's not in this repo; re-add it after any Enterprise update. Checkout and thank-you pages aren't covered: they need a custom pixel under Settings > Customer events.
 
 ## Needs real data before it can be checked
 - RPG and accessory fields (`rpg.*`, `advent.sleeve_size`, `pack_quantity`, `finish`, `related_game_names`): stats strip, card lines, RPG and sleeve filters and rows.
