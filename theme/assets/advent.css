@@ -1632,3 +1632,14 @@ body .product-info .product-info__block.product-price { border-top: 1px solid va
   .advent-wl__actions .btn { flex: 1 1 auto; }
   .advent-wl__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
 }
+
+/* ---------- Collection grid promo: Preorders icon (1 Dec 2026) ---------- */
+/* Matches the cart drawer promo (PATCH 38): with no image picked on the "New to preorder" card promotion, it shows the Preorders menu icon on the sky tint instead of a box shot that goes out of date. Picking an image in the theme editor brings back the box shot and the yellow. */
+.card--promo:not(:has(.card--promo__media)) { background: var(--ag-sky-tint); }
+.card--promo:not(:has(.card--promo__media))::before {
+  content: '';
+  flex: 1 1 auto;
+  min-height: 160px;
+  margin: 24px 24px 0;
+  background: url('ag-preorders.svg') center / 120px 120px no-repeat;
+}

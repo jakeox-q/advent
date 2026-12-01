@@ -50,12 +50,11 @@
             "view": "grid",
             "hide_on_filter": true,
             "color_scheme": "none",
-            "image": "shopify://shop_images/euphoria-cutout.png",
             "image_ratio": "natural",
             "link_url": "shopify://collections/new-to-preorder",
             "title": "New to preorder",
             "content": "<p>This month</p>",
-            "button_label": "Reserve yours",
+            "button_label": "Explore pre-order games",
             "button_style": "link",
             "button_bottom_align": true
           }
