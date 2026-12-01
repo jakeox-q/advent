@@ -76,3 +76,14 @@
 - Problem 2: even with the right names, a rate is either metro-only or non-metro-only, so pickup and Order additions would need duplicate rates to show everywhere.
 - Shipping settings also flag Flow as incompatible with Markets and Starshipit as possibly needing updated data access (Starshipit's checkout rates are off, so no effect at checkout).
 - The $10 Sydney Metro rate stays Inactive. Everyone currently gets $15 Standard (free from $300), pickup and Order additions.
+
+## 2 December 2026: $10 metro rate live with ShipTuner
+- Installed **ShipTuner - Ship by Postcode** (SHOP IT, Lindfield NSW), Standard plan US$4.99 every 30 days, 7-day free trial ending 9 December. Built for Shopify Markets and reads the store's real rate names.
+- Regions (ShipTuner > Country/Regions > Australia): custom coverage "Sydney Metro, Gosford & Wollongong" = 1000-1935, 2000-2263, 2500-2532, 2555-2574, 2740-2786, 2890-2897. Fallback coverage "Rest of Australia" = everything else.
+- Rule (ShipTuner > Rules > Australia, Active): metro shows Local pickup, Order additions and Sydney Metro ($10); rest of Australia shows Local pickup, Order additions and Standard shipping ($15). Same options in both price ranges (0 to $100, above $100). Free shipping from $300 stays on the Shopify rates themselves.
+- Gotchas: the first range's $100 maximum must be typed in (the grey 100.00 is only a placeholder), or the rule silently doesn't save. App Status must be On (ShipTuner > Settings: "Enable shipping rules"). If none of the selected rates apply to a shipment, Shopify's original rates show.
+- "Sydney Metro, Gosford & Wollongong" ($10, free from $300) set to **Active** in Markets > Australia > Shipping.
+- Checkout tests (Wingspan, no order placed): 2000, 2010, 2263, 2500 (Wollongong), 2250 (Gosford) show $10 + pickup + additions only; 2264, 2800 (Orange), 3000 (Melbourne, VIC) show $15 + pickup + additions only; 2 x Wingspan ($187.90) at 2000 also correct.
+- Edge case: a mismatched address (postcode 3000 with state NSW) showed both $10 and $15. Real Melbourne addresses with VIC are correct.
+- Removed the old "Postcode Shipping Rules" app (uninstalled within its trial, so no charge). 2000 and 3000 rechecked afterwards and still correct.
+- Dean: ShipTuner bills US$4.99 a month from 9 December unless uninstalled.
