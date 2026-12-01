@@ -1,0 +1,285 @@
+{%- comment -%}
+  Advent: product structured data (JSON-LD). Replaces Shopify's product | structured_data (PATCH 35).
+  Keeps everything the built-in filter output and adds:
+  - availability from Advent's stock state (preorders say PreOrder; in stock and supplier stock say InStock; never BackOrder)
+  - RRP as the strikethrough price
+  - game details from the BGG fields, typed as a schema.org Game for board games
+  - the BGG / RPGGeek page as sameAs, videos, expansions, "Made for" and base game links
+  The BGG rating is a labelled property only, never aggregateRating: Google only allows ratings from the store's own customers.
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign bgg = product.metafields.bgg
+  assign adv = product.metafields.advent
+  assign rpg = product.metafields.rpg
+  assign shop_url = request.origin
+  assign product_url = shop_url | append: product.url
+  assign state = adv.availability_state.value
+
+  assign is_preorder = false
+  if state == 'preorder' or product.tags contains 'preorder' or product.template_suffix contains 'preorder'
+    assign is_preorder = true
+  endif
+
+  if v.available
+    # Anything buyable that isn't a preorder (including supplier stock) is InStock; items that can't be bought (including 'ordered') are OutOfStock. Never BackOrder.
+    if is_preorder
+      assign availability = 'https://schema.org/PreOrder'
+    else
+      assign availability = 'https://schema.org/InStock'
+    endif
+  else
+    assign availability = 'https://schema.org/OutOfStock'
+  endif
+
+  assign price = v.price | divided_by: 100.0
+  assign rrp_amount = blank
+  if adv.rrp.value != blank
+    assign rrp_cents = adv.rrp.value | money_without_currency | remove: ',' | times: 100 | round
+    if rrp_cents > v.price
+      assign rrp_amount = rrp_cents | divided_by: 100.0
+    endif
+  endif
+
+  assign gtin = blank
+  if v.barcode != blank
+    assign digits_only = v.barcode | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
+    assign bl = v.barcode | size
+    if digits_only == '' and bl >= 8 and bl <= 14
+      assign gtin = v.barcode
+    endif
+  endif
+
+  assign is_game = false
+  if bgg.id.value != blank and product.type != 'RPG' and product.type != 'Accessory' and product.type != 'Sleeves'
+    assign is_game = true
+  endif
+
+  assign same_as = blank
+  if bgg.id.value != blank
+    if bgg.is_expansion.value == true
+      assign same_as = 'https://boardgamegeek.com/boardgameexpansion/' | append: bgg.id.value
+    else
+      assign same_as = 'https://boardgamegeek.com/boardgame/' | append: bgg.id.value
+    endif
+  elsif rpg.rpggeek_id.value != blank
+    assign same_as = 'https://rpggeek.com/rpgitem/' | append: rpg.rpggeek_id.value
+  endif
+
+  assign geek = 'BoardGameGeek'
+  if product.type == 'RPG'
+    assign geek = 'RPGGeek'
+  endif
+
+  assign category = product.type
+  if bgg.type.value != blank
+    assign category = category | append: ' > ' | append: bgg.type.value.first
+  endif
+
+  # Space out block tags before stripping, so paragraphs and line breaks don't run words together; split/join collapses the whitespace.
+  assign description = product.description | replace: '</p>', ' ' | replace: '<br', ' <br' | replace: '</li>', ' ' | replace: '</div>', ' ' | replace: '</h', ' </h' | strip_html | split: ' ' | join: ' '
+  if description == blank
+    assign description = product.metafields.custom.game_summary.value | default: product.title
+  endif
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": {% if is_game %}["Product", "Game"]{% else %}"Product"{% endif %},
+  "@id": {{ product_url | append: '#product' | json }},
+  "url": {{ product_url | json }},
+  "name": {{ product.title | json }},
+  "description": {{ description | json }}
+  {%- if product.metafields.custom.game_summary.value != blank -%},
+  "disambiguatingDescription": {{ product.metafields.custom.game_summary.value | json }}
+  {%- endif -%}
+  {%- if product.images.size > 0 -%},
+  "image": [
+    {%- for image in product.images limit: 8 -%}
+      {{ image | image_url: width: 1920 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+  {%- endif -%}
+  {%- if product.vendor != blank and product.vendor != 'Others' -%},
+  "brand": { "@type": "Brand", "name": {{ product.vendor | json }} }
+  {%- endif -%}
+  {%- if category != blank -%},
+  "category": {{ category | json }}
+  {%- endif -%}
+  {%- if v.sku != blank -%},
+  "sku": {{ v.sku | json }}
+  {%- endif -%}
+  {%- if gtin != blank -%},
+  "gtin": {{ gtin | json }}
+  {%- endif -%}
+  {%- if same_as != blank -%},
+  "sameAs": {{ same_as | json }}
+  {%- endif -%}
+  {%- if is_game -%}
+    {%- if bgg.min_players.value != blank or bgg.max_players.value != blank -%},
+  "numberOfPlayers": { "@type": "QuantitativeValue"{% if bgg.min_players.value != blank %}, "minValue": {{ bgg.min_players.value }}{% endif %}{% if bgg.max_players.value != blank %}, "maxValue": {{ bgg.max_players.value }}{% endif %} }
+    {%- endif -%}
+    {%- if bgg.min_age.value != blank -%},
+  "typicalAgeRange": {{ bgg.min_age.value | append: '-' | json }}
+    {%- endif -%}
+    {%- if bgg.year_published.value != blank -%},
+  "datePublished": {{ bgg.year_published.value | append: '' | json }}
+    {%- endif -%}
+    {%- if bgg.designers.value != blank -%},
+  "author": [
+    {%- for d in bgg.designers.value -%}
+      { "@type": "Person", "name": {{ d.name | json }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+    {%- endif -%}
+    {%- if bgg.categories.value != blank -%},
+  "genre": [
+    {%- for c in bgg.categories.value -%}{{ c.name | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+  ]
+    {%- endif -%}
+    {%- if bgg.mechanics.value != blank -%},
+  "keywords": {% capture kw %}{% for m in bgg.mechanics.value %}{{ m.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}{{ kw | json }}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if bgg.min_age.value != blank -%},
+  "audience": { "@type": "PeopleAudience", "suggestedMinAge": {{ bgg.min_age.value }} }
+  {%- endif -%}
+  {%- assign wins = '' -%}
+  {%- for h in bgg.honors.value -%}
+    {%- if h contains 'Winner' or h contains "Tric Trac d'Or" -%}
+      {%- assign wins = wins | append: h | append: '||' -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign wins = wins | split: '||' -%}
+  {%- if wins.size > 0 -%},
+  "award": [
+    {%- for w in wins limit: 10 -%}{{ w | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+  ]
+  {%- endif -%},
+  "additionalProperty": [
+    {%- capture props -%}
+      {%- if bgg.min_players.value != blank and bgg.max_players.value != blank -%}
+        {%- if bgg.min_players.value == bgg.max_players.value -%}{%- assign pl = bgg.min_players.value | append: '' -%}{%- else -%}{%- assign pl = bgg.min_players.value | append: '-' | append: bgg.max_players.value -%}{%- endif -%}
+        { "@type": "PropertyValue", "name": "Players", "value": {{ pl | json }}, "minValue": {{ bgg.min_players.value }}, "maxValue": {{ bgg.max_players.value }} }|~|
+      {%- endif -%}
+      {%- if bgg.min_playtime.value != blank or bgg.max_playtime.value != blank -%}
+        {%- assign t1 = bgg.min_playtime.value | default: bgg.max_playtime.value -%}
+        {%- assign t2 = bgg.max_playtime.value | default: bgg.min_playtime.value -%}
+        {%- if t1 == t2 -%}{%- assign pt = t1 | append: ' minutes' -%}{%- else -%}{%- assign pt = t1 | append: '-' | append: t2 | append: ' minutes' -%}{%- endif -%}
+        { "@type": "PropertyValue", "name": "Play time", "value": {{ pt | json }}, "minValue": {{ t1 }}, "maxValue": {{ t2 }}, "unitCode": "MIN", "unitText": "minutes" }|~|
+      {%- endif -%}
+      {%- if bgg.min_age.value != blank -%}
+        { "@type": "PropertyValue", "name": "Minimum age", "value": {{ bgg.min_age.value }} }|~|
+      {%- endif -%}
+      {%- if bgg.weight.value != blank -%}
+        { "@type": "PropertyValue", "name": "Complexity (BoardGameGeek weight)", "value": {{ bgg.weight.value }}, "minValue": 1, "maxValue": 5 }|~|
+      {%- endif -%}
+      {%- if bgg.rank.value != blank -%}
+        { "@type": "PropertyValue", "name": {{ geek | append: ' rank' | json }}, "value": {{ bgg.rank.value }} }|~|
+      {%- endif -%}
+      {%- if bgg.rating.value != blank -%}
+        { "@type": "PropertyValue", "name": {{ geek | append: ' rating' | json }}, "value": {{ bgg.rating.value }}, "maxValue": 10{% if bgg.num_ratings.value != blank %}, "description": {{ bgg.num_ratings.value | append: ' ratings on ' | append: geek | json }}{% endif %} }|~|
+      {%- endif -%}
+      {%- if bgg.year_published.value != blank -%}
+        { "@type": "PropertyValue", "name": "Year published", "value": {{ bgg.year_published.value }} }|~|
+      {%- endif -%}
+      {%- if bgg.designers.value != blank -%}
+        {%- capture names -%}{% for x in bgg.designers.value %}{{ x.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
+        { "@type": "PropertyValue", "name": "Designer", "value": {{ names | json }} }|~|
+      {%- endif -%}
+      {%- if bgg.artists.value != blank -%}
+        {%- capture names -%}{% for x in bgg.artists.value %}{{ x.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
+        { "@type": "PropertyValue", "name": "Artist", "value": {{ names | json }} }|~|
+      {%- endif -%}
+      {%- if bgg.mechanics.value != blank -%}
+        {%- capture names -%}{% for x in bgg.mechanics.value %}{{ x.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
+        { "@type": "PropertyValue", "name": "Mechanics", "value": {{ names | json }} }|~|
+      {%- endif -%}
+      {%- if bgg.is_expansion.value == true -%}
+        { "@type": "PropertyValue", "name": "Expansion", "value": {% if bgg.expands.value != blank %}{{ 'Requires ' | append: bgg.expands.value.title | json }}{% else %}"Yes"{% endif %} }|~|
+      {%- endif -%}
+      {%- if rpg.system.value != blank -%}
+        { "@type": "PropertyValue", "name": "RPG system", "value": {{ rpg.system.value.name | json }} }|~|
+      {%- endif -%}
+      {%- if rpg.genre.value != blank -%}
+        { "@type": "PropertyValue", "name": "RPG genre", "value": {{ rpg.genre.value | join: ', ' | json }} }|~|
+      {%- endif -%}
+      {%- if rpg.product_kind.value != blank -%}
+        { "@type": "PropertyValue", "name": "RPG product type", "value": {{ rpg.product_kind.value | join: ', ' | json }} }|~|
+      {%- endif -%}
+      {%- if rpg.setting.value != blank -%}
+        { "@type": "PropertyValue", "name": "RPG setting", "value": {{ rpg.setting.value | json }} }|~|
+      {%- endif -%}
+      {%- if adv.sleeve_size.value != blank -%}
+        { "@type": "PropertyValue", "name": "Sleeve size", "value": {{ adv.sleeve_size.value | json }}, "unitCode": "MMT" }|~|
+      {%- endif -%}
+      {%- if adv.pack_quantity.value != blank -%}
+        { "@type": "PropertyValue", "name": "Pack quantity", "value": {{ adv.pack_quantity.value }} }|~|
+      {%- endif -%}
+      {%- if adv.finish.value != blank -%}
+        { "@type": "PropertyValue", "name": "Finish", "value": {{ adv.finish.value | json }} }|~|
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- assign prop_list = props | strip | split: '|~|' -%}
+    {%- for p in prop_list -%}{%- assign pp = p | strip -%}{%- if pp != blank -%}{% unless forloop.first %},{% endunless %}{{ pp }}{%- endif -%}{%- endfor -%}
+  ]
+  {%- capture parent_items -%}
+    {%- if bgg.expands.value != blank -%}
+      { "@type": "Product", "name": {{ bgg.expands.value.title | json }}, "url": {{ shop_url | append: bgg.expands.value.url | json }} }|~|
+    {%- endif -%}
+    {%- for rp in adv.related_game.value limit: 10 -%}
+      {%- if bgg.expands.value == blank or rp.id != bgg.expands.value.id -%}
+      { "@type": "Product", "name": {{ rp.title | json }}, "url": {{ shop_url | append: rp.url | json }} }|~|
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign parent_list = parent_items | strip | split: '|~|' -%}
+  {%- if parent_list.size > 0 -%},
+  "isAccessoryOrSparePartFor": [
+    {%- for x in parent_list -%}{% unless forloop.first %},{% endunless %}{{ x | strip }}{%- endfor -%}
+  ]
+  {%- endif -%}
+  {%- if adv.expansions.value != blank -%},
+  "isRelatedTo": [
+    {%- for rp in adv.expansions.value limit: 10 -%}
+      { "@type": "Product", "name": {{ rp.title | json }}, "url": {{ shop_url | append: rp.url | json }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+  {%- endif -%}
+  {%- assign vids = '' -%}
+  {%- for vid in bgg.videos.value -%}
+    {%- if vid.url contains 'youtube.com/watch?v=' and vid.date != blank and vid.title != blank -%}
+      {%- assign vid_id = vid.url | split: 'v=' | last | split: '&' | first -%}
+      {%- capture one_vid -%}{ "@type": "VideoObject", "name": {{ vid.title | json }}, "description": {{ vid.title | json }}, "uploadDate": {{ vid.date | json }}, "thumbnailUrl": {{ 'https://i.ytimg.com/vi/' | append: vid_id | append: '/hqdefault.jpg' | json }}, "embedUrl": {{ 'https://www.youtube.com/embed/' | append: vid_id | json }}, "contentUrl": {{ vid.url | json }} }{%- endcapture -%}
+      {%- assign vids = vids | append: one_vid | append: '|~|' -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign vid_list = vids | split: '|~|' -%}
+  {%- if vid_list.size > 0 -%},
+  "subjectOf": [
+    {%- for x in vid_list limit: 5 -%}{{ x }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+  ]
+  {%- endif -%},
+  "offers": {
+    "@type": "Offer",
+    "@id": {{ product_url | append: '?variant=' | append: v.id | append: '#offer' | json }},
+    "url": {{ product_url | append: '?variant=' | append: v.id | json }},
+    "price": {{ price | json }},
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "availability": {{ availability | json }},
+    "itemCondition": "https://schema.org/NewCondition"
+    {%- if is_preorder and adv.release_date.value != blank -%},
+    "availabilityStarts": {{ adv.release_date.value | date: '%Y-%m-%d' | json }}
+    {%- endif -%}
+    {%- if rrp_amount != blank -%},
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "priceType": "https://schema.org/StrikethroughPrice",
+      "price": {{ rrp_amount | json }},
+      "priceCurrency": {{ cart.currency.iso_code | json }}
+    }
+    {%- endif -%},
+    "seller": { "@id": {{ shop_url | append: '/#organization' | json }} }
+  }
+}
+</script>

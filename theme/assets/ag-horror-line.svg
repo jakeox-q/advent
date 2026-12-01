@@ -1,0 +1,23 @@
+<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<g>
+<g>
+<mask id="ag-horror-line-mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+</g>
+</mask>
+<g mask="url(#ag-horror-line-mask0_0_1)">
+<g>
+<path d="M13.5 42.75V22.5C13.5 14.25 18.75 9 25.5 9C32.25 9 37.5 14.25 37.5 22.5V42.75L33.525 39.375L29.475 42.75L25.5 39.375L21.525 42.75L17.475 39.375L13.5 42.75Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M21 25.1998C22.0355 25.1998 22.875 23.991 22.875 22.4998C22.875 21.0086 22.0355 19.7998 21 19.7998C19.9645 19.7998 19.125 21.0086 19.125 22.4998C19.125 23.991 19.9645 25.1998 21 25.1998Z" fill="currentColor"/>
+<path d="M30 25.1998C31.0355 25.1998 31.875 23.991 31.875 22.4998C31.875 21.0086 31.0355 19.7998 30 19.7998C28.9645 19.7998 28.125 21.0086 28.125 22.4998C28.125 23.991 28.9645 25.1998 30 25.1998Z" fill="currentColor"/>
+<path d="M27.75 30.375C27.75 31.6176 26.7426 32.625 25.5 32.625C24.2574 32.625 23.25 31.6176 23.25 30.375C23.25 29.1324 24.2574 28.125 25.5 28.125C26.7426 28.125 27.75 29.1324 27.75 30.375Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

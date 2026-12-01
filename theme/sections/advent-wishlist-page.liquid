@@ -1,0 +1,66 @@
+{%- comment -%}
+  Advent: wishlist page (templates/page.wishlist.json). The list lives in the shopper's browser
+  (assets/advent-wishlist.js), so the cards are fetched one by one from sections/advent-wishlist-card.liquid.
+  A shared link (?items=handle,handle) shows that list instead, with a button to save it to this browser.
+{%- endcomment -%}
+<script src="{{ 'advent-wishlist.js' | asset_url }}" defer="defer"></script>
+<div class="section advent-wl" data-section="{{ section.id }}">
+  <div class="container">
+    <advent-wishlist-page
+      data-text-copied="{{ section.settings.copied | escape }}"
+      data-text-added="{{ section.settings.added | escape }}"
+      data-text-none="{{ section.settings.none_buyable | escape }}"
+      data-text-error="{{ section.settings.error | escape }}"
+      data-text-saved="{{ section.settings.saved | escape }}"
+      data-share-title="{{ section.settings.share_title | escape }}">
+      <div class="advent-wl__head">
+        <div>
+          <h1 class="advent-wl__title js-wl-title" data-own="{{ section.settings.heading | escape }}" data-shared="{{ section.settings.shared_heading | escape }}">{{ section.settings.heading | escape }}</h1>
+          <div class="advent-wl__text rte js-wl-text-own">{{ section.settings.text }}</div>
+          <div class="advent-wl__text rte js-wl-text-shared" hidden>{{ section.settings.shared_text }}</div>
+        </div>
+        <div class="advent-wl__actions js-wl-actions" hidden>
+          <button type="button" class="btn btn--secondary js-wl-share">{{ section.settings.share_label | escape }}</button>
+          <button type="button" class="btn btn--secondary js-wl-save" hidden>{{ section.settings.save_label | escape }}</button>
+          <button type="button" class="btn btn--primary advent-wl__addall js-wl-addall">{{ section.settings.addall_label | escape }}</button>
+        </div>
+      </div>
+      <p class="advent-wl__status js-wl-status" role="status" aria-live="polite"></p>
+      <ul class="advent-wl__grid js-wl-grid" role="list"></ul>
+      <div class="advent-wl__empty js-wl-empty" hidden>
+        <div class="rte">{{ section.settings.empty_text }}</div>
+        {%- if section.settings.empty_button_label != blank -%}
+          <a class="btn btn--primary" href="{{ section.settings.empty_button_link | default: routes.all_products_collection_url }}">{{ section.settings.empty_button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+      <div class="advent-wl__loading js-wl-loading" hidden>{{ section.settings.loading | escape }}</div>
+    </advent-wishlist-page>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Advent: wishlist",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your wishlist" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Saved games and their current availability. Share your list with family before birthdays and Christmas.</p>" },
+    { "type": "text", "id": "shared_heading", "label": "Heading on a shared list", "default": "A shared wishlist" },
+    { "type": "richtext", "id": "shared_text", "label": "Text on a shared list", "default": "<p>Someone shared these games with you. Add the in-stock ones to your cart, or save the list to your own wishlist.</p>" },
+    { "type": "text", "id": "share_label", "label": "Share button", "default": "Share wishlist" },
+    { "type": "text", "id": "save_label", "label": "Save shared list button", "default": "Save to my wishlist" },
+    { "type": "text", "id": "addall_label", "label": "Add to cart button", "default": "Add in-stock items to cart" },
+    { "type": "header", "content": "Messages" },
+    { "type": "richtext", "id": "empty_text", "label": "Empty wishlist", "default": "<p>Your wishlist is empty. Tap the heart on any game to save it here.</p>" },
+    { "type": "text", "id": "empty_button_label", "label": "Empty wishlist button", "default": "Browse board games" },
+    { "type": "url", "id": "empty_button_link", "label": "Empty wishlist button link" },
+    { "type": "text", "id": "loading", "label": "Loading", "default": "Loading your wishlist…" },
+    { "type": "text", "id": "copied", "label": "Link copied", "default": "Link copied. Paste it into a message or email to share your list." },
+    { "type": "text", "id": "added", "label": "Added to cart", "info": "[count] is replaced with the number of items.", "default": "Added to your cart: [count]." },
+    { "type": "text", "id": "none_buyable", "label": "Nothing in stock", "default": "None of these games can be added right now. Preorder or sold out items can be added from their own page." },
+    { "type": "text", "id": "error", "label": "Error", "default": "Something went wrong. Please try again." },
+    { "type": "text", "id": "saved", "label": "Shared list saved", "default": "Saved to your wishlist." },
+    { "type": "text", "id": "share_title", "label": "Share title (phones)", "default": "My Advent Games wishlist" }
+  ],
+  "presets": [{ "name": "Advent: wishlist" }]
+}
+{% endschema %}

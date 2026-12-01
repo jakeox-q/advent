@@ -1,0 +1,31 @@
+<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<g>
+<g>
+<mask id="ag-click-and-collect-line-mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M39 32.25C39 32.25 32.25 24.75 32.25 19.5C32.25 17.7098 32.9612 15.9929 34.227 14.727C35.4929 13.4612 37.2098 12.75 39 12.75C40.7902 12.75 42.5071 13.4612 43.773 14.727C45.0388 15.9929 45.75 17.7098 45.75 19.5C45.75 24.75 39 32.25 39 32.25Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-click-and-collect-line-mask0_0_1)">
+<g>
+<path d="M7.5 21H37.5V44.25H7.5V21Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M6 21L9.75 12H35.25L39 21C36.75 23.5 34.5 23.5 32.25 21C30 23.5 27.75 23.5 25.5 21C23.25 23.5 21 23.5 18.75 21C16.5 23.5 14.25 23.5 12 21C9.75 23.5 7.75 23.5 6 21Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M13.5 44.25V32.25H21V44.25" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M25.5 29.25H33C33.4142 29.25 33.75 29.5858 33.75 30V36C33.75 36.4142 33.4142 36.75 33 36.75H25.5C25.0858 36.75 24.75 36.4142 24.75 36V30C24.75 29.5858 25.0858 29.25 25.5 29.25Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M4.5 44.25H40.5" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<path d="M39 32.25C39 32.25 32.25 24.75 32.25 19.5C32.25 17.7098 32.9612 15.9929 34.227 14.727C35.4929 13.4612 37.2098 12.75 39 12.75C40.7902 12.75 42.5071 13.4612 43.773 14.727C45.0388 15.9929 45.75 17.7098 45.75 19.5C45.75 24.75 39 32.25 39 32.25Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M41.3996 19.5001C41.3996 20.8256 40.3251 21.9001 38.9996 21.9001C37.6741 21.9001 36.5996 20.8256 36.5996 19.5001C36.5996 18.1746 37.6741 17.1001 38.9996 17.1001C40.3251 17.1001 41.3996 18.1746 41.3996 19.5001Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

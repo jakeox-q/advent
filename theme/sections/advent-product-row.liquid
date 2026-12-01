@@ -13,7 +13,8 @@
   assign row_products = blank
   assign row_url = blank
   assign series = product.metafields.bgg.families.value | first
-  assign system = product.metafields.rpg.system.value.name
+  assign system_full = product.metafields.rpg.system.value.name
+  assign system = system_full | split: ':' | first | split: ' (' | first | strip
   assign size = product.metafields.advent.sleeve_size.value
 
   case source
@@ -27,9 +28,15 @@
       endif
     when 'system'
       if system != blank
-        assign handle = system | handleize
-        assign row_products = collections[handle].products
-        assign row_url = collections[handle].url
+        assign handles = system_full | handleize | append: ',' | append: product.metafields.rpg.system.value.handle | append: ',' | append: system | handleize
+        assign handles = handles | split: ','
+        for handle in handles
+          if collections[handle].products_count > 0
+            assign row_products = collections[handle].products
+            assign row_url = collections[handle].url
+            break
+          endif
+        endfor
       endif
     when 'sleeve'
       if size != blank

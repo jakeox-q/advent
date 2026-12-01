@@ -1,0 +1,58 @@
+# Shipping setup (30 November 2026)
+
+## What Dean wants (CMS call, 26 November)
+- Flat rates as now: $10 Sydney Metro, Gosford and Wollongong; $15 rest of Australia; free over $300; free Tuesday-night pickup in Chatswood.
+- Orders handled in Shopify's own Orders screen, not a separate order system.
+- After packing, enter each box's dimensions and weight against the order in Shopify, get the eParcel label, and have the tracking number land on the Shopify order automatically.
+
+## His eParcel account (read from the portal, nothing changed)
+- Location used: **SW2** (Dean's pickup address in Hornsby Heights). Merchant ID, contract ID and charge account are in the eParcel portal (kept out of this public repo), contract runs to 30 June 2027. A second location (33NPU, "Advent Games") exists but isn't the one he uses.
+- Services: Parcel Post + Signature (3D55) and Express Post + Signature (3J55), both charged on cubic weight (factor 250), so box dimensions affect the price. International products are also on the contract.
+- Lodgement: Macquarie Park Business Hub; the driver collects with a printed Order Summary.
+- Saved carton types (cm): Large Rectangle 44x29x29, Large Square 34x34x17, Rectangular 33x23x15, Large 30x30x22, Square 29x29x14, small square 20x20x10.
+- Volume: 1 to 27 consignments a day in late November (about 13 to 14 dollars each ex GST), so roughly 300 to 450 labels a month.
+- The API key is not in this portal. It comes from the Australia Post Developer Centre.
+
+## Store today
+- Development store, no paid plan chosen yet.
+- Australia rates are placeholders: Standard $11 (free over $100), Express $15.
+- Carrier accounts: Shopify can connect Australia Post, but only MyPost Business accounts, not eParcel.
+- Local delivery and pickup are off. One location, "Shop location".
+- Taxes: "Not collecting" for Australia, so checkout adds no GST.
+
+## Recommendation
+1. **Labels and tracking:** Starshipit connected to the eParcel contract (SW2). Dean ships from the Shopify order (Apps > Starshipit Print Labels, or bulk from the order list), picks one of his carton sizes or types the box dimensions and weight, prints the label, and Starshipit writes the tracking back so Shopify marks the order fulfilled and sends its own shipping email. The end-of-day manifest moves to Starshipit. Alternatives that say they support eParcel inside Shopify: PluginHive Australia Post Ship, SellerDash.
+2. **Checkout rates:** native Shopify flat rates, not live eParcel rates. Live rates would charge customers his per-parcel cost instead of his flat prices, need dimensions on every product, and need Shopify's paid calculated-shipping feature.
+3. **The $10 postcode zone:** two native rates ($10 and $15) plus a rate-hiding app that shows the $10 rate only for postcodes 1000-1935, 2000-2263, 2500-2532, 2555-2574, 2740-2786 and 2890-2897 (from the old site), and hides the $15 rate there. Ironbark Checkout Rules, ShipTuner and Courier Logic say they do this without calculated shipping.
+
+## Done in the store (30 November 2026, via the admin)
+- Australia market: "Standard" renamed "Standard shipping", now $15, free on orders of $300 and up (3 to 5 business days shown).
+- "Express" ($15, 1 to 2 days) set to Inactive, not deleted, until Dean confirms whether he offers Express Post.
+- Added "Local pickup: Chatswood, Tuesday night" (free) and "Order additions (add to an existing order)" (free), the option the Help page tells customers to pick.
+- Not yet: the $10 Sydney Metro, Gosford & Wollongong rate. Adding it before a postcode app is installed would show $10 to everyone.
+
+## GST
+- Prices already include tax (Taxes and duties > "Include sales tax in product price and shipping rate" is on), so customers pay the same either way.
+- Australia is "Not collecting", so Shopify treats GST as 0%: checkout, order records and invoices show no GST component and reports have nothing for Dean's BAS.
+- Dean is GST registered (ABN 76 649 386 212, registered from 7 January 2016, ABN Lookup). Fix: collect GST for Australia with his ABN, and turn on tax on shipping.
+
+## Australia Post API key
+- Register at https://developers.auspost.com.au/apis/st-registration. The Developer Centre signs in with a MyPost account (Australia Post ID), which is separate from the eParcel portal login.
+- During registration, choose the eParcel account option and enter the SW2 charge account number (in the eParcel portal). Australia Post checks eligibility, then emails the key and secret.
+- 30 Nov: GST collection for Australia turned on with ABN 76 649 386 212, and "Charge sales tax on shipping" turned on. Prices are unchanged (Wingspan still $93.95); the GST component is now recorded. Checkout not yet test-run to see the "including GST" line.
+
+## Evening of 30 November 2026
+- Store location "Shop location" now has the eParcel SW2 pickup address (Hornsby Heights).
+- Added "Sydney Metro, Gosford & Wollongong", $10, free from $300, 3 to 5 business days, set to **Inactive**. Switch it on only once the postcode app hides it outside the metro postcodes (and hides Standard shipping inside them).
+- Product weights: a sample of 100 variants had 82 with a weight and 18 at 0. Labels start from the product weight, and Dean can change the weight on each shipment when he prints. Ben's fresh import may change this.
+- Shipping confirmation email is Shopify's standard template, which includes the tracking number and a "Track your shipment" link. No change needed.
+- **Blocked: app installs.** Shopify asks for identity verification before any third-party app can be installed on this development store ("you or the owner of the organisation that owns the store needs to verify their identity"). Jake (or the Q Agency organisation owner) has to do that in the admin before Courier Logic or Starshipit can be installed.
+
+## Costs for Dean
+- Courier Logic: Postcode Rules: US$5 a month, free trial (Shopify App Store, 30 Nov 2026). Alternative: ShipTuner, US$4.99 a month.
+- Starshipit (pricing page, 1 Dec 2026, AUD, GST not stated): Starter $50/month monthly or $45/month yearly for 100 labels, then 15c a label; Starter Plus $140 ($126 yearly) for 500; Professional $200 ($180) for 1,000. At 300 to 450 labels a month, Starter plus extras is cheapest: about $80 to $103 a month ($75 to $98 yearly). Starter Plus only wins above about 700 labels a month. Starter includes tracking writeback, bulk printing, manifests and basic branded tracking (3 automation rules). 30-day free trial, no card up front.
+- Shopify plan: still a development store. This setup needs no calculated shipping, so any paid plan works.
+
+## Other launch flags found
+- Store contact email is ben@qagency.com.au, so customer notifications would come from Ben. Change it to an Advent address (and verify the sending domain) before launch.
+- Store time zone is EST (US Eastern), not Sydney. Order times, reports and any scheduled jobs use it. Check with Ben before changing, since his order imports may depend on it.

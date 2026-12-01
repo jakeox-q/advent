@@ -1,0 +1,32 @@
+{%- comment -%}
+  Advent: short label for an RPG product kind (rpg.product_kind), shared by the product card and the product page.
+  Input: kind = the metafield value (a list or a single text), e.g. product.metafields.rpg.product_kind.value
+  Output: the design's short label for the first value when the RPGGeek wording maps obviously
+  (Core rulebook, Starter set, GM screen, Dice, Adventure, Supplement, Accessory), else the first value as is.
+  Usage: {%- capture kind_label -%}{%- render 'advent-rpg-kind', kind: product.metafields.rpg.product_kind.value -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign raw = kind
+  if kind.value != blank
+    assign raw = kind.value
+  endif
+  assign first = raw | join: '|' | split: '|' | first | strip
+  assign k = first | downcase
+  assign label = first
+  if k contains 'starter' or k contains 'beginner' or k contains 'quick start' or k contains 'quickstart'
+    assign label = 'Starter set'
+  elsif k contains 'core rules' or k contains 'core rulebook' or k contains 'core book'
+    assign label = 'Core rulebook'
+  elsif k contains 'screen'
+    assign label = 'GM screen'
+  elsif k == 'dice' or k contains 'dice set'
+    assign label = 'Dice'
+  elsif k contains 'adventure' or k contains 'scenario' or k contains 'module'
+    assign label = 'Adventure'
+  elsif k contains 'supplement'
+    assign label = 'Supplement'
+  elsif k contains 'accessor'
+    assign label = 'Accessory'
+  endif
+  echo label
+-%}

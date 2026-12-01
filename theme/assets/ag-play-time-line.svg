@@ -1,0 +1,45 @@
+<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<g>
+<g>
+<mask id="ag-play-time-line-mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M39 4.5H12C11.1716 4.5 10.5 5.17157 10.5 6V7.5C10.5 8.32843 11.1716 9 12 9H39C39.8284 9 40.5 8.32843 40.5 7.5V6C40.5 5.17157 39.8284 4.5 39 4.5Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M39 42H12C11.1716 42 10.5 42.6716 10.5 43.5V45C10.5 45.8284 11.1716 46.5 12 46.5H39C39.8284 46.5 40.5 45.8284 40.5 45V43.5C40.5 42.6716 39.8284 42 39 42Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-play-time-line-mask0_0_1)">
+<g>
+<path d="M15 9C15 18 22.5 21 22.5 25.5C22.5 30 15 33 15 42H36C36 33 28.5 30 28.5 25.5C28.5 21 36 18 36 9H15Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M18.75 42C19.875 36.75 23.25 34.875 25.5 34.875C27.75 34.875 31.125 36.75 32.25 42" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M19.125 14.25H31.875C30.75 17.625 27.375 19.875 25.5 22.125C23.625 19.875 20.25 17.625 19.125 14.25Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M25.5 25.5V25.5457M25.5 33V32.9543M25.5 29.2043V29.2957" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<mask id="ag-play-time-line-mask1_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M39 42H12C11.1716 42 10.5 42.6716 10.5 43.5V45C10.5 45.8284 11.1716 46.5 12 46.5H39C39.8284 46.5 40.5 45.8284 40.5 45V43.5C40.5 42.6716 39.8284 42 39 42Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-play-time-line-mask1_0_1)">
+<g>
+<path d="M12 4.5H39C39.8284 4.5 40.5 5.17157 40.5 6V7.5C40.5 8.32843 39.8284 9 39 9H12C11.1716 9 10.5 8.32843 10.5 7.5V6C10.5 5.17157 11.1716 4.5 12 4.5Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<path d="M12 42H39C39.8284 42 40.5 42.6716 40.5 43.5V45C40.5 45.8284 39.8284 46.5 39 46.5H12C11.1716 46.5 10.5 45.8284 10.5 45V43.5C10.5 42.6716 11.1716 42 12 42Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Advent (PATCH 39): the header's account, wishlist and cart icons as one matching line set from the design
+  (24px grid, 1.6 stroke, round caps), so they share size and weight. name: 'account' | 'wishlist' | 'cart'.
+{%- endcomment -%}
+<svg aria-hidden="true" focusable="false" class="icon advent-hdr-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  {%- case name -%}
+    {%- when 'account' -%}<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/>
+    {%- when 'wishlist' -%}<path transform="translate(12 13) scale(1.15) translate(-12 -13)" stroke-width="1.39" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>{%- comment -%}the design's heart, 15% larger (stroke kept at 1.6) so it reads the same size as the account and cart icons{%- endcomment -%}
+    {%- when 'cart' -%}<path d="M3 4h2.5l2 11h10l2-7H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/>
+  {%- endcase -%}
+</svg>

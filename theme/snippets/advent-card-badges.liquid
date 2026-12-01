@@ -1,7 +1,8 @@
 {%- comment -%}
   Advent: product card badges (top left of the image). Rendered by snippets/product-card.liquid.
   Preorder = template or tag "preorder"; Coming soon = preorder with advent.eta set; Just arrived = the "New" label tag in theme settings;
-  Sale = compare-at above price; Expansion = bgg.is_expansion. Wording: locale keys advent.badges.* (Edit theme content).
+  Sale = compare-at above price; Expansion = bgg.is_expansion.
+  No Sold out badge: sold out shows as the red Out of stock line and a Notify me button (snippets/advent-card-avail.liquid, product-card.liquid). Wording: locale keys advent.badges.* (Edit theme content).
 {%- endcomment -%}
 {%- liquid
   assign is_preorder = false
@@ -18,7 +19,7 @@
   endif
   assign is_expansion = product.metafields.bgg.is_expansion.value
 -%}
-{%- if is_preorder or is_new or is_sale or is_expansion or product.available == false -%}
+{%- if is_preorder or is_new or is_sale or is_expansion -%}
   <div class="advent-badges">
     {%- if is_preorder and product.metafields.advent.eta != blank -%}
       <span class="advent-badge advent-badge--coming">{{ 'advent.badges.coming_soon' | t }}</span>
@@ -29,7 +30,6 @@
     {%- endif -%}
     {%- if is_sale -%}<span class="advent-badge advent-badge--sale">{{ 'advent.badges.sale' | t }}</span>{%- endif -%}
     {%- if is_expansion -%}<span class="advent-badge advent-badge--expansion">{{ 'advent.badges.expansion' | t }}</span>{%- endif -%}
-    {%- if product.available == false -%}<span class="advent-badge advent-badge--soldout">{{ 'advent.badges.sold_out' | t }}</span>{%- endif -%}
   </div>
 {%- endif -%}
 {%- unless hide_heart -%}{%- render 'advent-wishlist-heart', product: product -%}{%- endunless -%}

@@ -9,14 +9,14 @@
   assign kind = 'board'
   if rpg.system != blank or rpg.product_kind != blank
     assign kind = 'rpg'
-  elsif adv.sleeve_size != blank or adv.related_game_names != blank or adv.pack_quantity != blank
+  elsif product.type == 'Accessory' or product.type == 'Sleeves' or adv.sleeve_size != blank or adv.related_game_names != blank or adv.pack_quantity != blank
     assign kind = 'accessory'
   endif
 -%}
 {%- capture items -%}
   {%- if kind == 'rpg' -%}
-    {%- if rpg.system.value != blank -%}<div>{% render 'advent-icon', name: 'book', size: 20 %}<span>{{ 'advent.stats.system' | t }}</span><strong>{{ rpg.system.value.name }}</strong></div>{%- endif -%}
-    {%- if rpg.product_kind != blank -%}<div>{% render 'advent-icon', name: 'box', size: 20 %}<span>{{ 'advent.stats.category' | t }}</span><strong>{{ rpg.product_kind.value }}</strong></div>{%- endif -%}
+    {%- if rpg.system.value != blank -%}<div>{% render 'advent-icon', name: 'book', size: 20 %}<span>{{ 'advent.stats.system' | t }}</span><strong>{{ rpg.system.value.name | split: ':' | first | split: ' (' | first | strip }}</strong></div>{%- endif -%}
+    {%- if rpg.product_kind != blank -%}<div>{% render 'advent-icon', name: 'box', size: 20 %}<span>{{ 'advent.stats.category' | t }}</span><strong>{%- render 'advent-rpg-kind', kind: rpg.product_kind.value -%}</strong></div>{%- endif -%}
     {%- if product.vendor != blank -%}<div>{% render 'advent-icon', name: 'user', size: 20 %}<span>{{ 'advent.stats.publisher' | t }}</span><strong>{{ product.vendor }}</strong></div>{%- endif -%}
     {%- if bgg.year_published != blank -%}<div>{% render 'advent-icon', name: 'calendar', size: 20 %}<span>{{ 'advent.stats.year' | t }}</span><strong>{{ bgg.year_published.value }}</strong></div>{%- endif -%}
   {%- elsif kind == 'accessory' -%}

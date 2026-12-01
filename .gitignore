@@ -6,6 +6,10 @@ theme/*
 !theme/assets/
 theme/assets/*
 !theme/assets/advent.css
+!theme/assets/advent-filters.js
+!theme/assets/advent-wishlist.js
+!theme/assets/ag-*.svg
+!theme/assets/advent-sticker-*.svg
 !theme/config/
 theme/config/*
 !theme/config/settings_data.json

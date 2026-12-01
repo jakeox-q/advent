@@ -1,0 +1,34 @@
+<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<g>
+<g>
+<mask id="ag-solo-rpgs-line-mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M22.5 39C24 28.5 29.25 16.5 45 6C43.875 17.25 37.5 26.25 26.25 33L22.5 39Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-solo-rpgs-line-mask0_0_1)">
+<g>
+<path d="M10.5 9.75H31.5C32.7426 9.75 33.75 10.7574 33.75 12V41.25C33.75 42.4926 32.7426 43.5 31.5 43.5H10.5C9.25736 43.5 8.25 42.4926 8.25 41.25V12C8.25 10.7574 9.25736 9.75 10.5 9.75Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.25 16.5H5.25" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.25 24H5.25" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.25 31.5H5.25" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M14.25 17.25H27.75" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M14.25 23.25H27.75" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M14.25 29.25H21.75" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<path d="M22.5 39C24 28.5 29.25 16.5 45 6C43.875 17.25 37.5 26.25 26.25 33L22.5 39Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M22.5 39L36 18" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M22.5 39L20.25 43.5" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

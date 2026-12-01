@@ -1,8 +1,18 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
       "type": "main-collection-banner",
       "settings": {
+        "collection_image": "none",
         "show_collection_title": true,
         "show_product_count": true,
         "show_collection_description": true,
@@ -87,12 +97,50 @@
         "card_size": "medium",
         "limit": 8
       }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "New releases and preorders, first.",
+            "heading_size": "h4"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>New arrivals, preorders and the odd special, straight to your inbox. No spam, unsubscribe any time.</p>",
+            "enlarge_text": false
+          }
+        },
+        "f": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h",
+        "t",
+        "f"
+      ],
+      "settings": {
+        "overlay_position": "justify-start",
+        "text_align": "text-start",
+        "color_scheme": "3",
+        "full_width": true,
+        "transparent_content_color": "#16213a",
+        "tint_color": "#000000",
+        "tint_opacity": 0
+      }
     }
   },
   "order": [
     "banner",
     "steps",
     "products",
-    "recent"
+    "recent",
+    "newsletter"
   ]
 }

@@ -37,6 +37,22 @@
     </div>
   </div>
 </div>
+{%- comment -%}FAQPage structured data for every question with an answer. Help page only, never product pages (same questions on every product would be duplicate content).{%- endcomment -%}
+{%- capture faq_items -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'question' and block.settings.question != blank and block.settings.answer != blank -%}
+      { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | strip | json }} } }|~|
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign faq_list = faq_items | strip | split: '|~|' -%}
+{%- if faq_list.size > 0 -%}
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {%- for x in faq_list -%}{% unless forloop.first %},{% endunless %}{{ x | strip }}{%- endfor -%}
+] }
+</script>
+{%- endif -%}
 {% schema %}
 {
   "name": "Advent: help topics",

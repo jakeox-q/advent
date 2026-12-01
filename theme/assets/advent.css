@@ -624,6 +624,9 @@ body { overflow-x: clip; }
 .drawer--cart .promo .media { left: auto; right: 0; width: 40%; }
 .drawer--cart .promo .media img { object-fit: contain; }
 .drawer--cart .promo .rte p:first-child { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ag-sky-text); margin: 0; }
+/* PATCH 38: no image picked, so the Preorders menu icon sits on the right of the promo instead of a box shot */
+.drawer--cart .advent-promo-icon .promo { background: var(--advent-promo-icon) right 28px center / 88px 88px no-repeat, var(--ag-sky-tint); padding-right: 132px; }
+@media (max-width: 480px) { .drawer--cart .advent-promo-icon .promo { background-size: 64px 64px, auto; background-position: right 20px center, 0 0; padding-right: 100px; } }
 
 /* ---------- Final home page QA fixes (design match at 900px and up) ---------- */
 /* Carousels: round arrows under the row, right aligned, no progress line. Enterprise's position sat them off the right edge. */
@@ -1029,7 +1032,7 @@ body { overflow-x: clip; }
 .advent-az-sticky, .advent-help-sticky {
   position: sticky;
   top: var(--header-end, 0);
-  z-index: 30;
+  z-index: 20; /* under the sticky header (z-index 30) so mega menus open over it */
   background: rgba(255, 255, 255, .96);
   backdrop-filter: blur(6px);
   border-block: 1px solid var(--ag-border);
@@ -1052,7 +1055,7 @@ body { overflow-x: clip; }
 .advent-help-pills a { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid var(--ag-border); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; color: var(--ag-ink); text-decoration: none; }
 .advent-help-pills a:hover { border-color: var(--ag-blue); }
 .advent-help-pills .advent-ic { color: var(--ag-blue); }
-.advent-help-wrap { max-width: 900px; }
+.advent-help-wrap { max-width: 900px; margin-inline: auto; } /* design: the FAQ column is centred; title and topic pills stay at the page gutter */
 .advent-help-group { padding-bottom: 48px; scroll-margin-top: 220px; }
 .advent-help-title { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 22px; line-height: 28px; font-weight: 800; }
 .advent-help-title .advent-ic { color: var(--ag-blue); }
@@ -1068,7 +1071,7 @@ body { overflow-x: clip; }
 [id$="__dean"] .section { margin-block: 0; padding-block: 48px; background: var(--ag-surface-subtle); }
 [id$="__dean"] .media-with-text__media { aspect-ratio: 1; object-position: 50% 30%; }
 @media (min-width: 900px) {
-  [id$="__dean"] .media-with-text, [id$="__help"] .media-with-text { max-width: none; margin: 0; padding-inline: 48px; gap: 64px; align-items: center; }
+  [id$="__dean"] .media-with-text, [id$="__help"] .media-with-text { max-width: none; margin: 0; padding-inline: 0; gap: 64px; align-items: center; }
   [id$="__dean"] .media-with-text__media, [id$="__help"] .media-with-text__media { flex: 1 1 0; max-width: none; aspect-ratio: 4 / 3; }
   [id$="__dean"] .media-with-text__media .media, [id$="__help"] .media-with-text__media .media { height: 100%; padding-top: 0; }
   [id$="__dean"] .media-with-text__text, [id$="__help"] .media-with-text__text { flex: 1 1 0; margin: 0; padding: 0 !important; min-width: 0; }
@@ -1157,4 +1160,474 @@ body:not(:has(#main-menu-content.is-open)) .overlay.overlay--nav { background-co
 @media (min-width: 769px) {
   [id$="__header"] .mega-nav--no-grandchildren .mega-nav--promos-right { grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr); }
   [id$="__header"] .mega-nav--no-grandchildren .mega-nav--promos-right .child-nav { grid-template-columns: 1fr; row-gap: 14px; }
+}
+
+/* ---------- Collection filters to match the design (24 Nov) ---------- */
+/* Group spacing: 16px above and below each heading, 12px to the options, 16px under the last option */
+.main-products-grid__filters .filter__toggle { padding-block: 16px; }
+.main-products-grid__filters .filter .disclosure__content { padding-bottom: 16px; }
+.main-products-grid__filters .filter__content li { margin: 0 0 8px; }
+.main-products-grid__filters .filter__content li:last-child { margin-bottom: 0; }
+.main-products-grid__filters .filter__label { align-items: center; gap: 0; }
+.main-products-grid__filters .filter__count { margin-inline-start: auto; padding-inline-start: 12px; }
+.main-products-grid__filters .disclosure__show-more { margin-top: 8px; gap: 12px; }
+.main-products-grid__filters .disclosure__show-more:not(:has(.filter__more)):not(:has(.js-clear-filter:not([hidden]))) { display: none; }
+
+/* Long lists (publisher, category, mechanic...): search box and a capped scroll area */
+.advent-fsearch { position: relative; margin-bottom: 8px; }
+.advent-fsearch input {
+  width: 100%; height: 36px; padding: 0 10px 0 32px;
+  border: 1px solid var(--ag-border-strong); border-radius: 6px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234c5870' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 10px center;
+  font: inherit; font-size: 14px; color: var(--ag-ink); box-shadow: none;
+}
+.advent-fsearch input::placeholder { color: var(--ag-ink-muted); }
+.advent-fsearch input:focus { outline: 2px solid var(--ag-blue); outline-offset: 1px; }
+.advent-fsearch-empty { margin: 4px 0 0; font-size: 13px; color: var(--ag-ink-muted); }
+.advent-fscroll { max-height: 176px; overflow-y: auto; padding: 2px 6px 2px 2px; margin-inline: -2px; scrollbar-width: thin; overscroll-behavior: contain; }
+
+/* Applied filter pills: label then a small x, 30px tall */
+.main-products-grid__filters .facets__active-filters > .disclosure { margin-top: 0; margin-bottom: 0; border-bottom: 1px solid var(--ag-border); }
+.main-products-grid__filters .facets__active-filters summary { padding-block: 0 16px; font-size: 15px; }
+.main-products-grid__filters .facets__active-filters .disclosure__content { padding-bottom: 16px; }
+.main-products-grid__filters .active-filters { gap: 6px; margin-bottom: 10px; }
+.main-products-grid__filters .active-filter {
+  flex-direction: row-reverse; gap: 6px; height: 30px; margin: 0; padding: 0 10px 0 12px;
+  border-radius: 999px; background: var(--ag-blue-tint); color: var(--ag-blue);
+  font-size: 13px; font-weight: 600; line-height: 1; text-decoration: none;
+}
+.main-products-grid__filters .active-filter > .icon { width: 14px; height: 14px; margin: 0; padding: 0; border-radius: 0; background: none; stroke: currentColor; stroke-width: 2.5px; }
+.main-products-grid__filters .active-filter:hover { background: #dbe4f4; }
+.main-products-grid__filters .facets__active-filters + .facets__filters .filter:first-child .filter__toggle { padding-top: 16px; }
+
+/* Price: 36px inputs and a slim track with white knobs */
+.main-products-grid__filters .price-range__input-wrapper { height: 36px; padding: 0 10px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--ag-border-strong); }
+.main-products-grid__filters .price-range__input-wrapper > .input { font-size: 14px; }
+.main-products-grid__filters .price-range__currency { font-size: 14px; color: var(--ag-ink-muted); }
+.main-products-grid__filters .price-range__sliders { margin-top: 16px; background: linear-gradient(var(--ag-border), var(--ag-border)) no-repeat center/100% 4px; }
+.main-products-grid__filters .price-range__slider-input::-webkit-slider-thumb { width: 26px; height: 26px; border: 4px solid transparent; background-color: #fff; box-shadow: inset 0 0 0 2px var(--ag-blue), 0 1px 3px rgba(22, 33, 58, .2); }
+.main-products-grid__filters .price-range__slider-input::-moz-range-thumb { width: 26px; height: 26px; border: 4px solid transparent; background-color: #fff; box-shadow: inset 0 0 0 2px var(--ag-blue), 0 1px 3px rgba(22, 33, 58, .2); }
+.main-products-grid__filters .price-range__slider-input::-webkit-slider-thumb:hover { transform: none; box-shadow: inset 0 0 0 2px var(--ag-blue-hover), 0 1px 3px rgba(22, 33, 58, .25); }
+
+/* Home: Staff recommendations band needs room above and below */
+[id$="__staff"] .section, [id*="staff"] > .section { padding-block: 48px; }
+@media (max-width: 768.98px) { [id$="__staff"] .section, [id*="staff"] > .section { padding-block: 32px; } }
+.advent-fscroll li[hidden] { display: none; }
+.advent-fsearch { padding-top: 3px; }
+/* Home "Find your next game" tiles: the whole tile is the link (the title link's overlay now spans the card, not just the text block) */
+[id$="__types"] .card__collection .card__info { position: static; }
+[id$="__types"] .card__collection .card__title a::after { z-index: 2; }
+
+/* ---------- Style guide icons (Digital Style Guide, Nov 2026) ---------- */
+/* Menu links: small line icon from the icon library in front of each link (snippets/advent-menu-icon.liquid) */
+.main-nav__item:has(> .advent-nav-icon):not(:has(> .media)) { display: inline-flex; align-items: center; gap: 8px; }
+/* Links that already show a collection image tile (sidebar mega menus) skip the icon */
+.main-nav__item:has(> .media) > .advent-nav-icon { display: none; }
+.advent-nav-icon { display: inline-flex; flex: none; width: 18px; height: 18px; color: var(--ag-ink); }
+.advent-nav-icon svg { width: 100%; height: 100%; display: block; }
+.main-nav__item:hover .advent-nav-icon, .main-nav__item.is-active .advent-nav-icon { color: var(--ag-blue); }
+
+/* Find your next game tiles: title and sub on the left, the category sticker on the right, vertically centred.
+   The sticker is 34% of the tile width (96 to 128px), drawn upright in the file; Party 38%, Kids 35%.
+   At 520px and below the sticker sits above the title at 72px. */
+[id$="__types"] .card__collection { justify-content: center; min-height: 150px; padding: 24px calc(min(max(34%, 96px), 128px) + 32px) 24px 24px; }
+[id$="__types"] .card__collection .card__media {
+  top: 50%; right: 20px; bottom: auto;
+  width: min(max(34%, 96px), 128px);
+  transform: translateY(-50%);
+}
+[id$="__types"] .grid > li:nth-child(8n+3) .card__collection .card__media { width: min(max(38%, 96px), 140px); }
+[id$="__types"] .grid > li:nth-child(8n+8) .card__collection .card__media { width: min(max(35%, 96px), 132px); }
+@media (max-width: 768px) {
+  [id$="__types"] .card__collection { min-height: 130px; padding: 16px calc(min(max(34%, 80px), 112px) + 24px) 16px 16px; }
+  [id$="__types"] .card__collection .card__media { right: 12px; width: min(max(34%, 80px), 112px); }
+}
+@media (max-width: 520px) {
+  [id$="__types"] .card__collection { justify-content: flex-start; padding: 16px; min-height: 0; }
+  [id$="__types"] .card__collection .card__media,
+  [id$="__types"] .grid > li .card__collection .card__media { position: static; order: 0; width: 72px; transform: none; margin-bottom: 8px; }
+  [id$="__types"] .card__collection .card__info { order: 1; }
+  [id$="__types"] .card__collection .collection-label { order: 2; }
+}
+
+/* ---------- Board Games mega menu (sidebar) to match the design ---------- */
+/* Cards: the home "Find your next game" tile in small: tint card, title (and the collection's sub, if any) on the left,
+   sticker or department-colour icon on the right. Tints follow the home tiles; other links use Advent Sky. */
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item {
+  --tile: #e2f2f6;
+  position: relative;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  min-height: 112px; height: 100%;
+  padding: 14px calc(38% + 12px) 14px 16px !important;
+  border-radius: var(--ag-radius-md);
+  background: var(--tile);
+  overflow: hidden;
+  font-family: var(--heading-font-family); font-size: 18px !important; line-height: 22px !important; font-weight: 800; color: var(--ag-ink);
+  transition: box-shadow 150ms ease;
+}
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item:hover { box-shadow: var(--ag-shadow-hover); color: var(--ag-ink); }
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item > .media {
+  position: absolute !important; top: 50%; right: 14px; bottom: auto; left: auto;
+  /* 30 Nov: sized by the card's height, 10px clear top and bottom like the home "Find your next game" tiles, so icons never clip */
+  width: auto; height: calc(100% - 20px); max-width: 38%; aspect-ratio: 1; padding: 0 !important; margin: 0;
+  transform: translateY(-50%);
+  background: none !important; border-radius: 0; overflow: visible;
+}
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item > .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 0; }
+[id$="__header"] .mega-nav--sidebar .advent-nav-card .advent-nav-card__art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+[id$="__header"] .mega-nav--sidebar .advent-nav-card .advent-nav-card__art svg { width: 100%; height: 100%; }
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item > .advent-nav-icon { display: none; }
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item > .collection-label {
+  order: 2; position: static; display: block; margin: 0; padding: 0; max-width: none;
+  background: none !important; box-shadow: none; border: 0; border-radius: 0;
+  font-family: var(--body-font-family, inherit); font-size: 13px; line-height: 17px; font-weight: 400;
+  letter-spacing: 0; text-transform: none; color: var(--ag-ink-muted); white-space: normal;
+}
+[id$="__header"] .mega-nav--sidebar .main-nav__grandchild-grid { gap: 16px; }
+[id$="__header"] .mega-nav--sidebar a[href="/collections/strategy"].grandchild-nav__item { --tile: #e8eef8; }
+[id$="__header"] .mega-nav--sidebar a[href="/collections/family"].grandchild-nav__item { --tile: #fcf3cc; }
+[id$="__header"] .mega-nav--sidebar a[href="/collections/party"].grandchild-nav__item,
+[id$="__header"] .mega-nav--sidebar a[href="/collections/solo-games"].grandchild-nav__item { --tile: #fdeee3; }
+[id$="__header"] .mega-nav--sidebar a[href="/collections/wargames"].grandchild-nav__item { --tile: #eef0f3; }
+[id$="__header"] .mega-nav--sidebar a[href="/collections/kids"].grandchild-nav__item { --tile: #e3f2e9; }
+
+/* Sidebar list: 36px tinted icon squares, 15px semibold labels, light blue active row, divider on the right,
+   "All board games" at the foot and a heading with "Shop all" over each panel (design .mm-side / .mm-pane__h). */
+.advent-nav-thumb { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; color: var(--ag-blue); }
+.advent-nav-thumb svg { width: 20px; height: 20px; }
+.advent-tint--blue { background: #e8eef8; }
+.advent-tint--sun { background: #fcf3cc; }
+.advent-tint--orange { background: #fdeee3; }
+.advent-tint--sky { background: #e2f2f6; }
+.advent-tint--green { background: #e3f2e9; }
+.advent-tint--muted { background: #eef0f3; }
+.advent-pane-head { display: none; }
+@media (min-width: 769px) {
+  [id$="__header"] .mega-nav--sidebar .child-nav > li { width: 294px; padding: 1px 24px 1px 0; border-right: 1px solid var(--ag-border); background: none !important; }
+  [id$="__header"] .mega-nav--sidebar .child-nav > li > .main-nav__item-content { border-radius: var(--ag-radius-sm, 6px); }
+  [id$="__header"] .mega-nav--sidebar .child-nav > li > .main-nav__item-content > .child-nav__item {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding: 8px 10px; border-radius: 6px; background: none !important;
+    font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ag-ink);
+  }
+  [id$="__header"] .mega-nav--sidebar .child-nav > li.is-visible > .main-nav__item-content { background: var(--ag-blue-tint); }
+  [id$="__header"] .mega-nav--sidebar .child-nav > li.is-visible > .main-nav__item-content > .child-nav__item { color: var(--ag-blue); }
+  [id$="__header"] .mega-nav--sidebar .child-nav > li.is-visible .advent-nav-thumb { box-shadow: inset 0 0 0 1.5px var(--ag-blue); }
+  [id$="__header"] .mega-nav--sidebar .child-nav > li .main-nav__icon-circle { margin-left: auto; color: var(--ag-ink-muted); }
+  [id$="__header"] .mega-nav--sidebar .child-nav > li.is-visible .main-nav__icon-circle { color: var(--ag-blue); }
+  [id$="__header"] .mega-nav--sidebar .child-nav > li.advent-side-all { padding-top: 8px; }
+  [id$="__header"] .mega-nav--sidebar .advent-side-all a { display: flex; align-items: center; justify-content: space-between; padding: 12px 10px; border-top: 1px solid var(--ag-border); font-size: 14px; font-weight: 700; color: var(--ag-blue); text-decoration: none; }
+  [id$="__header"] .mega-nav--sidebar .advent-side-all a::after { content: "\203A"; font-size: 18px; line-height: 1; }
+  [id$="__header"] .mega-nav--sidebar .advent-pane-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; max-width: 100%; }
+  [id$="__header"] .mega-nav--sidebar .advent-pane-head span { font-family: var(--heading-font-family); font-size: 16px; line-height: 22px; font-weight: 800; color: var(--ag-ink); }
+  [id$="__header"] .mega-nav--sidebar .advent-pane-head a { font-size: 14px; font-weight: 700; color: var(--ag-blue); text-decoration: none; }
+  [id$="__header"] .mega-nav--sidebar .advent-pane-head a::after { content: " \203A"; }
+  [id$="__header"] .mega-nav--sidebar .advent-pane-head a:hover { text-decoration: underline; }
+}
+@media (max-width: 768.98px) {
+  [id$="__header"] .mega-nav--sidebar .grandchild-nav__item { min-height: 96px; font-size: 15px !important; line-height: 19px !important; padding: 12px calc(38% + 8px) 12px 12px !important; }
+  [id$="__header"] .mega-nav--sidebar .grandchild-nav__item > .collection-label { font-size: 12px; line-height: 16px; }
+  [id$="__header"] .mega-nav--sidebar .advent-nav-thumb { width: 34px; height: 34px; margin-right: 10px; }
+  [id$="__header"] .mega-nav--sidebar .child-nav__item:has(.advent-nav-thumb) { display: flex; align-items: center; }
+  [id$="__header"] .mega-nav--sidebar .advent-side-all a { display: block; padding: 14px 0; font-weight: 700; color: var(--ag-blue); }
+}
+/* Column mega menus and dropdowns follow the design: no icons beside links (icons live on the Board Games sidebar
+   thumbs and cards only), and a blue "Shop all ›" under each column. */
+[id$="__header"] .advent-nav-icon { display: none !important; }
+@media (min-width: 769px) {
+  [id$="__header"] .mega-nav--columns .main-nav__item--go { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 0; font-size: 14px; font-weight: 700; color: var(--ag-blue); text-decoration: none; }
+  [id$="__header"] .mega-nav--columns .main-nav__item--go .icon { width: 14px; height: 14px; }
+  [id$="__header"] .mega-nav--columns .main-nav__item--go:hover { text-decoration: underline; }
+}
+@media (min-width: 769px) {
+  /* design .mm-col: 16px/800 display headings, 15px/20px links */
+  [id$="__header"] .mega-nav--columns .child-nav__item { font-family: var(--heading-font-family); font-size: 16px; line-height: 22px; font-weight: 800; }
+  [id$="__header"] .mega-nav--columns .grandchild-nav__item { font-size: 15px !important; line-height: 20px; padding: 5px 0 !important; color: var(--ag-ink); }
+  [id$="__header"] .mega-nav--columns .grandchild-nav__item:hover { color: var(--ag-blue); text-decoration: underline; }
+  [id$="__header"] .mega-nav--columns .main-nav__item--go .icon { display: none; }
+  [id$="__header"] .mega-nav--columns .main-nav__item--go::after { content: "\203A"; font-size: 16px; line-height: 1; }
+}
+
+/* Product page, sold out: the design swaps the buy row (qty + button) for an email field and a "Notify me" button */
+.product-info__sticky:has(.advent-avail--out) .product-info__block:has(> product-form) { display: none; }
+.product-signup .input-with-button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; background: transparent; box-shadow: none; border-radius: 0; }
+.product-signup .input-with-button:focus-within { box-shadow: none; }
+.product-signup .input-with-button .input {
+  margin: 0;
+  height: 52px;
+  padding-inline: 12px;
+  border: 1px solid var(--ag-border-strong);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ag-ink);
+  font-size: 15px;
+}
+.product-signup .input-with-button .input:focus { border-color: var(--ag-blue); outline: 2px solid var(--ag-blue-tint); outline-offset: 0; }
+.product-signup .input-with-button .btn {
+  min-height: 52px;
+  height: 52px;
+  padding-inline: 24px;
+  border-radius: var(--ag-radius-md);
+  background: var(--ag-blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.product-signup .input-with-button .btn:hover { background: var(--ag-blue-hover); }
+.product-signup .input-with-button .btn svg { display: none; }
+.product-signup .input-with-button .btn .visually-hidden { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; overflow: visible !important; clip: auto !important; clip-path: none !important; white-space: nowrap; }
+
+/* ---------- Department mega menus (25 November 2026) ----------
+   Preorders, Just Arrived, Roleplaying, Accessories and Sale use the Board Games sidebar layout.
+   Card tint follows each department's colour family in the Digital Style Guide (Product categories):
+   Preorders Advent Blue 100, Just Arrived Sun 100, Board Games Advent Sky 50, Roleplaying Meadow 100,
+   Accessories Ink 100, Sale Advent Orange 50. data-advent-dept is the top-level link handle (PATCHES 25). */
+[id$="__header"] [data-advent-dept="preorders"] .grandchild-nav__item { --tile: #e8eef8; }
+[id$="__header"] [data-advent-dept="just-arrived"] .grandchild-nav__item { --tile: #fcf3cc; }
+[id$="__header"] [data-advent-dept="roleplaying"] .grandchild-nav__item { --tile: #e3f2e9; }
+[id$="__header"] [data-advent-dept="accessories"] .grandchild-nav__item { --tile: #eef0f3; }
+[id$="__header"] [data-advent-dept="sale"] .grandchild-nav__item { --tile: #fdeee3; }
+
+/* ---------- About: Our story (25 November 2026) ----------
+   Design about.html: plain white section, 50/50 photo and copy, 18px body, then the BGG line
+   (Powered by BGG logo, muted 14px text, plain link). Its own key (ourstory) so the home
+   brand story band rules ([id$="__story"]: blue tint, floating pieces, button row) don't apply. */
+[id$="__ourstory"] .media-with-text__media { border-radius: var(--ag-radius-lg); overflow: hidden; }
+[id$="__ourstory"] .rte p { font-size: 18px; line-height: 28px; max-width: 56ch; }
+[id$="__ourstory"] .rte p:has(a[href*="boardgamegeek.com/user"]) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 24px; padding-inline-start: 0; min-height: 32px; background: none; font-size: 14px; line-height: 20px; color: var(--ag-ink-muted); }
+[id$="__ourstory"] .rte p:has(a[href*="boardgamegeek.com/user"])::before { content: ""; flex: none; width: 100px; height: 32px; background: url("https://cdn.shopify.com/s/files/1/0781/6849/0176/files/powered-by-bgg.png?width=200") left center / contain no-repeat; }
+[id$="__ourstory"] .rte p a[href*="boardgamegeek.com/user"] { color: var(--ag-blue); font-weight: 600; }
+@media (min-width: 900px) {
+  [id$="__ourstory"] .section { margin-block: 0; padding-block: 48px; }
+  [id$="__ourstory"] .media-with-text { max-width: none; margin: 0; padding-inline: 0; gap: 64px; align-items: center; }
+  [id$="__ourstory"] .media-with-text__media { flex: 1 1 0; max-width: none; aspect-ratio: 4 / 3; }
+  [id$="__ourstory"] .media-with-text__media .media { height: 100%; padding-top: 0; }
+  [id$="__ourstory"] .media-with-text__text { flex: 1 1 0; margin: 0; padding: 0 !important; min-width: 0; }
+}
+
+/* ---------- Product page QA fixes (25 November 2026) ----------
+   Design product.html: no frame lines around the gallery and buy box, a 1px line above the price,
+   muted grey vendor link. */
+/* product-page.css loads after advent.css, so these need the extra body specificity */
+body .product-main .product-media,
+body .product-main + .product-details > .container { border-inline-end: 0; }
+body .shopify-section + .product-main::before,
+body .product-details + .shopify-section::before,
+body .product-main + .shopify-section:not(.product-details)::before { display: none; }
+body .product-main .product-info::after { display: none; } /* the 1px divider beside the sticky buy box */
+.product-info .product-vendor-sku a, .product-info [class*="vendor"] a { color: var(--ag-ink-muted); text-decoration: none; }
+.product-info .product-vendor-sku a:hover, .product-info [class*="vendor"] a:hover { color: var(--ag-blue); text-decoration: underline; }
+body .product-info .product-info__block.product-price { border-top: 1px solid var(--ag-border); padding-top: 16px; }
+
+/* ---------- Content pages QA fixes (25 November 2026) ---------- */
+/* Rich text title and contact CTA: Enterprise adds a mobile gutter on every block, which doubled the inset
+   inside the CTA card (the email button wrapped). The card already has its own padding. */
+[id$="__cta"] .section__block, [id$="__title"] .section__block { padding-inline: 0; }
+[id$="__cta"] .rte { font-size: 18px; line-height: 28px; color: var(--ag-ink-muted); }
+[id$="__cta"] .btn { white-space: nowrap; }
+@media (max-width: 899px) { [id$="__cta"] .section__block--buttons .btn { flex: 1 1 100%; justify-content: center; } }
+/* Blog header: intro centred under the title (design .blog-head, 720px) */
+.flex-col.text-center > .rte.reading-width--inline { margin-inline: auto; max-width: 720px; }
+/* Article hero: fill the text column width, crop to 520px, rounded; keep a gutter and radius on mobile */
+.article__image img { width: 100%; height: 100%; max-height: 520px; object-fit: cover; }
+@media (max-width: 768px) { .article__image--page.md-down\:-mx-gutter { margin-inline: 0; } }
+/* About (design about.html at 1440px): Meet Dean has a square photo and 18px body text, copy first on mobile;
+   hero heading clamp(32px, 3.2vw, 48px); Why buy titles 18/700 with muted 15px descriptions. */
+[id$="__dean"] .rte p { font-size: 18px; line-height: 28px; }
+@media (min-width: 900px) { [id$="__dean"] .media-with-text__media { aspect-ratio: 1; } }
+@media (max-width: 899px) { [id$="__dean"] .media-with-text { display: flex; flex-direction: column-reverse; } }
+.template-page [id$="__hero"] h1, [id$="__hero"] .image-banner h1 { font-size: clamp(32px, 3.2vw, 48px); line-height: 1.1; }
+[id$="__values"] .icons-with-text__title, [id$="__values"] h3 { font-size: 18px; line-height: 24px; font-weight: 700; }
+[id$="__values"] .icons-with-text__text, [id$="__values"] .rte { font-size: 15px; line-height: 22px; color: var(--ag-ink-muted); }
+/* Blog "Need a hand?" band (design blog.html): grey tint band, 18px body, orange "Ask Dean" button.
+   Scoped with :has(.media-with-text) because the Help page uses the same "help" key for its FAQ section. */
+[id$="__help"] .section:has(.media-with-text) { margin-block: 0; padding-block: 48px; background: var(--ag-surface-subtle); }
+[id$="__help"] .media-with-text .rte p { font-size: 18px; line-height: 28px; }
+[id$="__help"] .media-with-text .rte p:last-child:has(> a:only-child) a {
+  display: inline-flex; align-items: center; min-height: 48px; margin-top: 8px; padding: 0 24px;
+  border-radius: var(--ag-radius-md); background: var(--ag-cta); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none;
+}
+[id$="__help"] .media-with-text .rte p:last-child:has(> a:only-child) a:hover { background: var(--ag-cta-hover); }
+/* Article: a full section of space above Related articles (design ~120px) */
+.template-article [id$="__related"] .section, [id$="__related"] .section { margin-top: 96px; }
+/* Home: New to preorder sits on a full-width grey band (design .sec--tint), like the Staff picks band */
+[id$="__new_preorder"] .section,
+[id$="__new_preorder"] .color-scheme--1 { background: var(--ag-surface-subtle); }
+[id$="__new_preorder"] .section { margin-block: 0; padding-block: 48px; }
+/* Brands A-Z: two columns on phones (design: columns 2 at 600px and below) */
+@media (max-width: 600px) { .advent-az-grid { columns: 2; column-gap: 16px; } }
+
+/* ---------- Collection QA fixes (25 November 2026) ---------- */
+/* Product card body: availability line sits at the bottom of the body, above the button (design .ag-card__stock) */
+.card--product .card__info { display: flex; flex: 1 1 auto; flex-direction: column; }
+.card--product .card__info-inner { display: flex !important; flex: 1 1 auto; flex-direction: column; }
+/* Stats line (RPG system · kind, accessory size · pack · Made for): at most 2 lines so a long list can't stretch the row */
+.advent-card-stats.advent-card-stats--line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+/* Availability line (snippets/advent-card-avail.liquid). Colours from design.css: success, warning, brand blue, sky text, danger */
+.advent-card-avail { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 8px; font-size: 13px; line-height: 18px; }
+.advent-card-avail__line { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.advent-card-avail__line::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.advent-card-avail--in { color: #1e6a3e; }
+.advent-card-avail--supplier { color: #a35407; }
+.advent-card-avail--preorder { color: var(--ag-blue); }
+.advent-card-avail--coming { color: var(--ag-sky-text); }
+.advent-card-avail--out { color: #b42318; }
+.advent-card-avail__sub { overflow: hidden; padding-inline-start: 14px; color: var(--ag-ink-muted); font-size: 12px; line-height: 16px; white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 768.98px) { .advent-card-avail__sub { white-space: normal; } }
+/* Sold out: outlined Notify me button (links to the product page) */
+.card--product .card__quick-add .btn.advent-notify-btn {
+  display: flex; align-items: center; justify-content: center; min-height: 44px;
+  border: 1px solid var(--ag-blue); border-radius: var(--ag-radius-md);
+  background: #fff; color: var(--ag-blue); font-weight: 600; text-decoration: none; opacity: 1;
+}
+.card--product .card__quick-add .btn.advent-notify-btn:hover { background: var(--ag-blue-tint); color: var(--ag-blue); }
+/* Badges wrap before the wishlist heart instead of running under it */
+.advent-badges { right: 48px; }
+
+/* Cards inside any grid or carousel: no Enterprise "contained" padding (search used to inset the image and button) */
+.grid .card.card--product.card--product-contained { padding: 0; }
+
+/* Collection and search grids on phones: 2 columns, 12px gap, separate rounded bordered cards (Enterprise ran them edge to edge) */
+@media (max-width: 768.98px) {
+  custom-pagination.main-products-grid[data-layout=grid] .grid-cols-2 {
+    margin: 0; column-gap: 12px; row-gap: 12px; border-top: 0; background: none;
+  }
+  custom-pagination.main-products-grid[data-layout=grid] .grid-cols-2 > li:nth-child(n) { border: 0; }
+  custom-pagination.main-products-grid[data-layout=grid] .grid-cols-2 .card { padding: 0; }
+  custom-pagination.main-products-grid[data-layout=grid] .grid-cols-2 .card.card--product { border: 1px solid var(--ag-border); }
+}
+
+/* Home carousels on phones: 12px between cards, every card keeps its own border */
+@media (max-width: 599.98px) {
+  .carousel .small__grid.grid { --column-gap: 12px; }
+  .carousel .small__grid .slider__item:not(:last-child) .card.card--product.card--product-contained:not(.card--highlight-product),
+  .carousel .small__grid .slider__item:not(:last-child):has(.card--product-contained.card--highlight-product) + .slider__item:not(:last-child) .card.card--product.card--product-contained { border: 1px solid var(--ag-border); }
+}
+
+/* Filter sidebar: 280px column, 32px gap, no divider (Enterprise: ~241px plus a rule) */
+@media (min-width: 1024px) {
+  custom-pagination.main-products-grid .main-products-grid__filters {
+    flex: 0 0 280px; width: 280px; margin-inline-end: 32px; padding-inline-end: 0; border-inline-end: 0;
+  }
+}
+.main-products-grid__filters .price-range__input-separator { margin-inline: 8px; color: var(--ag-ink-muted); font-size: 14px; }
+
+/* Pagination: chevron-only boxed arrows, "Showing 1-48 of 2,379" underneath */
+.pagination .pagination__arrow { padding-inline: 0; }
+.pagination .pagination__arrow-icon { display: flex; }
+.pagination .pagination__arrow .icon { width: 16px; height: 16px; }
+.pagination .pagination__page-link:hover, .pagination .pagination__arrow:hover { border-color: var(--ag-ink); }
+.pagination.mb-10:has(+ .advent-pagination-showing) { margin-bottom: 12px; }
+.advent-pagination-showing { margin: 0 0 40px; color: var(--ag-ink-muted); font-size: 14px; line-height: 20px; text-align: center; }
+
+/* Section header "View all" links and the promo tile link: blue, no underline, chevron (design .view-all) */
+.section__header a.link,
+.card--promo a.link {
+  display: inline-flex; align-items: center; gap: 4px; width: auto;
+  color: var(--ag-blue); font-weight: 600; text-decoration: none; white-space: nowrap; opacity: 1;
+}
+.section__header a.link::after,
+.card--promo a.link::after {
+  content: ""; flex: none; width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.section__header a.link:hover,
+.card--promo a.link:hover { opacity: 1; text-decoration: underline; }
+
+/* Grid promo tile (strategy etc.): image fills the upper area, copy at the bottom with the eyebrow above the title */
+.card--promo { min-height: 260px; }
+.card--promo .card--promo__media { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center; }
+.card--promo .card--promo__media .media { width: 100%; }
+.card--promo .card--promo__info.promo--grow { flex: 0 0 auto; }
+.card--promo .card--promo__info > div { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.card--promo .card--promo__info > div.promo--grow { flex-grow: 0; }
+.card--promo .card--promo__content { order: 1; }
+.card--promo .card--promo__content p { margin: 0; }
+.card--promo .card__title { order: 2; margin: 0; }
+
+/* Preorders steps: number circle level with the step heading */
+[id$="__steps"] .card__info { padding-top: 0; }
+[id$="__steps"] .card__title { margin-top: 0; }
+
+/* Roleplaying: banner 40px, systems 32px, New to roleplaying 32px, then products (Enterprise section margins and padding reset) */
+[id$="__banner"]:has(+ [id$="__systems"]) { margin-bottom: 40px; }
+[id$="__systems"] > .section,
+[id$="__systems"] > .container > .section { margin-top: 0; margin-bottom: 32px; padding-block: 0; }
+[id$="__newrpg"] > .section { margin: 0 0 32px; padding-block: 0; }
+[id$="__newrpg"] + [id$="__products"] { margin-top: 0; }
+[id$="__systems"] + [id$="__products"] { margin-top: 0; }
+
+/* Shop by system: square tiles, cover contained in the tile (design .sys .im), 6 across desktop, 3 on tablet and phone */
+[id$="__systems"] .card__media .media { padding-top: 100% !important; }
+[id$="__systems"] ul.grid { gap: 16px; }
+@media (max-width: 899.98px) { [id$="__systems"] ul.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { [id$="__systems"] ul.grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* New to roleplaying band: 96px image, copy right after it, button far right; phones: button full width on its own row */
+[id$="__newrpg"] .media-with-text { grid-template-columns: 96px minmax(0, 1fr) auto; column-gap: 24px; row-gap: 0; }
+[id$="__newrpg"] .media-with-text__text,
+[id$="__newrpg"] .media-with-text__text > div { display: contents; }
+[id$="__newrpg"] .media-with-text__media { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: 96px; margin: 0; transform: none; }
+[id$="__newrpg"] .media-with-text .section__block { grid-column: 2; margin: 0; }
+[id$="__newrpg"] .media-with-text .section__block.section__block--heading { grid-row: 1; align-self: end; }
+[id$="__newrpg"] .media-with-text .section__block.rte { grid-row: 2; align-self: start; margin-top: 4px; }
+[id$="__newrpg"] .media-with-text .section__block.section__block--button { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin: 0; }
+@media (max-width: 768.98px) {
+  [id$="__newrpg"] .media-with-text { grid-template-columns: 96px minmax(0, 1fr); }
+  [id$="__newrpg"] .media-with-text .section__block.section__block--button { grid-column: 1 / -1; grid-row: 3; margin-top: 24px; }
+  [id$="__newrpg"] .media-with-text .section__block--button .btn { width: 100%; }
+}
+
+/* Recently viewed: same round arrows under the row as the home carousels */
+@media (min-width: 769px) {
+  recently-viewed .carousel:not([inactive]) > .container { padding-bottom: 52px; }
+  recently-viewed .carousel:not([inactive]) .slider-nav:not(.slide-nav--inline) {
+    top: auto; right: var(--gutter); bottom: 0; transform: none; display: flex; flex-direction: row-reverse; gap: 8px;
+  }
+  recently-viewed .slider-nav__btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; min-width: 40px; padding: 0; margin: 0; border-radius: 50%; }
+}
+
+/* Menu cards match their icon (26 November 2026). The card colour follows the icon's colour family (data-tone from
+   advent-menu-icon), so a blue icon never sits on a yellow or orange card. Cards with no icon drop the icon space. */
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item:has(.advent-nav-card__art[data-tone="blue"]) { --tile: #e8eef8; }
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item:has(.advent-nav-card__art[data-tone="green"]) { --tile: #e3f2e9; }
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item:has(.advent-nav-card__art[data-tone="muted"]) { --tile: #eef0f3; }
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item:has(.advent-nav-card__art[data-tone="sun"]) { --tile: #fcf3cc; }
+[id$="__header"] .mega-nav--sidebar .grandchild-nav__item:has(.advent-nav-card__art[data-tone="orange"]) { --tile: #fdeee3; }
+[id$="__header"] .mega-nav--sidebar .advent-nav-card .advent-nav-card__art img { position: static; width: 100%; height: 100%; object-fit: contain; }
+[id$="__header"] .mega-nav--sidebar .main-nav__grandchild .grandchild-nav__item:not(:has(.advent-nav-card)):not(.main-nav__item--go) { padding-right: 16px !important; }
+
+/* Menu icons load from their asset URL instead of inline SVG (26 November 2026): the style guide SVGs use masks with fixed
+   ids, so inline copies of one icon in several menus clashed and lost their outline. Line icons are a CSS mask filled
+   with currentColor, so they keep following the link colour. */
+.advent-line-ic { display: block; width: 100%; height: 100%; background-color: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.advent-nav-thumb .advent-line-ic { width: 20px; height: 20px; }
+
+/* Wishlist (assets/advent-wishlist.js, sections/advent-wishlist-page.liquid) */
+.advent-wish--pdp { position: static; flex: none; margin-inline-start: 8px; }
+.advent-wish--pdp .advent-wish__btn { width: 52px; height: 100%; min-height: 48px; border-radius: 10px; border-color: var(--ag-border); color: var(--ag-ink); }
+.product-info__add-to-cart { align-items: stretch; }
+.product-info__add-to-cart .product-info__add-button { flex: 1 1 auto; }
+/* PATCH 39: the wishlist count uses the cart count's position, so both badges line up */
+.advent-wl__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.advent-wl__title { margin: 0; font-size: 40px; line-height: 46px; }
+.advent-wl__text { margin-top: 8px; max-width: 60ch; color: var(--ag-ink-muted); }
+.advent-wl__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.advent-wl__actions[hidden], .advent-wl__empty[hidden], .advent-wl__loading[hidden] { display: none; }
+.advent-wl__addall { background: var(--ag-orange); border-color: var(--ag-orange); color: #fff; }
+.advent-wl__addall:hover { background: #c9661f; border-color: #c9661f; color: #fff; }
+.advent-wl__status { min-height: 24px; margin: 16px 0 8px; font-size: 14px; color: var(--ag-ink); }
+.advent-wl__status:empty { margin: 8px 0 0; min-height: 0; }
+.advent-wl__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 32px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
+.advent-wl-item { position: relative; }
+.advent-wl__empty, .advent-wl__loading { margin-top: 24px; padding: 40px 24px; border-radius: 10px; background: var(--ag-blue-tint); text-align: center; }
+.advent-wl__empty .btn { margin-top: 16px; }
+@media (max-width: 768px) {
+  .advent-wl__title { font-size: 32px; line-height: 38px; }
+  .advent-wl__actions { width: 100%; }
+  .advent-wl__actions .btn { flex: 1 1 auto; }
+  .advent-wl__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
 }

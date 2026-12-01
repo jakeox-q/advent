@@ -1,0 +1,28 @@
+<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<g>
+<g>
+<mask id="ag-play-mats-line-mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M33.75 15C33.75 14.4033 34.2636 13.831 35.1779 13.409C36.0921 12.9871 37.3321 12.75 38.625 12.75C39.9179 12.75 41.1579 12.9871 42.0721 13.409C42.9864 13.831 43.5 14.4033 43.5 15V40.5C43.5 41.0967 42.9864 41.669 42.0721 42.091C41.1579 42.5129 39.9179 42.75 38.625 42.75C37.3321 42.75 36.0921 42.5129 35.1779 42.091C34.2636 41.669 33.75 41.0967 33.75 40.5V15Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-play-mats-line-mask0_0_1)">
+<g>
+<path d="M6.75 15H36.75C37.5784 15 38.25 15.6716 38.25 16.5V39C38.25 39.8284 37.5784 40.5 36.75 40.5H6.75C5.92157 40.5 5.25 39.8284 5.25 39V16.5C5.25 15.6716 5.92157 15 6.75 15Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<path d="M33.75 15C33.75 14.4033 34.2636 13.831 35.1779 13.409C36.0921 12.9871 37.3321 12.75 38.625 12.75C39.9179 12.75 41.1579 12.9871 42.0721 13.409C42.9864 13.831 43.5 14.4033 43.5 15V40.5C43.5 41.0967 42.9864 41.669 42.0721 42.091C41.1579 42.5129 39.9179 42.75 38.625 42.75C37.3321 42.75 36.0921 42.5129 35.1779 42.091C34.2636 41.669 33.75 41.0967 33.75 40.5V15Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M33.75 15C33.75 15.5967 34.2636 16.169 35.1779 16.591C36.0921 17.0129 37.3321 17.25 38.625 17.25C39.9179 17.25 41.1579 17.0129 42.0721 16.591C42.9864 16.169 43.5 15.5967 43.5 15" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M40.5748 15.0001C40.5748 15.4972 39.7018 15.9001 38.6248 15.9001C37.5478 15.9001 36.6748 15.4972 36.6748 15.0001C36.6748 14.503 37.5478 14.1001 38.6248 14.1001C39.7018 14.1001 40.5748 14.503 40.5748 15.0001Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

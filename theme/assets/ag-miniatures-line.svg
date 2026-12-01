@@ -1,0 +1,96 @@
+<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<g>
+<g>
+<mask id="ag-miniatures-line-mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M17.25 40.5L20.625 27.75H27.375L30.75 40.5H17.25Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M23.9996 27.5251C26.1535 27.5251 27.8996 25.779 27.8996 23.6251C27.8996 21.4712 26.1535 19.7251 23.9996 19.7251C21.8457 19.7251 20.0996 21.4712 20.0996 23.6251C20.0996 25.779 21.8457 27.5251 23.9996 27.5251Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M15 18C18 16.125 30 16.125 33 18C30 19.875 18 19.875 15 18Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M19.125 17.2502L23.25 6.0002C24 4.3502 25.875 4.3502 26.625 6.0002L28.875 17.2502" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<g>
+<path d="M36 12V41.25Z" fill="black"/>
+<path d="M36 12V41.25" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-miniatures-line-mask0_0_1)">
+<g>
+<path d="M38.25 40.5C38.25 42.5711 31.8701 44.25 24 44.25C16.1299 44.25 9.75 42.5711 9.75 40.5C9.75 38.4289 16.1299 36.75 24 36.75C31.8701 36.75 38.25 38.4289 38.25 40.5Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M9.75 40.5V43.125C9.75 44.1196 11.2513 45.0734 13.9237 45.7767C16.5961 46.4799 20.2207 46.875 24 46.875C27.7793 46.875 31.4039 46.4799 34.0763 45.7767C36.7487 45.0734 38.25 44.1196 38.25 43.125V40.5" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<mask id="ag-miniatures-line-mask1_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M23.9996 27.5251C26.1535 27.5251 27.8996 25.779 27.8996 23.6251C27.8996 21.4712 26.1535 19.7251 23.9996 19.7251C21.8457 19.7251 20.0996 21.4712 20.0996 23.6251C20.0996 25.779 21.8457 27.5251 23.9996 27.5251Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M15 18C18 16.125 30 16.125 33 18C30 19.875 18 19.875 15 18Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M19.125 17.2502L23.25 6.0002C24 4.3502 25.875 4.3502 26.625 6.0002L28.875 17.2502" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<g>
+<path d="M36 12V41.25Z" fill="black"/>
+<path d="M36 12V41.25" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-miniatures-line-mask1_0_1)">
+<g>
+<path d="M17.25 40.5L20.625 27.75H27.375L30.75 40.5H17.25Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M20.625 33.75H27.375" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<mask id="ag-miniatures-line-mask2_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M15 18C18 16.125 30 16.125 33 18C30 19.875 18 19.875 15 18Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M19.125 17.2502L23.25 6.0002C24 4.3502 25.875 4.3502 26.625 6.0002L28.875 17.2502" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<g>
+<path d="M36 12V41.25Z" fill="black"/>
+<path d="M36 12V41.25" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-miniatures-line-mask2_0_1)">
+<g>
+<path d="M27.8996 23.6251C27.8996 25.779 26.1535 27.5251 23.9996 27.5251C21.8457 27.5251 20.0996 25.779 20.0996 23.6251C20.0996 21.4712 21.8457 19.7251 23.9996 19.7251C26.1535 19.7251 27.8996 21.4712 27.8996 23.6251Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<mask id="ag-miniatures-line-mask3_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<g>
+<path d="M36 12V41.25Z" fill="black"/>
+<path d="M36 12V41.25" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-miniatures-line-mask3_0_1)">
+<g>
+<path d="M15 18C18 16.125 30 16.125 33 18C30 19.875 18 19.875 15 18Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M19.125 17.2502L23.25 6.0002C24 4.3502 25.875 4.3502 26.625 6.0002L28.875 17.2502" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<path d="M36 12V41.25" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M38.5502 9.3752C38.5502 10.7835 37.4085 11.9252 36.0002 11.9252C34.5919 11.9252 33.4502 10.7835 33.4502 9.3752C33.4502 7.96687 34.5919 6.8252 36.0002 6.8252C37.4085 6.8252 38.5502 7.96687 38.5502 9.3752Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

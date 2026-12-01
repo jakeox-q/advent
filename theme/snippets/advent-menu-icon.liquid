@@ -1,0 +1,192 @@
+{%- comment -%}
+  Advent: small line icon in front of a menu link, from the Digital Style Guide icon library (assets/ag-*-line.svg).
+  Picks the icon from the link title, so renaming a link to one of the names below picks up its icon; unknown titles get none.
+  Usage: {%- render 'advent-menu-icon', title: link.title -%}  (card: true gives the colour icon for a menu card)
+  dept: the top-level link handle. It picks the department's icon for sidebar thumbs with no icon of their own, and the d20 for Dice under Roleplaying.
+  Icons load from their asset URL, never inlined: the style guide SVGs use masks with fixed ids, and inlined copies of the
+  same icon in several (hidden) menus broke each other. Line icons are drawn as a CSS mask in currentColor (.advent-line-ic).
+{%- endcomment -%}
+{%- liquid
+  assign key = title | handleize
+  assign icon = blank
+  case key
+    when 'preorders', 'new-to-preorder', 'all-preorders', 'rpg-preorders'
+      assign icon = 'preorders'
+    when 'how-preorders-work'
+      assign icon = 'friendly-support'
+    when 'by-type'
+      assign icon = 'collections'
+    when 'new-arrivals'
+      assign icon = 'just-arrived'
+    when 'protect'
+      assign icon = 'sleeves'
+    when 'upgrade'
+      assign icon = 'component-upgrades'
+    when 'play'
+      assign icon = 'dice'
+    when 'browse-all', 'all-roleplaying'
+      assign icon = 'roleplaying'
+    when 'rpg-accessories'
+      assign icon = 'rpg-dice'
+    when 'coming-soon'
+      assign icon = 'release-date'
+    when 'kickstarter'
+      assign icon = 'kickstarter'
+    when 'board-games', 'new-board-games'
+      assign icon = 'board-games'
+    when 'expansions', 'new-expansions', 'all-expansions', 'expansions-on-preorder'
+      assign icon = 'expansions'
+    when 'rpgs', 'new-rpgs', 'roleplaying', 'all-roleplaying-games'
+      assign icon = 'roleplaying'
+    when 'accessories', 'new-accessories'
+      assign icon = 'accessories'
+    when 'back-in-stock', 'all-back-in-stock'
+      assign icon = 'back-in-stock'
+    when 'everything-new', 'just-arrived'
+      assign icon = 'just-arrived'
+    when 'game-type'
+      assign icon = 'strategy'
+    when 'player-count'
+      assign icon = '3-4-players'
+    when 'rankings-awards'
+      assign icon = 'award-winners'
+    when 'strategy', 'euro-heavyweights'
+      assign icon = 'strategy'
+    when 'family'
+      assign icon = 'family'
+    when 'party'
+      assign icon = 'party'
+    when 'thematic'
+      assign icon = 'thematic'
+    when 'wargames'
+      assign icon = 'wargames'
+    when 'abstract'
+      assign icon = 'abstract'
+    when 'children-s', 'childrens', 'kids'
+      assign icon = 'kids'
+    when 'card-games'
+      assign icon = 'card-games'
+    when 'solo', 'solo-games'
+      assign icon = 'solo'
+    when 'two-player'
+      assign icon = 'two-player'
+    when '3-4-players'
+      assign icon = '3-4-players'
+    when 'big-groups-6'
+      assign icon = 'big-groups-6'
+    when 'best-sellers'
+      assign icon = 'best-sellers'
+    when 'bgg-top-100'
+      assign icon = 'bgg-top-100'
+    when 'gateway-games', 'openers-light-fun'
+      assign icon = 'gateway-games'
+    when 'award-winners', 'spiel-des-jahres', 'kinderspiel-des-jahres', 'deutscher-spiele-preis', 'international-gamers-award', 'meeple-s-choice', 'meeples-choice'
+      assign icon = 'award-winners'
+    when 'lcgs-miniatures', 'all-living-card-games'
+      assign icon = 'lcgs-and-miniatures'
+    when 'all-miniatures-games'
+      assign icon = 'miniatures'
+    when 'hard-to-find'
+      assign icon = 'hard-to-find'
+    when 'collections', 'staff-picks'
+      assign icon = 'collections'
+    when 'fantasy'
+      assign icon = 'fantasy'
+    when 'sci-fi'
+      assign icon = 'sci-fi'
+    when 'horror', 'horror-modern'
+      assign icon = 'horror'
+    when 'starter-sets'
+      assign icon = 'starter-sets'
+    when 'core-rulebooks'
+      assign icon = 'core-rulebooks'
+    when 'solo-rpgs'
+      assign icon = 'solo-rpgs'
+    when 'miniatures'
+      assign icon = 'miniatures'
+    when 'maps-tiles', 'maps-and-tiles'
+      assign icon = 'maps-and-tiles'
+    when 'gm-screens'
+      assign icon = 'gm-screens'
+    when 'rpg-dice'
+      assign icon = 'rpg-dice'
+    when 'dice'
+      assign icon = 'dice'
+      if dept == 'roleplaying'
+        assign icon = 'rpg-dice'
+      endif
+    when 'sleeves'
+      assign icon = 'sleeves'
+    when 'inserts-organisers', 'inserts-and-organisers'
+      assign icon = 'inserts-and-organisers'
+    when 'tokens-scenery', 'tokens-and-scenery'
+      assign icon = 'tokens-and-scenery'
+    when 'coins'
+      assign icon = 'coins'
+    when 'component-upgrades'
+      assign icon = 'component-upgrades'
+    when 'play-mats'
+      assign icon = 'play-mats'
+    when 'sale', 'weekly-sale', 'clearance', 'all-sale'
+      assign icon = 'sale'
+    when 'dings-dents', 'dings-and-dents'
+      assign icon = 'dings-and-dents'
+    when 'gift-cards'
+      assign icon = 'gift-cards'
+  endcase
+  if icon == blank and thumb
+    case dept
+      when 'preorders'
+        assign icon = 'preorders'
+      when 'just-arrived'
+        assign icon = 'just-arrived'
+      when 'roleplaying'
+        assign icon = 'roleplaying'
+      when 'accessories'
+        assign icon = 'accessories'
+      when 'sale'
+        assign icon = 'sale'
+    endcase
+  endif
+-%}
+{%- if thumb -%}
+  {%- comment -%} Thumb mode: line icon on a tinted 36px square for sidebar menu items; tint cycles blue, sun, orange, sky, green, muted {%- endcomment -%}
+  {%- if icon == blank -%}{%- assign icon = 'board-games' -%}{%- endif -%}
+  {%- assign tints = 'blue,sun,orange,sky,green,muted' | split: ',' -%}
+  {%- assign tint_index = thumb | minus: 1 | modulo: 6 -%}
+  {%- assign file = 'ag-' | append: icon | append: '-line.svg' -%}
+  <span class="advent-nav-thumb advent-tint--{{ tints[tint_index] }}" aria-hidden="true"><i class="advent-line-ic" style="--ic: url({{ file | asset_url }})"></i></span>
+{%- elsif card -%}
+  {%- comment -%}
+    Card mode: the full-colour icon for a menu card, or nothing when the title has no icon (game lines such as D&D get none).
+    The board game categories use the same stickers as the home page's "Find your next game" tiles.
+    data-tone is the icon's colour family; advent.css colours the card to match, so a blue icon never sits on a yellow card.
+  {%- endcomment -%}
+  {%- if icon != blank -%}
+    {%- assign sticker = false -%}
+    {%- case icon -%}
+      {%- when 'strategy', 'family', 'party', 'thematic', 'wargames', 'solo', 'two-player', 'kids' -%}
+        {%- assign sticker = true -%}
+    {%- endcase -%}
+    {%- assign tone = 'blue' -%}
+    {%- case icon -%}
+      {%- when 'roleplaying', 'rpg-dice', 'fantasy', 'sci-fi', 'horror', 'starter-sets', 'core-rulebooks', 'solo-rpgs', 'miniatures', 'maps-and-tiles', 'gm-screens', 'kids' -%}
+        {%- assign tone = 'green' -%}
+      {%- when 'accessories', 'sleeves', 'inserts-and-organisers', 'tokens-and-scenery', 'coins', 'component-upgrades', 'play-mats', 'dice', 'wargames' -%}
+        {%- assign tone = 'muted' -%}
+      {%- when 'just-arrived', 'family' -%}
+        {%- assign tone = 'sun' -%}
+      {%- when 'sale', 'party', 'solo' -%}
+        {%- assign tone = 'orange' -%}
+    {%- endcase -%}
+    {%- if sticker -%}
+      <span class="advent-nav-card__art" data-tone="{{ tone }}" aria-hidden="true"><img src="{{ 'advent-sticker-' | append: icon | append: '.svg' | asset_url }}" alt="" width="120" height="120" loading="lazy"></span>
+    {%- else -%}
+      {%- assign file = 'ag-' | append: icon | append: '.svg' -%}
+      <span class="advent-nav-card__art" data-tone="{{ tone }}" aria-hidden="true"><img src="{{ file | asset_url }}" alt="" width="73" height="73" loading="lazy"></span>
+    {%- endif -%}
+  {%- endif -%}
+{%- elsif icon != blank -%}
+  {%- assign file = 'ag-' | append: icon | append: '-line.svg' -%}
+  <span class="advent-nav-icon" aria-hidden="true"><i class="advent-line-ic" style="--ic: url({{ file | asset_url }})"></i></span>
+{%- endif -%}

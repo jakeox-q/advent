@@ -11,7 +11,7 @@
   if rpg.system != blank or rpg.product_kind != blank
     assign kind = 'rpg'
     assign tab2 = 'advent.tabs.book_details' | t
-  elsif adv.sleeve_size != blank or adv.related_game_names != blank or adv.pack_quantity != blank
+  elsif product.type == 'Accessory' or product.type == 'Sleeves' or adv.sleeve_size != blank or adv.related_game_names != blank or adv.pack_quantity != blank
     assign kind = 'accessory'
     assign tab2 = 'advent.tabs.details' | t
   endif
@@ -35,7 +35,7 @@
       {%- if bgg.expands.value != blank -%}<div><dt>{{ 'advent.specs.base_game' | t }}</dt><dd><a href="{{ bgg.expands.value.url }}">{{ bgg.expands.value.title | escape }}</a></dd></div>{%- endif -%}
       {%- if kind == 'rpg' -%}
         {%- if rpg.system.value != blank -%}<div><dt>{{ 'advent.stats.system' | t }}</dt><dd>{{ rpg.system.value.name }}</dd></div>{%- endif -%}
-        {%- if rpg.product_kind != blank -%}<div><dt>{{ 'advent.stats.category' | t }}</dt><dd>{{ rpg.product_kind.value }}</dd></div>{%- endif -%}
+        {%- if rpg.product_kind != blank -%}<div><dt>{{ 'advent.stats.category' | t }}</dt><dd>{%- render 'advent-rpg-kind', kind: rpg.product_kind.value -%}</dd></div>{%- endif -%}
       {%- endif -%}
       {%- if kind == 'accessory' -%}
         {%- if adv.sleeve_size != blank -%}<div><dt>{{ 'advent.stats.sleeve_size' | t }}</dt><dd>{{ adv.sleeve_size.value }}</dd></div>{%- endif -%}
@@ -45,7 +45,17 @@
       {%- endif -%}
       {%- if bgg.designers.value != blank -%}<div><dt>{{ 'advent.specs.designer' | t }}</dt><dd>{% for x in bgg.designers.value %}{{ x.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>{%- endif -%}
       {%- if bgg.artists.value != blank -%}<div><dt>{{ 'advent.specs.artist' | t }}</dt><dd>{% for x in bgg.artists.value %}{{ x.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>{%- endif -%}
-      {%- if product.vendor != blank -%}<div><dt>{{ 'advent.stats.publisher' | t }}</dt><dd>{{ product.vendor | link_to_vendor }}</dd></div>{%- endif -%}
+      {%- if product.vendor != blank -%}
+        {%- liquid
+          assign vendor_handle = product.vendor | handle
+          if collections[vendor_handle].handle == vendor_handle
+            assign vendor_url = collections[vendor_handle].url
+          else
+            assign vendor_url = product.vendor | url_for_vendor
+          endif
+        -%}
+        <div><dt>{{ 'advent.stats.publisher' | t }}</dt><dd>{{ product.vendor | link_to: vendor_url }}</dd></div>
+      {%- endif -%}
       {%- if bgg.type.value != blank -%}<div><dt>{{ 'advent.specs.game_type' | t }}</dt><dd>{{ bgg.type.value | join: ', ' }}</dd></div>{%- endif -%}
       {%- if bgg.categories.value != blank -%}<div><dt>{{ 'advent.tags.categories' | t }}</dt><dd>{% for x in bgg.categories.value %}{{ x.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>{%- endif -%}
       {%- if bgg.mechanics.value != blank -%}<div><dt>{{ 'advent.tags.mechanics' | t }}</dt><dd>{% for x in bgg.mechanics.value %}{{ x.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>{%- endif -%}

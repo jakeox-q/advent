@@ -90,7 +90,65 @@ The design already marks `advent-product-videos` and `advent-note-faq` as custom
 - **Collections updated:** template assignments on Preorders, New to Preorder, Coming Soon, Just Arrived, Roleplaying, Accessories; descriptions on Board Games, Preorders, Roleplaying, Accessories from the design.
 - **Metafield definitions added:** collection `advent.seo_heading`, `advent.seo_text`. Board Games has sample copy.
 - **Files:** 16 design images uploaded.
+- **Collection rules (24 November 2026, after the full product import):** the empty condition source on each collection was filled in (no collections deleted). Board Games = type Board Game or Puzzle; new `card-games` (Card Game) and `expansions` (Expansion), both published; Roleplaying = RPG; Accessories = Accessory or Sleeves. Those five cover every product and each stays under Shopify's 5,000-product filter limit. Preorders / New to Preorder = tag `preorder`; Just Arrived = tags `new-arrival`, `back-in-stock`; Sale = compare-at above $0 or tags `clearance`, `dings-dents`. Game-type, player-count and complexity collections combine board or card game with `bgg.type`, `bgg.categories`, `bgg.min_players`/`max_players` or `bgg.weight`. RPG system collections use `rpg.system`. `bgg.type`, `bgg.categories` and `rpg.system` were enabled for smart collections. Coming Soon and Staff Picks remain manual and empty. Main menu: Board Games > Card games now links to `/collections/card-games` and Expansions > All expansions to `/collections/expansions` (61 other links still `#`).
+- **Collection filters and fixes (24 November 2026, live theme):**
+  - Filters now follow the design: 16px group spacing, counts without brackets, pill-style applied filters ("Players: 2 ×"), 36px price inputs and a slim slider.
+  - Only the first 3 groups (and any in use) start open.
+  - Lists over 12 values (Publisher, Category, Mechanic) get a search box and a 176px scroll area. Shopify returns at most 100 values per filter, so Publisher shows the top 100 publishers in each collection.
+  - The collection banner image is off on all collection templates (Strategy was showing its home tile icon).
+  - The home "Find your next game" tiles are clickable across the whole tile.
+  - Staff recommendations has 48px padding.
+  - See theme/PATCHES.md 16-18.
+  - Search & Discovery filters added: Designer (`bgg.designers`), Artist (`bgg.artists`), Stock (`advent.availability_state`, values grouped: In stock = in_stock; Available from supplier = at_supplier; Preorder = preorder; Out of stock = out_of_stock, no_supplier, ordered. `ordered` moved from supplier to Out of stock on 1 Dec: Dean says it means sold out and reordered, not buyable), RPG category (`rpg.product_kind`), Setting (`rpg.setting`). Stock is ordered second, after Availability. Still missing from the design: Series (values need tidying), Offers, Accessory type, Sleeve size, Made for (data).
+- **Brands A-Z (24 November 2026, live theme):**
+  - The `advent-brands-az` section now lists every product vendor from `shop.vendors` by default (setting "Brands to list"). Each one links to Shopify's automatic vendor page (`/collections/vendors?q=…`), which isn't an admin collection.
+  - The old `brands` menu (93 names from the design) had 25 links that 404'd, because the names didn't match the imported vendors (e.g. "GMT Games" vs "GMT", "Czech Games Edition" vs "Czech Games Edition (CGE)"). It's kept as an optional source but no longer used.
+  - Non A-Z starts (numbers, symbols, accents) group under #.
+  - The 8 featured publisher logos now link to their vendor pages.
+  - 816 publishers listed; all 824 links checked and return products.
+- **Brand collections (24 November 2026):**
+  - 816 smart collections, one per vendor (rule: vendor equals the name), published to the Online Store.
+  - The handle is the plain brand name (e.g. `/collections/edge`), with template `collection.brand` and metafield `advent.collection_kind` = Brand.
+  - Brands A-Z links each publisher to its collection (only when that collection uses the brand template), otherwise to Shopify's vendor page.
+  - The other 28 collections have `advent.collection_kind` set: Category, Game type, RPG system, Promotion or Home page.
+  - Shopify can't filter the admin Collections list by metafield or template, so grouping uses saved views on handles. Admin > Products > Collections now has these views: Categories, Game types, RPG systems, Promotions and Brands.
+    - Brands = every collection except the 29 non-brand handles.
+    - When adding a new category, game type, RPG system or promotion collection, add its handle to that view and to the exclusion list in Brands.
+  - Brand handles match Shopify's own handleize, so apostrophes are dropped (e.g. `adams-apple-games`) and "Alion – by Dr Ø" is `alion-by-dr-o`. On the A-Z page, a fallback link carries `data-brand-handle` showing the handle it looked for.
+  - `/collections/gift-cards` (Category) collects products with type "Gift Card", "Gift card" in the title, or the `gift-card` tag. The home gift card button and the footer link point there.
+  - Each new vendor needs a brand collection made (ideally by the import). Until then it falls back to the vendor page.
+- **Style guide icons (24 November 2026, live theme):**
+  - 57 icons from the Digital Style Guide, each in colour (`assets/ag-*.svg`) and line (`assets/ag-*-line.svg`, currentColor), plus the 8 category stickers (`assets/advent-sticker-*.svg`, also in Files).
+  - Mega menus follow the design. Column menus have no icons and a "Shop all ›" under each column. The Board Games sidebar has tinted icon squares, a light-blue active row, a divider, "All board games" at the foot, and a heading with "Shop all" over each panel. Its cards match the home tiles: title and sub on the card, sticker or colour icon on the right (`snippets/advent-menu-icon.liquid`, PATCHES 19-21).
+  - The Board Games mega menu keeps its cards. Game-type collection images are now the stickers; Abstract (added 25 November, it was falling back to a product photo), Card games, Expansions, Best sellers, Gateway games and Staff picks use their department-colour icons. Links with no collection behind them get a card with the matching colour icon. Card tints match the home tiles.
+  - The home "Find your next game" tiles use the stickers: title and sub on the left, sticker on the right; above the title at 520px and below.
+- **Product page buy box (24 November 2026, live theme):** sold out now matches the design. The qty and disabled button are hidden, and an email field sits beside a blue "Notify me" button (52px, Enterprise's product sign-up block restyled; it emails the store through the contact form). Preorder and coming soon say "Preorder now" (now also for products tagged `preorder`); in stock and from supplier say "Add to cart". PATCHES 23-24. Products that are `in_stock` with 0 stock and "continue selling" off still show Sold out: that's the stock import, not the theme.
+- **Old-site collections (24 November 2026, from Sophie's "Missing Collections" sheet):**
+  - Every product carries its old category IDs in `advent.ashop_category_ids`. That field is now enabled for smart collections and admin filtering.
+  - 87 collections made from the sheet. Each matches the old category ID. Where there's matching data, it also matches that, so new products join after launch: BGG category (Horror, Fantasy, Sci-Fi, Co-operative, Miniatures…), `bgg.type` Abstract, product type Puzzle, tags `clearance` / `dings-dents`, or title (LCG and miniatures lines, e.g. "Star Wars: Legion").
+  - Groups: game types and mechanics; Living Card Games (`/collections/lcgs`) and Miniatures (`/collections/miniatures`, top level); 21 game lines under them; awards (Spiel des Jahres takes every SDJ year page), promotions (Clearance, Dings & Dents, Back in Stock, Hard to Find, Euro Heavyweights, Openers, Reprints, Classics, Little Gift Ideas); Dice, Inserts & Organisers, Tokens & Scenery (accessories template); 11 designers plus Favourite Designers.
+  - "Renier Stockhausen" is spelt Reiner (`/collections/reiner-stockhausen`).
+  - 11 RPG system collections for the Roleplaying menu: D&D, Daggerheart, The One Ring, Warhammer Fantasy Roleplay, Cyberpunk RED, Star Wars RPG, Dune, Vampire: The Masquerade, from `rpg.system` and RPG titles. Pathfinder, Starfinder and Delta Green have no RPG products in the store, so they exist but are unpublished.
+  - Coming Soon was empty. It now also matches old category 4566077 (218 products).
+  - `advent.collection_kind` gained the choices "Game line" and "Designer". Admin saved views were updated, and Game lines and Designers views were added.
+  - Not made, redirect instead (all in `handoff/collection-redirects.csv`): Up to 3-8+ players go to the Board Games player filter; All Games A-K / L-Z go to `/collections/all`; dated Essen, Gen Con and Toy Fair pages go to Board Games; For Family and Friends goes to Family; empty ones (IGA 2013, Essen Fairplay 2014, Battlestar Galactica, Out of Print) go to their parent.
+  - Published and empty: Out of Print Games (the connector can't unpublish). Unpublish it in admin.
+  - Main menu: 34 `#` links now point at these collections. "3-4 players" and "Big groups (6+)" go to the Board Games player filter.
+- **Remaining menu links (25 November 2026):**
+  - 12 more collections, all published:
+    - Sleeves (product type).
+    - Coins, Play Mats and Component Upgrades: accessories with matching words in the title.
+    - RPG Starter Sets, Core Rulebooks and Solo RPGs: `rpg.product_kind_primary` or the title.
+    - RPG Miniatures, Maps & Tiles and GM Screens: RPG titles.
+    - BGG Top 100: `bgg.rank` under 101.
+    - Deutscher Spiele Preis: winners in `bgg.honors`.
+  - `bgg.honors` is now enabled for smart collections. International Gamers Award now has 14 winners and is published. Spiel des Jahres (99), Kinderspiel des Jahres (7) and Meeple's Choice (59) also match winners from `bgg.honors`.
+  - Shopify allows at most 60 values per rule set, so the award lists are split by wording.
+  - The Preorders and Just Arrived "by type" links, New expansions, Expansions on preorder and RPG preorders go to those collections filtered by product type. Board games = Board Game, Card Game, Puzzle; Accessories = Accessory, Sleeves.
+  - Saved views updated.
+  - Removed from the menu because there's no data: Kickstarter (Preorders and Board Games > Collections), Weekly sale, and Pathfinder / Starfinder / Delta Green (no RPG products in the store). The main menu now has no `#` links. The Pathfinder, Starfinder and Delta Green collections still exist, unpublished, ready if stock arrives.
 - **Google Tag Manager (24 November 2026, on the live theme):** container `GTM-TCCNXF3M`. The head snippet is in Theme settings > Custom HTML > HTML for `<head>` tag (Enterprise's native field). The `<noscript>` iframe sits straight after `<body>` in `layout/theme.liquid`, which is an Enterprise file, so it's not in this repo; re-add it after any Enterprise update. Checkout and thank-you pages aren't covered: they need a custom pixel under Settings > Customer events.
+- **BugHerd (25 November 2026, on the live theme):** new project "Advent Games Shopify build" (554029), separate from the mockup project (546364) so old comments don't mix in. Its sidebar script sits after GTM in Theme settings > Custom HTML > HTML for `<head>` tag. Public feedback is off, so only people added to the project see the sidebar. Nobody else has been added yet. The mockup project is unchanged and still on the Cloudflare site.
 
 ## Needs real data before it can be checked
 - RPG and accessory fields (`rpg.*`, `advent.sleeve_size`, `pack_quantity`, `finish`, `related_game_names`): stats strip, card lines, RPG and sleeve filters and rows.
@@ -99,7 +157,8 @@ The design already marks `advent-product-videos` and `advent-note-faq` as custom
 - Row collections by handle: series name, `sleeves-` + size.
 
 ## For Dean
-- Two FAQ answers are switched off until written: "Do you price match?" and "Why are board games expensive in Australia?"
+- Launch blog post: "Our new website is live" (linked from the home hero) needs his words. It only has a one-line summary.
+- Reviews: there is no good review source yet (no Google Business Profile, one Trustpilot review). Setting up a Google Business Profile and asking customers for reviews would let the home page reviews section return.
 - Pickup venue and time differ between his current pages. The draft says Northside Gamers Group, Chatswood, with no address.
 - When Advent started: home says "since 2012", the design notes mention 2013.
 - About page copy is a draft, and the Dean photo is a stand-in.
@@ -116,3 +175,140 @@ Five Backlog tasks in BugHerd project 546364, all left on the Cloudflare mockup.
 - **#101 Filter column cut off on the left, focus ring clipped.** Done. Filter panels now have a few pixels of room on each side, and the desktop filter column no longer hides overflow, so focus rings show in full.
 - **#102 Filters should scroll with the page.** Already native in Enterprise. The filter column scrolls with the page, pins when its bottom is reached, and scrolls back up when the shopper scrolls up (checked with all filters expanded). Not done: keeping "Applied filters" frozen at the top. That would be custom work, so ask Dean if he still wants it after trying the build.
 - **#98 Facebook reviews mixed with Google reviews.** Not a theme change. It depends on the reviews app. Pick an app that pulls both Google and Facebook reviews into one feed, then drop its block into the Reviews section. Needs Jake's call on the app.
+
+# Design QA pass and department menus (25 November 2026, live)
+
+Every page was compared with the Cloudflare design, section by section. The fixes were built on an unpublished copy of the live theme ("Advent menu icons (preview)", #160970703040), checked in the theme editor at desktop width, then pushed live (38 files). The Main menu was backed up first to `handoff/main-menu-backup-2026-11-25.json`. Edits to Enterprise files are in PATCHES 25-32.
+
+## Mega menus
+- **Layout:** every department now uses the Board Games sidebar layout. The left list has tinted line icons, and the panel shows icon cards in the department's colour from the Digital Style Guide: Preorders blue, Just Arrived sun, Roleplaying meadow, Accessories ink, Sale orange.
+- **New menu structure:**
+  - Preorders: Preorders (New to preorder, Coming soon, Expansions on preorder, All preorders, How preorders work) and By type.
+  - Just Arrived: New arrivals, and Back in stock split by type.
+  - Sale: Clearance, Dings & dents, Gift cards and All sale.
+  - Roleplaying and Accessories keep their groups.
+- **Cards:** a card never shows a product photo. A collection's own image wins, otherwise the card gets the matching style guide icon. Dice under Roleplaying uses the d20, and miniatures games use the Miniatures icon.
+- **Old promo blocks:** the image promos in the old column menus are no longer shown, because sidebar menus don't use them.
+
+## Fixed against the design
+- **Every page:** the newsletter band is now on every template, not just home.
+- **About:**
+  - Our story is on white. The home brand band's styling was leaking in, so the section was renamed to `ourstory`.
+  - The BGG line reads properly.
+  - Meet Dean uses a square photo, 18px text and puts the copy first on mobile.
+  - Section insets and the hero heading size match the design.
+- **Help:**
+  - The FAQ column is centred.
+  - The sticky topic bar sits under the header and mega menus (z-index 20). Brands A-Z uses the same bar and is fixed too.
+  - The contact card no longer wraps the email on mobile.
+- **Product pages:**
+  - The RRP and "You save" line now shows (it never had).
+  - The BGG line is hidden on RPGs and accessories, and rating counts have a comma.
+  - "More for [system]" finds the system collection.
+  - RPG genre pills come from `rpg.genre`, and RPG categories show short labels (snippet `advent-rpg-kind`).
+  - Accessories get the "Details" tab.
+  - The jump link reads "Full game details" or "Full book details".
+  - The frame lines are gone, there's a line above the price, the vendor link is grey, and thumbnails show on mobile.
+- **Collections and cards:**
+  - Out-of-stock cards show "Out of stock" with an outlined Notify me button.
+  - Supplier, preorder and coming-soon cards show the design's availability lines.
+  - The stats line no longer prints raw JSON.
+  - The mobile grid has a 12px gap.
+  - Pagination has chevrons and a "Showing x-y of z" line.
+  - Roleplaying has the design's spacing and square system tiles.
+  - Also fixed: the promo tile, the preorder steps, the filter column width, the product count format and "to" in the price filter.
+- **Other pages:**
+  - Search cards match the collection cards.
+  - "View all" links are blue with a chevron.
+  - Home carousels have a mobile gap, and New to preorder sits on a grey band.
+  - Brands A-Z shows two columns on phones.
+  - The blog intro is centred, and the "Need a hand?" band has its tint and an orange button.
+  - The article hero fills the column.
+  - The brand page promo tile is hidden.
+
+## Still different, needs admin or data
+- **Filters:** Search & Discovery has a duplicate "Stock" group, and every collection shows the full board game filter set.
+- **Payment icons in the footer:** these appear once payments are enabled.
+- **Product data:** game videos, staff notes, SEO copy, and accessory sleeve size and pack details.
+- **Not built:** the wishlist heart in the buy row, and the brand page "Best sellers" carousel.
+- **Not checked:** mobile, by eye, after these fixes.
+
+# Menu card colours, mobile check and admin fields (26 November 2026)
+
+- **Menu cards (live 26 November 2026):**
+  - Each card's colour now follows its icon's colour, so a blue icon never sits on a yellow or orange card.
+  - Menus never show collection or product photos.
+  - Game lines (D&D, Alien RPG, Call of Cthulhu, Vampire, the LCG and miniatures titles) show text only, with no icon.
+  - The Board Games categories use the same stickers as the home page.
+  - Files: snippets/advent-menu-icon.liquid, sections/header.liquid (PATCH 33), assets/advent.css.
+- **Mobile (390px):**
+  - No sideways scrolling on home, collections, product, About, Help, Brands, blog or search.
+  - Checked by eye and nothing broken: home, product, About, Help, Brands, Just Arrived, Roleplaying and the menu drawer.
+- **Product metafields:** 50 pinned, which is Shopify's limit. They're ordered content first (summary, staff note, notice, RRP), then availability and supplier, game details, BGG data, related products, accessory specs, RPG, and the filter fields last.
+- **Unpinned product fields** (still editable under "View all"): sync IDs (Ashop, LPG, Asmodee, Meeple, Aetherworks), RPGGeek ID, Reimplemented by, Integrates with, No supplier fallback, and the Search & Discovery fields (managed in that app).
+- **Collection metafields:** new "Menu subtitle" definition (theme.label: the line under each name in the mega menu), plus SEO heading and SEO text, all pinned.
+- **Not created:** a product "Custom badge" (theme.label) field. There's no room under the 50-pin limit and it isn't used yet.
+
+# Product URLs and breadcrumbs (26 November 2026, Sophie's SEO feedback)
+
+- **Product URLs:** product cards link to /products/handle, never /collections/x/products/handle. This uses the Enterprise setting `card_url_within_coll`, now off in settings_data.
+- **Breadcrumbs:** every product shows Home > Collection > Product (PATCH 34). The collection is the game type first (Strategy, Thematic and so on), then the RPG system, then the department (Roleplaying, Accessories, Expansions, Board Games). Checked Five Tribes (Strategy), an RPG map set (Roleplaying) and a sleeve pack (Accessories).
+- **Brand link:** the brand name above the title links to its brand collection on every product checked (10 of 10). A product with no vendor set shows no brand.
+
+- **Menu icon clipping fix (26 November 2026):**
+  - **Cause:** the style guide SVGs use masks with fixed ids. When the same icon (e.g. Expansions) was inlined in several menus, the browser used the copy in a hidden menu, and the visible one lost its dark outline.
+  - **Fix:** menu icons now load from their asset URL. Card icons are images; line icons are a CSS mask filled with the link colour (.advent-line-ic). No inline SVG is left in the theme.
+
+# Admin follow-ups from the CMS meeting (27 November 2026)
+
+From the "Advent Games CMS Run Through + Middleware Q's" call (Fireflies, 26 November).
+
+- **Supplier IDs pinned:** LPG Item Number, Asmodee/VR Item ID, Meeple Code and Aetherworks SKU now sit with the other supplier fields, after "Own price". To stay at 50 pins, the four derived filter fields (Player Count, Play Time, Age and Complexity filter) are unpinned. The import sets those, so nobody edits them by hand.
+- **Field descriptions:** fields filled by the BGG import now start with "From BGG.", and the BGG ID description says it drives them. The four supplier fields have descriptions. Six fields can't be edited while smart collections use them (BGG Type, Categories, Min/Max Players, Complexity, BGG Rank), so Min and Max Players still have no description.
+- **Availability filter:** Search & Discovery had two groups (Shopify's own Availability and our Stock). The standard one is removed and Stock is renamed Availability, as in the design: Available from supplier, In stock, Out of stock, Preorder.
+- **Brand collections:** handles match the vendor names, all use the `brand` template and collection kind Brand. Names with apostrophes or accents already redirect (e.g. `/collections/adam-s-apple-games`, `/collections/alion-by-dr`).
+- **Old category redirects:** none of the 143 rows in `handoff/collection-redirects.csv` are in the store yet, and all 110 targets exist. Don't import them: Sophie imports all redirects after the content freeze the day before go-live, from a fresh crawl.
+- **Accessory type:** there's no field. Dice, Play Mats, Miniatures, Tokens & Scenery, Inserts & Organisers come from the old category IDs (`advent.ashop_category_ids`) plus title matching; Coins, Play Mats and Component Upgrades also use title rules. New accessories only land in the right group if their title matches, so Dean needs a field or a tag to set it himself.
+- **Still open:** every collection shows the full filter set (Search & Discovery filters are store-wide; a filter only hides when no product in the collection has a value).
+- **Gift cards:** Ben's $20 and $50 Gift Voucher products are active and in the Gift Cards collection, but not published to the Online Store, so the collection shows nothing on the site.
+- **Home reviews:** the "What our customers say" section is hidden (`disabled` in index.json) because it only had placeholder quotes. Advent has no Google Business Profile or Google reviews to pull from, and its Trustpilot page has one review (3.7), so there is no review app to install yet. Turn the section back on once Dean has a real review source.
+- **FAQ:** the two unwritten questions ("Do you price match?" on product pages, "Why are board games expensive in Australia?" on Help) are deleted. Dean can add them back in the theme editor if he wants them.
+- **Brand page "Best sellers" carousel:** dropped for launch. There's no per-brand sales data to fill it automatically.
+- **Gift cards:** Jake is publishing the two vouchers to the Online Store.
+
+# Structured data and wishlist v1 (27 November 2026, on the preview theme)
+
+Built on "Advent menu icons (preview)" (#160970703040), checked there, then pushed live on 30 November 2026 (13 files, live matched the repo apart from these changes). On live, checked in the theme editor: header heart, product page heart and the wishlist page empty state. Preview link: `https://advent-games-017wrq2h.myshopify.com/?preview_theme_id=160970703040`.
+
+- **Product structured data** (PATCH 35):
+  - Availability follows Advent's stock state. Preorders now say PreOrder (they said InStock), with the release date.
+  - The RRP is the strikethrough price.
+  - Board games and expansions are typed as Product and Game, with players, age, designers, year, genre (BGG categories), mechanics, and awards (winners only).
+  - Labelled details: play time, complexity, BGG rank and rating, artist; RPG system, genre and type; sleeve size, pack and finish.
+  - The BGG or RPGGeek page is listed as the same item. Videos, expansions, base game and "Made for" are linked.
+  - The BGG rating is a labelled detail, never a star rating, because Google only allows star ratings from the store's own customers.
+  - Checked on Five Tribes, Whims of the Sultan (expansion), Radlands, Parks: Europe (preorder), an RPG map, a playmat and a One Piece display: every block parses.
+  - Not yet run through Google's Rich Results Test (the store is password protected).
+  - 30 Nov: description spacing fixed and pushed live. Paragraphs and line breaks had run together ("Games.You are"). Checked live on Wingspan and its European Expansion.
+  - 1 Dec: nothing is ever marked BackOrder (Dean: Australians hate backorders, and Meeplewatch shows it). Anything buyable that isn't a preorder says InStock (including `at_supplier`); preorders say PreOrder; anything that can't be bought says OutOfStock, including `ordered` (Dean: sold out, reordered from the supplier, not buyable on the site). Pushed live.
+  - 1 Dec: Dean's old stock categories map one to one to `advent.availability_state` (Ben confirmed): InStock 4560440 = in_stock, Supplier 4560443 = at_supplier, OutofStock 4562092 = out_of_stock, OOSOrdered 4617691 = ordered, NoSupplier 4560441 = no_supplier. Admin filtering on the field was already on. Six saved product views added in Products: "Stock: In stock", "Stock: Supplier", "Stock: Preorder", "Stock: Out of stock", "Stock: OOS ordered", "Stock: No supplier". Not done: an "on order, back soon" note on product pages for `ordered` (offered to Dean, his call).
+  - Awards are capped at 10, in BGG's order, so some notable wins can be left out (Wingspan's Kennerspiel des Jahres is past the 10th).
+- **Cart drawer promo** (PATCH 38, live 30 Nov): the "New to preorder" box reads "Explore pre-order games" and shows the Preorders menu icon instead of the Euphoria box shot, so it never goes out of date. Dean can still pick an image in the theme editor (Cart drawer > Media promotion) to promote a big release, and clearing it brings the icon back.
+- **Header icons** (PATCH 39, live 30 Nov): account, wishlist and cart use the design's matching line icons (same size and stroke), evenly spaced, with the wishlist and cart counts in the same position.
+- **Blog for launch (30 Nov):** the old AShop blog has only two 2013 stubs (a title-only post on board game prices and "Sign up to receive special discount coupon!"), so nothing was migrated. Six of the seven sample articles are set to Hidden in Content > Blog posts (not deleted). "Our new website is live" stays visible, and the home hero now links straight to it (was `/blogs/news`). It has only the one-line excerpt, no body, and is dated 1 Nov: Dean to write the launch post, then update its text and publish date. While it's the only article, "Related articles" on it shows itself.
+- **Menu card icons (30 Nov, live):** the icon on each mega menu card now sizes to the card's height with 10px clear top and bottom (92px on a 112px card), like the home "Find your next game" tiles. They were 38% of the card's width (about 115px), so they clipped at the top and bottom edges.
+- **Shipping and GST (30 Nov):** see `handoff/shipping-setup.md`. Flat rates set up in the Australia market ($15 standard, free from $300, free pickup and Order additions; $10 metro rate added but inactive until a postcode app is installed). GST collection turned on with Dean's ABN, including on shipping. App installs are blocked until identity verification is done in the admin. Dean is getting the Australia Post API key for Starshipit.
+- **Help & FAQ:** FAQPage structured data for the 22 questions. Not on product pages (duplicate content).
+- **Organization:** now OnlineStore, with the footer's email and phone, Sydney NSW, Australia. Social links are still empty because none are set in theme settings.
+- **Wishlist v1** (PATCH 37). No app and no login: the list is saved in the shopper's browser.
+  - Hearts on product cards and beside Add to cart on product pages. Header heart icon with a count.
+  - `/pages/wishlist` (page created in the store, template `page.wishlist`) shows the saved games as normal product cards with live price and availability.
+  - "Add in-stock items to cart" adds everything buyable now (in stock or from supplier, not preorders or sold out) and opens the cart drawer.
+  - "Share wishlist" copies a link (`?items=handle,handle`), or opens the share sheet on phones. Whoever opens it sees the list with "Save to my wishlist".
+  - Products that no longer exist drop off the list. Adds and removes go to GTM as `add_to_wishlist` / `remove_from_wishlist`.
+  - Tested on desktop and at 390px.
+  - Limits: one device and browser per list, and no back in stock or price drop emails (that would need an app).
+  - The page wording (empty state, shared list text, messages) is placeholder microcopy, editable in the theme editor under the "Advent: wishlist" section.
+- **Policies (1 Dec):** refund and shipping policies added in Settings > Policies, written from the Help page wording plus the standard Australian Consumer Law sentence (draft in `handoff/policies-draft.md`). Both return 200 and the footer's "Returns & damages" and "Refund policy" links now work. Dean to review. The shipping policy states the $10 metro rate, which stays inactive until Courier Logic is approved after the transfer (its charge can't be accepted on a client transfer store).
+- **Store email (1 Dec):** store contact email changed from ben@qagency.com.au to dean@adventgames.com.au. The sender email for customer notifications now shows dean@adventgames.com.au as Unverified: Dean must click the verification email. New-order staff notifications go to Ben and Dean (both all orders); remove Ben once the middleware is settled.
+- **Time zone (1 Dec):** store time zone changed from US Eastern to (GMT+10:00) Sydney, `Australia/Sydney` (Jake confirmed). Order times, reports and the Monday order summary now use Sydney time.

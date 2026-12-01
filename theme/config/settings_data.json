@@ -172,8 +172,9 @@
     "show_blur_messages": false,
     "blur_message_delay": 4,
     "vibrate_on_atc": false,
-    "custom_html_head": "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-TCCNXF3M');</script>\n<!-- End Google Tag Manager -->",
-    "content_for_index": []
+    "custom_html_head": "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-TCCNXF3M');</script>\n<!-- End Google Tag Manager -->\n<!-- BugHerd: Advent Games Shopify build (project 554029) -->\n<script type=\"text/javascript\" src=\"https://www.bugherd.com/sidebarv2.js?apikey=x7izfak4lpgdfrpppptgqw\" async=\"true\"></script>",
+    "content_for_index": [],
+    "card_url_within_coll": false
   },
   "presets": {
     "Enterprise": {

@@ -14,34 +14,42 @@
     RPGs show System and Category. Accessories show size or type, pack and Made for.
   endcomment
   assign line = ''
-  if product.metafields.rpg.product_kind != blank or product.metafields.rpg.system != blank
-    assign line = product.metafields.rpg.system.value.name
-    if product.metafields.rpg.product_kind != blank
-      if line != blank
+  assign rpg = product.metafields.rpg
+  assign adv = product.metafields.advent
+  if rpg.product_kind != blank or rpg.system != blank
+    assign line = rpg.system.value.name
+    if rpg.product_kind != blank
+      capture kind_label
+        render 'advent-rpg-kind', kind: rpg.product_kind.value
+      endcapture
+      assign kind_label = kind_label | strip
+      if line != blank and kind_label != blank
         assign line = line | append: ' · '
       endif
-      assign line = line | append: product.metafields.rpg.product_kind.value
+      assign line = line | append: kind_label
     endif
-  elsif product.metafields.advent.sleeve_size != blank or product.metafields.advent.related_game_names != blank
-    if product.metafields.advent.sleeve_size != blank
-      assign line = product.metafields.advent.sleeve_size.value
-      if product.metafields.advent.pack_quantity != blank
-        assign line = line | append: ' · ' | append: product.metafields.advent.pack_quantity.value | append: ' ' | append: 'advent.stats.sleeves' | t
+  elsif adv.sleeve_size != blank or adv.related_game_names != blank
+    if adv.sleeve_size != blank
+      assign line = adv.sleeve_size.value | join: ', '
+      if adv.pack_quantity != blank
+        assign sleeves_word = 'advent.stats.sleeves' | t
+        assign line = line | append: ' · ' | append: adv.pack_quantity.value | append: ' ' | append: sleeves_word
       endif
     else
       assign line = product.type
     endif
-    if product.metafields.advent.related_game_names != blank
+    if adv.related_game_names != blank
       if line != blank
         assign line = line | append: ' · '
       endif
       assign made_for = 'advent.stats.made_for' | t
-      assign line = line | append: made_for | append: ' ' | append: product.metafields.advent.related_game_names.value | join: ', '
+      assign names = adv.related_game_names.value | join: ', '
+      assign line = line | append: made_for | append: ' ' | append: names
     endif
   endif
 -%}
 {%- if line != blank -%}
-  <div class="advent-card-stats advent-card-stats--line">{{ line | escape }}</div>
+  <div class="advent-card-stats advent-card-stats--line" title="{{ line | escape }}">{{ line | escape }}</div>
 {%- elsif min_p != blank or min_t != blank or weight != blank -%}
   <div class="advent-card-stats">
     {%- if min_p != blank -%}

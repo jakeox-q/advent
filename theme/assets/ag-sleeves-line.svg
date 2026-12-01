@@ -1,0 +1,45 @@
+<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<g>
+<g>
+<mask id="ag-sleeves-line-mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M34.875 8.25H20.625C19.5895 8.25 18.75 9.08947 18.75 10.125V33.375C18.75 34.4105 19.5895 35.25 20.625 35.25H34.875C35.9105 35.25 36.75 34.4105 36.75 33.375V10.125C36.75 9.08947 35.9105 8.25 34.875 8.25Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M15.75 17.25H22.5C23.625 20.25 27.375 20.25 28.5 17.25H39.75V42C39.75 43.275 38.775 44.25 37.5 44.25H18C16.725 44.25 15.75 43.275 15.75 42V17.25Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-sleeves-line-mask0_0_1)">
+<g>
+<path d="M10.8405 7.69821L24.0455 4.89141C25.261 4.63305 26.4557 5.40895 26.7141 6.62444L31.2362 27.8991C31.4945 29.1146 30.7186 30.3094 29.5032 30.5678L16.2982 33.3746C15.0827 33.6329 13.8879 32.857 13.6295 31.6416L9.10745 10.3668C8.84909 9.15136 9.62499 7.95657 10.8405 7.69821Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<mask id="ag-sleeves-line-mask1_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M15.75 17.25H22.5C23.625 20.25 27.375 20.25 28.5 17.25H39.75V42C39.75 43.275 38.775 44.25 37.5 44.25H18C16.725 44.25 15.75 43.275 15.75 42V17.25Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-sleeves-line-mask1_0_1)">
+<g>
+<path d="M20.625 8.25H34.875C35.9105 8.25 36.75 9.08947 36.75 10.125V33.375C36.75 34.4105 35.9105 35.25 34.875 35.25H20.625C19.5895 35.25 18.75 34.4105 18.75 33.375V10.125C18.75 9.08947 19.5895 8.25 20.625 8.25Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M27.7501 22.9498C22.8001 19.6498 21.9751 16.3498 24.0376 14.6998C25.6876 13.4623 27.3376 14.2873 27.7501 15.9373C28.1626 14.2873 29.8126 13.4623 31.4626 14.6998C33.5251 16.3498 32.7001 19.6498 27.7501 22.9498Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<path d="M15.75 17.25H22.5C23.625 20.25 27.375 20.25 28.5 17.25H39.75V42C39.75 43.275 38.775 44.25 37.5 44.25H18C16.725 44.25 15.75 43.275 15.75 42V17.25Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M33.75 22.5L36 20.25" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M34.5 27L36 25.5" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

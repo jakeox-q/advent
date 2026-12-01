@@ -1,0 +1,33 @@
+{%- comment -%}
+  Advent: one wishlist card. Not placed on any template: the wishlist page fetches
+  /products/{handle}?section_id=advent-wishlist-card for each saved game, so the card is the
+  same product card as on collections, with live price and availability.
+  data-buyable is true when the item can go straight in the cart now (in stock or available
+  from the supplier); preorders and sold out items are left for the shopper to choose.
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign state = product.metafields.advent.availability_state.value
+  assign buyable = false
+  if v.available
+    assign buyable = true
+    if state == 'preorder' or product.tags contains 'preorder' or product.template_suffix contains 'preorder'
+      assign buyable = false
+    endif
+  endif
+  assign image_ratio = settings.prod_card_image_ratio
+  if image_ratio == 'shortest' or image_ratio == 'tallest'
+    assign image_ratio = product.featured_media.preview_image.aspect_ratio | default: 1
+  endif
+-%}
+{%- if product.id -%}
+<li class="advent-wl-item" data-handle="{{ product.handle }}" data-variant-id="{{ v.id }}" data-buyable="{{ buyable }}" data-title="{{ product.title | escape }}">
+  {%- render 'product-card', product: product, image_ratio: image_ratio, show_compare: settings.enable_compare -%}
+</li>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Advent: wishlist card",
+  "tag": "div"
+}
+{% endschema %}

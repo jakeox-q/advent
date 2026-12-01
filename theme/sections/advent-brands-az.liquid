@@ -1,20 +1,33 @@
 {%- comment -%}
-  Advent: Brands A-Z. Reads the chosen menu, groups the links by first letter and greys out letters with no brands.
-  Add a brand by adding a link to the menu. The product import can write this menu.
+  Advent: Brands A-Z. Groups brands by first letter and greys out letters with no brands.
+  Source "All publishers in the store" lists every product vendor (shop.vendors). Each links to its brand collection
+  (handle = the vendor name, e.g. /collections/edge, using the "brand" template) when it exists and is on the Online Store,
+  otherwise to Shopify's automatic vendor page, so a new publisher is never a dead link. Source "Menu" lists the menu's links instead.
+  Anything that doesn't start with A-Z (numbers, symbols, accented letters) goes under #.
 {%- endcomment -%}
 {%- liquid
   assign letters = '#,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' | split: ','
-  assign links = section.settings.menu.links | sort_natural: 'title'
+  assign az = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+  assign use_menu = false
+  if section.settings.source == 'menu' and section.settings.menu != blank
+    assign use_menu = true
+    assign links = section.settings.menu.links | sort_natural: 'title'
+    assign names = section.settings.menu.links | map: 'title' | sort_natural
+  else
+    assign names = shop.vendors | sort_natural
+  endif
 -%}
 <div class="advent-az-sticky">
   <div class="container">
     <nav class="advent-az-bar" aria-label="{{ 'advent.brands.jump' | t }}">
       {%- for L in letters -%}
         {%- assign found = false -%}
-        {%- for link in links -%}
-          {%- assign first = link.title | slice: 0 | upcase -%}
+        {%- for name in names -%}
+          {%- assign first = name | strip | slice: 0 | upcase -%}
           {%- if first == L -%}{%- assign found = true -%}{%- break -%}{%- endif -%}
-          {%- if L == '#' and '0123456789' contains first -%}{%- assign found = true -%}{%- break -%}{%- endif -%}
+          {%- if L == '#' -%}
+            {%- unless az contains first -%}{%- assign found = true -%}{%- break -%}{%- endunless -%}
+          {%- endif -%}
         {%- endfor -%}
         {%- if found -%}
           <a href="#az-{% if L == '#' %}num{% else %}{{ L }}{% endif %}">{{ L }}</a>
@@ -30,12 +43,32 @@
     <div class="advent-az-grid">
       {%- for L in letters -%}
         {%- capture items -%}
-          {%- for link in links -%}
-            {%- assign first = link.title | slice: 0 | upcase -%}
-            {%- if first == L or L == '#' and '0123456789' contains first -%}
-              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-            {%- endif -%}
-          {%- endfor -%}
+          {%- if use_menu -%}
+            {%- for link in links -%}
+              {%- assign first = link.title | strip | slice: 0 | upcase -%}
+              {%- assign in_group = false -%}
+              {%- if first == L -%}{%- assign in_group = true -%}{%- endif -%}
+              {%- if L == '#' -%}{%- unless az contains first -%}{%- assign in_group = true -%}{%- endunless -%}{%- endif -%}
+              {%- if in_group -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for name in names -%}
+              {%- assign first = name | strip | slice: 0 | upcase -%}
+              {%- assign in_group = false -%}
+              {%- if first == L -%}{%- assign in_group = true -%}{%- endif -%}
+              {%- if L == '#' -%}{%- unless az contains first -%}{%- assign in_group = true -%}{%- endunless -%}{%- endif -%}
+              {%- if in_group and name != blank -%}
+                {%- assign brand_handle = name | handleize -%}
+                {%- assign brand_collection = collections[brand_handle] -%}
+                {%- if brand_collection != blank and brand_collection.id and brand_collection.template_suffix == 'brand' -%}
+                  {%- assign brand_url = brand_collection.url -%}
+                {%- else -%}
+                  {%- assign brand_url = name | url_for_vendor -%}
+                {%- endif -%}
+                <li><a href="{{ brand_url }}"{% if brand_url contains '/collections/vendors' %} data-brand-handle="{{ brand_handle }}"{% endif %}>{{ name | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
         {%- endcapture -%}
         {%- if items != blank -%}
           <div class="advent-az-group" id="az-{% if L == '#' %}num{% else %}{{ L }}{% endif %}">
@@ -53,7 +86,18 @@
   "name": "Advent: brands A-Z",
   "tag": "section",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Brands menu" },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Brands to list",
+      "options": [
+        { "value": "vendors", "label": "All publishers in the store" },
+        { "value": "menu", "label": "Links in a menu" }
+      ],
+      "default": "vendors",
+      "info": "All publishers lists every product vendor and links to its page, so it stays in step with the product import."
+    },
+    { "type": "link_list", "id": "menu", "label": "Brands menu", "info": "Only used when Brands to list is set to a menu." },
     { "type": "richtext", "id": "footer", "label": "Text under the list" }
   ],
   "presets": [{ "name": "Advent: brands A-Z" }]

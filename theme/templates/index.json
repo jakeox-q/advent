@@ -16,7 +16,7 @@
           "type": "media",
           "settings": {
             "image": "shopify://shop_images/hero-bg.jpg",
-            "link_url": "/blogs/news",
+            "link_url": "/blogs/news/our-new-website-is-live",
             "columns": 2,
             "rows": 2,
             "line1_text": "New site, same Dean",
@@ -213,56 +213,56 @@
           "type": "collection",
           "settings": {
             "collection": "strategy",
-            "image": "shopify://shop_images/type-icon-strategy.svg"
+            "image": "shopify://shop_images/advent-sticker-strategy.svg"
           }
         },
         "family": {
           "type": "collection",
           "settings": {
             "collection": "family",
-            "image": "shopify://shop_images/type-icon-family.svg"
+            "image": "shopify://shop_images/advent-sticker-family.svg"
           }
         },
         "party": {
           "type": "collection",
           "settings": {
             "collection": "party",
-            "image": "shopify://shop_images/type-icon-party.svg"
+            "image": "shopify://shop_images/advent-sticker-party.svg"
           }
         },
         "thematic": {
           "type": "collection",
           "settings": {
             "collection": "thematic",
-            "image": "shopify://shop_images/type-icon-thematic.svg"
+            "image": "shopify://shop_images/advent-sticker-thematic.svg"
           }
         },
         "wargames": {
           "type": "collection",
           "settings": {
             "collection": "wargames",
-            "image": "shopify://shop_images/type-icon-wargames.svg"
+            "image": "shopify://shop_images/advent-sticker-wargames.svg"
           }
         },
         "solo-games": {
           "type": "collection",
           "settings": {
             "collection": "solo-games",
-            "image": "shopify://shop_images/type-icon-solo-games.svg"
+            "image": "shopify://shop_images/advent-sticker-solo.svg"
           }
         },
         "two-player": {
           "type": "collection",
           "settings": {
             "collection": "two-player",
-            "image": "shopify://shop_images/type-icon-two-player.svg"
+            "image": "shopify://shop_images/advent-sticker-two-player.svg"
           }
         },
         "kids": {
           "type": "collection",
           "settings": {
             "collection": "kids",
-            "image": "shopify://shop_images/type-icon-kids.svg"
+            "image": "shopify://shop_images/advent-sticker-kids.svg"
           }
         }
       },
@@ -479,7 +479,7 @@
           "type": "button",
           "settings": {
             "button_label": "Buy a gift card",
-            "button_link": "/products/gift-card",
+            "button_link": "/collections/gift-cards",
             "button_style": "btn btn--primary"
           }
         }
@@ -702,6 +702,7 @@
     },
     "reviews": {
       "type": "testimonials",
+      "disabled": true,
       "blocks": {
         "r0": {
           "type": "testimonial",

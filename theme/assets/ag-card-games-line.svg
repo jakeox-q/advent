@@ -1,0 +1,50 @@
+<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<g>
+<g>
+<mask id="ag-card-games-line-mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M32.25 10.5H18.75C17.5074 10.5 16.5 11.5074 16.5 12.75V34.5C16.5 35.7426 17.5074 36.75 18.75 36.75H32.25C33.4926 36.75 34.5 35.7426 34.5 34.5V12.75C34.5 11.5074 33.4926 10.5 32.25 10.5Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path d="M45.0885 16.0985L32.7557 10.6075C31.6205 10.1021 30.2905 10.6127 29.785 11.7479L20.9385 31.6175C20.4331 32.7527 20.9436 34.0827 22.0788 34.5881L34.4117 40.0791C35.5469 40.5845 36.8769 40.0739 37.3823 38.9387L46.2289 19.0691C46.7343 17.9339 46.2237 16.6039 45.0885 16.0985Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-card-games-line-mask0_0_1)">
+<g>
+<path d="M5.91095 16.0985L18.2438 10.6076C19.379 10.1021 20.709 10.6127 21.2144 11.7479L30.061 31.6175C30.5664 32.7527 30.0559 34.0827 28.9206 34.5881L16.5878 40.0791C15.4526 40.5845 14.1226 40.074 13.6171 38.9388L4.77063 19.0691C4.2652 17.9339 4.77574 16.6039 5.91095 16.0985Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<mask id="ag-card-games-line-mask1_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M45.0885 16.0985L32.7557 10.6075C31.6205 10.1021 30.2905 10.6127 29.785 11.7479L20.9385 31.6175C20.4331 32.7527 20.9436 34.0827 22.0788 34.5881L34.4117 40.0791C35.5469 40.5845 36.8769 40.0739 37.3823 38.9387L46.2289 19.0691C46.7343 17.9339 46.2237 16.6039 45.0885 16.0985Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-card-games-line-mask1_0_1)">
+<g>
+<path d="M18.75 10.5H32.25C33.4926 10.5 34.5 11.5074 34.5 12.75V34.5C34.5 35.7426 33.4926 36.75 32.25 36.75H18.75C17.5074 36.75 16.5 35.7426 16.5 34.5V12.75C16.5 11.5074 17.5074 10.5 18.75 10.5Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<g>
+<path d="M20.2498 16.2C20.9125 16.2 21.4498 15.6628 21.4498 15C21.4498 14.3373 20.9125 13.8 20.2498 13.8C19.5871 13.8 19.0498 14.3373 19.0498 15C19.0498 15.6628 19.5871 16.2 20.2498 16.2Z" fill="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+<g>
+<path d="M32.7557 10.6075L45.0885 16.0985C46.2237 16.6039 46.7343 17.9339 46.2289 19.0691L37.3823 38.9387C36.8769 40.0739 35.5469 40.5845 34.4117 40.0791L22.0788 34.5881C20.9436 34.0827 20.4331 32.7527 20.9385 31.6175L29.785 11.7479C30.2905 10.6127 31.6205 10.1021 32.7557 10.6075Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<g>
+<path d="M31.3571 30.3451C27.5991 24.4028 28.2947 20.4434 31.3146 19.6534C33.6909 19.1105 35.0757 20.7944 34.7279 22.774C35.9664 21.1909 38.1444 21.0933 39.331 23.2225C40.7646 25.9954 38.2876 29.1616 31.3571 30.3451Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M31.8076 16.4247C32.413 16.6943 33.1224 16.422 33.3919 15.8166C33.6615 15.2111 33.3892 14.5018 32.7838 14.2322C32.1783 13.9627 31.469 14.235 31.1994 14.8404C30.9299 15.4458 31.2021 16.1552 31.8076 16.4247Z" fill="currentColor"/>
+<path d="M34.3838 36.4543C34.9892 36.7238 35.6985 36.4515 35.9681 35.8461C36.2377 35.2407 35.9654 34.5313 35.3599 34.2618C34.7545 33.9922 34.0451 34.2645 33.7756 34.8699C33.506 35.4754 33.7783 36.1847 34.3838 36.4543Z" fill="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<g>
+<g>
+<mask id="ag-award-winners-line-mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M25.5 35.25C32.9558 35.25 39 29.2058 39 21.75C39 14.2942 32.9558 8.25 25.5 8.25C18.0442 8.25 12 14.2942 12 21.75C12 29.2058 18.0442 35.25 25.5 35.25Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-award-winners-line-mask0_0_1)">
+<g>
+<path d="M19.5 30L14.25 45L19.5 42.75L22.5 47.25L26.25 35.25" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M31.5 30L36.75 45L31.5 42.75L28.5 47.25L24.75 35.25" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<path d="M39 21.75C39 29.2058 32.9558 35.25 25.5 35.25C18.0442 35.25 12 29.2058 12 21.75C12 14.2942 18.0442 8.25 25.5 8.25C32.9558 8.25 39 14.2942 39 21.75Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M34.875 21.75C34.875 26.9277 30.6777 31.125 25.5 31.125C20.3223 31.125 16.125 26.9277 16.125 21.75C16.125 16.5723 20.3223 12.375 25.5 12.375C30.6777 12.375 34.875 16.5723 34.875 21.75Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M25.4999 16.875L26.9774 20.085L30.4949 20.505L27.8999 22.905L28.5824 26.37L25.4999 24.645L22.4174 26.37L23.0999 22.905L20.5049 20.505L24.0224 20.085L25.4999 16.875Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -2,5 +2,5 @@
 {%- assign videos = product.media | where: 'media_type', 'external_video' -%}
 <div class="advent-jumps">
   {%- if videos.size > 0 -%}<a href="#videos">{% render 'advent-icon', name: 'play', size: 16 %} {{ 'advent.pdp.watch' | t }}</a>{%- endif -%}
-  <a href="#details">{% render 'advent-icon', name: 'chev', size: 14 %} {{ 'advent.pdp.full_details' | t }}</a>
+  <a href="#details">{% render 'advent-icon', name: 'chev', size: 14 %} {%- if product.type == 'RPG' or product.metafields.rpg.system != blank -%}{{ 'advent.pdp.full_book_details' | t }}{%- elsif product.type == 'Accessory' or product.type == 'Sleeves' -%}{{ 'advent.pdp.full_details' | t }}{%- else -%}{{ 'advent.pdp.full_game_details' | t }}{%- endif -%}</a>
 </div>

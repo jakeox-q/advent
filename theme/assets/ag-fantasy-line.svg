@@ -1,0 +1,30 @@
+<svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<g>
+<g>
+<mask id="ag-fantasy-line-mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="-1" width="53" height="53">
+<g>
+<path d="M51 0H0V51H51V0Z" fill="white" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="#182138"/>
+<g>
+<path d="M27 12.75C31.125 15.375 34.875 16.125 39.375 15.75V26.25C39.375 34.5 34.125 40.125 27 43.875C19.875 40.125 14.625 34.5 14.625 26.25V15.75C19.125 16.125 22.875 15.375 27 12.75Z" fill="black" stroke-width="4.875" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</mask>
+<g mask="url(#ag-fantasy-line-mask0_0_1)">
+<g>
+<path d="M8.625 8.625L12.75 12.75" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.9252 7.1252C8.9252 8.11931 8.11931 8.9252 7.1252 8.9252C6.13108 8.9252 5.3252 8.11931 5.3252 7.1252C5.3252 6.13108 6.13108 5.3252 7.1252 5.3252C8.11931 5.3252 8.9252 6.13108 8.9252 7.1252Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M10.125 16.5L16.5 10.125" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M13.875 12L44.25 42.375V44.25H42.375L12 13.875L13.875 12Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+<g>
+<path d="M27 12.75C31.125 15.375 34.875 16.125 39.375 15.75V26.25C39.375 34.5 34.125 40.125 27 43.875C19.875 40.125 14.625 34.5 14.625 26.25V15.75C19.125 16.125 22.875 15.375 27 12.75Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M27 21L32.25 28.125L27 35.25L21.75 28.125L27 21Z" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

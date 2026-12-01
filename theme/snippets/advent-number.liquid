@@ -1,0 +1,26 @@
+{%- comment -%}
+  Advent: prints a whole number with thousands separators, e.g. 2379 -> 2,379 (Liquid has no filter for this).
+  Usage: {%- render 'advent-number', n: collection.all_products_count -%}
+{%- endcomment -%}
+{%- liquid
+  assign num = n | plus: 0 | floor
+  assign out = ''
+  if num < 0
+    assign num = num | abs
+    assign neg = true
+  endif
+  for i in (1..6)
+    if num >= 1000
+      assign group = num | modulo: 1000 | prepend: '00' | slice: -3, 3
+      assign out = ',' | append: group | append: out
+      assign num = num | divided_by: 1000
+    else
+      assign out = num | append: out
+      break
+    endif
+  endfor
+  if neg
+    assign out = '-' | append: out
+  endif
+  echo out
+-%}
