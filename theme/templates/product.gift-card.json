@@ -1,0 +1,175 @@
+/*
+ * Advent: gift voucher product template. Native variant picker (Denomination) and gift recipient form; no game, stock or shipping blocks.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "stick_on_scroll": true,
+        "select_first_variant": true,
+        "sticky_atc_panel": false,
+        "media_layout": "slider",
+        "media_size": "default",
+        "media_ratio": "1",
+        "media_crop": "none",
+        "enable_zoom": true,
+        "zoom_mode": "hover",
+        "media_arrows": "desktop",
+        "show_slide_count": false,
+        "media_thumbs": "always",
+        "thumb_ratio": "1",
+        "thumb_crop": "none",
+        "border_color": "#e3e7ec",
+        "bg_color": "#f6f8fa"
+      },
+      "blocks": {
+        "vendor": {
+          "type": "vendor-sku",
+          "settings": {
+            "show_vendor": true,
+            "show_sku": false,
+            "show_barcode": false
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_weight": false
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax_and_shipping": false
+          }
+        },
+        "buy": {
+          "type": "buy-buttons",
+          "settings": {
+            "show_qty_selector": true,
+            "enable_dynamic_checkout": false,
+            "show_pickup_availability": false,
+            "show_gift_card_recipient": true
+          }
+        },
+        "denomination": {
+          "type": "variant-picker",
+          "settings": {
+            "selector_style": "buttons",
+            "enable_dynamic_availability": true,
+            "show_backorder_text": false,
+            "enable_size_chart": false
+          }
+        },
+        "about": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "denomination",
+        "buy",
+        "about"
+      ]
+    },
+    "story": {
+      "type": "media-with-text",
+      "blocks": {
+        "sub": {
+          "type": "subheading",
+          "settings": {
+            "text": "About Advent Games"
+          }
+        },
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Your friendly, local, online board game store",
+            "heading_size": "h4",
+            "heading_h1": false
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Owner-operated in Sydney since 2012, with a huge range, fair prices and the hard-to-find games other stores don't carry. Ask about a game, a preorder or an order you've already placed and you'll hear back from Dean, not an AI response.</p><p><a href=\"/pages/about\">Our story</a> <a href=\"/pages/help\">Pickup &amp; shipping</a></p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "sub",
+        "h",
+        "t"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/story.jpg",
+        "layout": "left",
+        "image_fit": "cover",
+        "media_width": 50,
+        "media_scale": 100,
+        "text_align": "text-start",
+        "color_scheme": "2",
+        "only_content_color_scheme": false
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "Recently viewed",
+        "heading_align": "text-start",
+        "layout": "carousel",
+        "card_size_mobile": "small",
+        "card_size": "medium",
+        "limit": 8
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "New releases and preorders, first.",
+            "heading_size": "h4"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>New arrivals, preorders and the odd special, straight to your inbox. No spam, unsubscribe any time.</p>",
+            "enlarge_text": false
+          }
+        },
+        "f": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "h",
+        "t",
+        "f"
+      ],
+      "settings": {
+        "overlay_position": "justify-start",
+        "text_align": "text-start",
+        "color_scheme": "3",
+        "full_width": true,
+        "transparent_content_color": "#16213a",
+        "tint_color": "#000000",
+        "tint_opacity": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "story",
+    "recent",
+    "newsletter"
+  ]
+}

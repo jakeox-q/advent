@@ -35,6 +35,7 @@ theme/snippets/*
 !theme/templates/collection.json
 !theme/templates/collection.*.json
 !theme/templates/product.json
+!theme/templates/product.gift-card.json
 !theme/templates/search.json
 !theme/templates/blog.json
 !theme/templates/article.json
