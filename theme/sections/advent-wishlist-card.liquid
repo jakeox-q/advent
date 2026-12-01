@@ -11,7 +11,7 @@
   assign buyable = false
   if v.available
     assign buyable = true
-    if state == 'preorder' or product.tags contains 'preorder' or product.template_suffix contains 'preorder'
+    if state == 'preorder' or product.tags contains 'preorder' or product.template_suffix contains 'preorder' or product.gift_card?
       assign buyable = false
     endif
   endif

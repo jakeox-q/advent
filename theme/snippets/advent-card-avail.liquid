@@ -1,6 +1,6 @@
 {%- comment -%}
   Advent: availability line on product cards (replaces Enterprise's card inventory notice). Rendered by snippets/product-card.liquid.
-  State comes from snippets/advent-pdp-state.liquid (same as the product page): in, supplier, preorder, coming or out.
+  State comes from snippets/advent-pdp-state.liquid (same as the product page): in, supplier, preorder, coming, out or digital (gift cards).
   Wording: locale keys advent.availability.* (Edit theme content).
 {%- endcomment -%}
 {%- capture state -%}{%- render 'advent-pdp-state', product: product -%}{%- endcapture -%}
@@ -10,6 +10,8 @@
   case state
     when 'in'
       assign line = 'advent.availability.in' | t
+    when 'digital'
+      assign line = 'advent.availability.digital' | t
     when 'supplier'
       assign line = 'advent.availability.supplier' | t
       assign sub = 'advent.availability.card_supplier_sub' | t

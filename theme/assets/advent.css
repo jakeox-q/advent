@@ -1469,7 +1469,8 @@ body .product-info .product-info__block.product-price { border-top: 1px solid va
 .advent-card-avail { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 8px; font-size: 13px; line-height: 18px; }
 .advent-card-avail__line { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .advent-card-avail__line::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.advent-card-avail--in { color: #1e6a3e; }
+.advent-card-avail--in,
+.advent-card-avail--digital { color: #1e6a3e; }
 .advent-card-avail--supplier { color: #a35407; }
 .advent-card-avail--preorder { color: var(--ag-blue); }
 .advent-card-avail--coming { color: var(--ag-sky-text); }
