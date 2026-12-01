@@ -1127,8 +1127,7 @@ body { overflow-x: clip; }
 #blog-filter-links { justify-content: center; gap: 8px; }
 #blog-filter-links a { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border: 1px solid var(--ag-border); border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; }
 #blog-filter-links a.font-bold { background: var(--ag-blue); border-color: var(--ag-blue); color: #fff; }
-.article__image { border-radius: var(--ag-radius-lg); overflow: hidden; max-height: 520px; }
-.article__image img { max-height: 520px; object-fit: cover; }
+.article__image { border-radius: var(--ag-radius-lg); overflow: hidden; }
 .article__title h1 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.1; font-weight: 800; text-wrap: balance; }
 .article__tags a { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--ag-sky-text); }
 .article__content { max-width: 680px; font-size: 18px; line-height: 30px; }
@@ -1428,8 +1427,10 @@ body .product-info .product-info__block.product-price { border-top: 1px solid va
 @media (max-width: 899px) { [id$="__cta"] .section__block--buttons .btn { flex: 1 1 100%; justify-content: center; } }
 /* Blog header: intro centred under the title (design .blog-head, 720px) */
 .flex-col.text-center > .rte.reading-width--inline { margin-inline: auto; max-width: 720px; }
-/* Article hero: fill the text column width, crop to 520px, rounded; keep a gutter and radius on mobile */
-.article__image img { width: 100%; height: 100%; max-height: 520px; object-fit: cover; }
+/* Article hero: a standard 16:9 landscape frame capped at 1040px wide (2 Dec: the full-width 520px crop was a thin banner
+   that ordinary photos couldn't fill), rounded; keep a gutter and radius on mobile */
+.article__image.mx-auto { max-width: 1040px; }
+.article__image img { width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 9; object-fit: cover; }
 @media (max-width: 768px) { .article__image--page.md-down\:-mx-gutter { margin-inline: 0; } }
 /* About (design about.html at 1440px): Meet Dean has a square photo and 18px body text, copy first on mobile;
    hero heading clamp(32px, 3.2vw, 48px); Why buy titles 18/700 with muted 15px descriptions. */
