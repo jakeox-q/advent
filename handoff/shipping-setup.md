@@ -87,3 +87,9 @@
 - Edge case: a mismatched address (postcode 3000 with state NSW) showed both $10 and $15. Real Melbourne addresses with VIC are correct.
 - Removed the old "Postcode Shipping Rules" app (uninstalled within its trial, so no charge). 2000 and 3000 rechecked afterwards and still correct.
 - Dean: ShipTuner bills US$4.99 a month from 9 December unless uninstalled.
+
+## 2 December 2026: Order additions shipping option switched off
+- Ben's middleware handles order additions with a coupon code: an order with a preorder or supplier item gets an emailed code, which handles the addition at checkout and stops working once the original order is fulfilled. The free "Order additions (add to an existing order)" shipping rate could be picked by anyone, and checkout has no field for the original order number, so it's now **Inactive** (Markets > Australia > Shipping), not deleted.
+- Checkout rechecked: 2000 shows Local pickup + Sydney Metro ($10); 3000 (VIC) shows Local pickup + Standard shipping ($15). ShipTuner's rule still lists Order additions, which is harmless while the rate is inactive.
+- Note: the Markets shipping list sometimes showed Sydney Metro as "Inactive" when it was live (stale view). Reload the page before saving there, or a save could switch it off.
+- Help page FAQ ("Can I add items to an order that hasn't shipped?") and the live shipping policy ("Adding to an order") now describe the emailed code instead of the shipping option.

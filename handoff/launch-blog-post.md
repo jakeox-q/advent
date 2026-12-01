@@ -39,7 +39,7 @@ Tap the heart on any game to add it to your wishlist, then share the list with f
 
 - Shipping is $10 to Sydney Metro, Gosford and Wollongong, $15 to the rest of Australia, and free on orders over $300. [Same as before?]
 - Local pickup is still free, from the Northside Gamers Group in Chatswood on Tuesday nights. [Confirm venue and night.]
-- You can still add items to an open order: choose "Order additions" at checkout and note your order number.
+- You can still add to an order that's waiting on a preorder or supplier stock: use the order additions code we email you at checkout. [2 Dec: Ben's coupon-code approach; the "Order additions" shipping option is switched off.]
 - Questions? The Help page covers shipping, pickup, preorders and returns, or you can email me at dean@adventgames.com.au.
 
 ## Tell me what you think

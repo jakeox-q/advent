@@ -166,7 +166,7 @@
           "type": "question",
           "settings": {
             "question": "Can I add items to an order that hasn't shipped?",
-            "answer": "<p>Yes. Place a new order, choose the Order additions shipping option and note the order number to combine with. If the combined total passes $300, we refund the shipping.</p>"
+            "answer": "<p>Yes, if your order includes a preorder or a game we're ordering in from our supplier. We'll email you an order additions code. Enter it at checkout when you place your new order, and we'll ship the new items together with your original order. The code works until your original order ships.</p>"
           }
         },
         "t4": {

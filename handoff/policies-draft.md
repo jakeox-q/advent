@@ -42,7 +42,7 @@ Every order goes by Australia Post eParcel with tracking. You'll get the trackin
 Each preorder shows its expected release month. Dates come from the publisher and can move; we update the product page if they do. In-stock items in the same order as a preorder are held and shipped together when the preorder arrives. If you'd like them sooner, place them as a separate order.
 
 **Adding to an order**
-To add items to an order that hasn't shipped, place a new order, choose the "Order additions" shipping option and note the order number to combine with. If the combined total passes $300, we refund the shipping.
+If your order includes a preorder or a game we're ordering in from our supplier, we'll email you an order additions code. Enter it at checkout when you place a new order, and we'll ship the new items together with your original order. The code works until your original order ships. (Changed 2 December 2026 to match Ben's coupon-code approach; the live shipping policy was updated too.)
 
 **Free local pickup**
 Choose Local pickup at checkout and collect on Tuesday night at the Northside Gamers Group in Chatswood. Orders placed on a Monday or Tuesday are ready the following Tuesday. We'll confirm by email.
