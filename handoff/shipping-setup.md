@@ -56,3 +56,14 @@
 ## Other launch flags found
 - Store contact email is ben@qagency.com.au, so customer notifications would come from Ben. Change it to an Advent address (and verify the sending domain) before launch.
 - Store time zone is EST (US Eastern), not Sydney. Order times, reports and any scheduled jobs use it. Check with Ben before changing, since his order imports may depend on it.
+
+## 1 December 2026: Starshipit set up (Dean's account, 30-day trial)
+- Profile / pickup address: Dean's details were filled in by Dean; country set to Australia.
+- Packages: Dean's six cartons added (default weight 1 kg each, edit per shipment): Large Rectangle 44x29x29, Large Square 34x34x17, Rectangular 33x23x15, Large 30x30x22, Square 29x29x14, Small Square 20x20x10. Starshipit's own "Package" 10x5x1 is still the default; Dean will often type his own dimensions anyway (he cuts boxes down about half the time).
+- Customer notifications: all Starshipit emails and SMS are off, so customers only get Shopify's shipping email with tracking.
+- Shopify integration: Enhanced version chosen, shop name entered. **Not authorised yet**: Authorize grants Starshipit access to the store's orders, so it waits for Jake's OK. After authorising: Lookup the fulfilment location, set Delivery Options to Disable (checkout uses Shopify's flat rates), status to import Open, then test.
+- Courier: Australia Post eParcel row is there, waiting for the API key (Australia Post said a few days).
+
+## MyPost Business native option (Dean asked)
+- Shopify links natively with Australia Post **MyPost Business** (not eParcel): Settings > Shipping and delivery > Carrier accounts > Australia Post, with a token from the MyPost Business portal (eCommerce partners > Shopify). Labels are bought in the Shopify admin at his MyPost Business rates, and tracking syncs to the order. No app and no extra subscription; available on Basic and Grow (Shopify changelog, Feb 2026). Sources: https://changelog.shopify.com/posts/australia-post-account-linking-available-on-grow-and-basic-plans and https://auspost.com.au/business/ecommerce/integrate-your-shipping/shopify
+- If Dean moves to MyPost Business, Starshipit isn't needed. eParcel has no native Shopify link, which is why Starshipit was recommended. Dean will compare rates in the new year.
