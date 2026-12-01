@@ -1286,8 +1286,7 @@ body:not(:has(#main-menu-content.is-open)) .overlay.overlay--nav { background-co
 [id$="__header"] .mega-nav--sidebar .main-nav__grandchild-grid { gap: 16px; }
 [id$="__header"] .mega-nav--sidebar a[href="/collections/strategy"].grandchild-nav__item { --tile: #e8eef8; }
 [id$="__header"] .mega-nav--sidebar a[href="/collections/family"].grandchild-nav__item { --tile: #fcf3cc; }
-[id$="__header"] .mega-nav--sidebar a[href="/collections/party"].grandchild-nav__item,
-[id$="__header"] .mega-nav--sidebar a[href="/collections/solo-games"].grandchild-nav__item { --tile: #fdeee3; }
+[id$="__header"] .mega-nav--sidebar a[href="/collections/party"].grandchild-nav__item { --tile: #fdeee3; }
 [id$="__header"] .mega-nav--sidebar a[href="/collections/wargames"].grandchild-nav__item { --tile: #eef0f3; }
 [id$="__header"] .mega-nav--sidebar a[href="/collections/kids"].grandchild-nav__item { --tile: #e3f2e9; }
 

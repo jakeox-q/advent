@@ -160,12 +160,13 @@
   {%- comment -%}
     Card mode: the full-colour icon for a menu card, or nothing when the title has no icon (game lines such as D&D get none).
     The board game categories use the same stickers as the home page's "Find your next game" tiles.
+    Solo and Two-player use the style guide's blue icons instead of the stickers, so all four Player count cards match.
     data-tone is the icon's colour family; advent.css colours the card to match, so a blue icon never sits on a yellow card.
   {%- endcomment -%}
   {%- if icon != blank -%}
     {%- assign sticker = false -%}
     {%- case icon -%}
-      {%- when 'strategy', 'family', 'party', 'thematic', 'wargames', 'solo', 'two-player', 'kids' -%}
+      {%- when 'strategy', 'family', 'party', 'thematic', 'wargames', 'kids' -%}
         {%- assign sticker = true -%}
     {%- endcase -%}
     {%- assign tone = 'blue' -%}
@@ -176,7 +177,7 @@
         {%- assign tone = 'muted' -%}
       {%- when 'just-arrived', 'family' -%}
         {%- assign tone = 'sun' -%}
-      {%- when 'sale', 'party', 'solo' -%}
+      {%- when 'sale', 'party' -%}
         {%- assign tone = 'orange' -%}
     {%- endcase -%}
     {%- if sticker -%}
