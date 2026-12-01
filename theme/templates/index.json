@@ -479,7 +479,7 @@
           "type": "button",
           "settings": {
             "button_label": "Buy a gift card",
-            "button_link": "/collections/gift-cards",
+            "button_link": "shopify://products/gift-voucher",
             "button_style": "btn btn--primary"
           }
         }
