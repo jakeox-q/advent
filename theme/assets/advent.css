@@ -875,7 +875,8 @@ body { overflow-x: clip; }
 .products-toolbar .products-toolbar__layout { margin: 0; }
 .products-toolbar__layout input:checked + label, .products-toolbar__layout input:checked + label svg { color: #fff; stroke: #fff; }
 .main-products-grid__filters .facets__filters { margin-top: 0; }
-.main-products-grid__filters .filter:first-child .filter__toggle { padding-top: 0; }
+/* Only the very first group sits flush to the top. Each .filter is the first child of its own <details-disclosure>, so ':first-child' on .filter matched every group and left all headers with no top padding (title not centred between the lines). */
+.main-products-grid__filters .facets__filters > details-disclosure:first-of-type .filter__toggle { padding-top: 0; }
 .cc-collection-banner + .shopify-section { margin-top: 0; }
 /* RPG system tiles: label under the title, not a badge over the image */
 [id$="__systems"] .card .collection-label { position: static; display: block; order: 3; padding: 0; background: none; color: var(--ag-ink-muted); font-size: 13px; line-height: 18px; font-weight: 400; letter-spacing: 0; text-transform: none; box-shadow: none; }
@@ -1197,7 +1198,7 @@ body:not(:has(#main-menu-content.is-open)) .overlay.overlay--nav { background-co
 }
 .main-products-grid__filters .active-filter > .icon { width: 14px; height: 14px; margin: 0; padding: 0; border-radius: 0; background: none; stroke: currentColor; stroke-width: 2.5px; }
 .main-products-grid__filters .active-filter:hover { background: #dbe4f4; }
-.main-products-grid__filters .facets__active-filters + .facets__filters .filter:first-child .filter__toggle { padding-top: 16px; }
+.main-products-grid__filters .facets__active-filters:not([hidden]) + .facets__filters > details-disclosure:first-of-type .filter__toggle { padding-top: 16px; }
 
 /* Price: 36px inputs and a slim track with white knobs */
 .main-products-grid__filters .price-range__input-wrapper { height: 36px; padding: 0 10px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--ag-border-strong); }
@@ -1676,3 +1677,5 @@ body .product-info .product-info__block.product-price { border-top: 1px solid va
 /* #11 Products per page in the toolbar (design .tb-pp) */
 .advent-tb-pp { align-items: center; gap: 8px; margin-inline-start: auto; margin-inline-end: 24px; font-size: 14px; color: var(--ag-ink-muted); white-space: nowrap; }
 .advent-tb-pp select { height: 36px; padding: 0 28px 0 10px; border: 1px solid var(--ag-border); border-radius: 6px; background-color: #fff; color: var(--ag-ink); font: inherit; font-size: 14px; }
+/* Products per page sits beside Sort by, as in the design toolbar */
+.products-toolbar .advent-tb-pp + .products-toolbar__sort { margin-inline-start: 0; }
