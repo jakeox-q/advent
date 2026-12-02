@@ -704,43 +704,43 @@
     },
     "reviews": {
       "type": "testimonials",
-      "disabled": true,
+      "disabled": false,
       "blocks": {
-        "r0": {
+        "fb0": {
           "type": "testimonial",
           "settings": {
-            "testimonial": "<p>Ordered Monday night, arrived Wednesday. Dean emailed to check I knew the expansion needed the base game. That's service.</p>",
-            "author": "Example reviewer",
-            "author_info": "Google",
+            "testimonial": "<p>Great prices &amp; excellent service. I had an issue with incomplete components in a purchased game (publisher's fault). Dean contacted me back immediately and went significantly out of his way to put it right. Genuinely super impressed. Thank you Dean.</p>",
+            "author": "Edward G.",
+            "author_info": "Facebook review",
             "show_star_rating": true,
             "star_rating": 5
           }
         },
-        "r1": {
+        "fb1": {
           "type": "testimonial",
           "settings": {
-            "testimonial": "<p>Best range of wargames in Australia and the preorder pricing beats everyone else I've found.</p>",
-            "author": "Example reviewer",
-            "author_info": "Google",
+            "testimonial": "<p>Such a great experience. Dean was so helpful. Customer service is amazing, pricing and product availability is one of the best. I will definitely shop with them again.</p>",
+            "author": "Rebekah V.",
+            "author_info": "Facebook review",
             "show_star_rating": true,
             "star_rating": 5
           }
         },
-        "r2": {
+        "fb3": {
           "type": "testimonial",
           "settings": {
-            "testimonial": "<p>Picked up at Chatswood on Tuesday night and got a game recommendation thrown in. Will be back.</p>",
-            "author": "Example reviewer",
-            "author_info": "Google",
+            "testimonial": "<p>Excellent range of games and very competitively priced. Fantastic to have a pickup option available if you're in Sydney. Highly recommended!</p>",
+            "author": "James F.",
+            "author_info": "Facebook review",
             "show_star_rating": true,
             "star_rating": 5
           }
         }
       },
       "block_order": [
-        "r0",
-        "r1",
-        "r2"
+        "fb0",
+        "fb1",
+        "fb3"
       ],
       "settings": {
         "heading": "What our customers say",
