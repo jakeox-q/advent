@@ -1669,3 +1669,7 @@ body .product-info .product-info__block.product-price { border-top: 1px solid va
 .main-products-grid__filters .filter__content > ul, .main-products-grid__filters .advent-fscroll { padding-top: 3px; }
 /* #1 No grey flash while the desktop mega menu's overlay fades out (advent-site.js adds the class for the fade) */
 .overlay.advent-nav-closing { background-color: transparent !important; }
+/* #47 Short summary under the title; #45 designer names link to a search, like the category pills */
+.product-info .advent-summary { margin: 4px 0 0; }
+.advent-bgg__link { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--ag-border-strong); }
+.advent-bgg__link:hover { color: var(--ag-blue); text-decoration-color: currentColor; }

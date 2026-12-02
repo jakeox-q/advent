@@ -1,0 +1,18 @@
+{%- comment -%}
+  Advent: the collection URL whose filters cover this product's type (Board Games, Card Games, Expansions...).
+  Used by the designer, category and mechanic links on the product page (BugHerd #45), which open that collection filtered.
+{%- endcomment -%}
+{%- liquid
+  case product.type
+    when 'Card Game'
+      echo '/collections/card-games'
+    when 'Expansion'
+      echo '/collections/expansions'
+    when 'RPG'
+      echo '/collections/roleplaying'
+    when 'Accessory', 'Sleeves'
+      echo '/collections/accessories'
+    else
+      echo '/collections/board-games'
+  endcase
+-%}

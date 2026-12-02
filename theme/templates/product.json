@@ -136,12 +136,19 @@
             "icon": "none",
             "text": "<p><strong>Change of mind:</strong> let us know in writing within 7 days of delivery. The game must be unopened and in its original packaging, and we'll help you return it for a store credit (less all original and return shipping charges).</p><p><strong>Arrived damaged?</strong> Email us and we'll replace it, or give you a credit or refund.</p>"
           }
+        },
+        "summary": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "{%- if product.metafields.custom.game_summary != blank -%}<p class=\"advent-summary\">{{ product.metafields.custom.game_summary.value | escape }}</p>{%- endif -%}"
+          }
         }
       },
       "block_order": [
         "badges",
         "vendor",
         "title",
+        "summary",
         "bgg",
         "expansion",
         "price",
