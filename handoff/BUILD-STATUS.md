@@ -342,3 +342,9 @@ Built on "Advent menu icons (preview)" (#160970703040), checked there, then push
   - Cost: 11k products needs the Advanced plan (up to 15k products), US$89 a month or US$74 a month billed annually.
 - **Home reviews (2 Dec):** reviews section back on with three Facebook reviews (Edward G., Rebekah V., James F.). Enterprise caps the section at 5. More in `handoff/facebook-reviews.md`.
 - **Raw fields for sliders (3 Dec):** checked in Search & Discovery (preview only, nothing saved). `bgg.weight` has 39 values (1.0 to 4.8, one decimal), `bgg.max_players` about 24, `bgg.year_published` about 55. All under Shopify's 100-values-per-filter limit, so #20 (3.5 cut-off), #33 (solo only) and #51 (year slider) can be built on the raw fields with no import change. Not built yet.
+- **Complexity 0.1 steps, Solo only, Year published (3 Dec, BugHerd #20, #33, #51):** built on the raw fields, with no import change.
+  - **Complexity** now filters on `bgg.weight` with a 1.0 to 5.0 slider in 0.1 steps and a readout. 3.5 and above on Board Games = 361.
+  - **Players** has a "Solo only" chip (Max players = 1).
+  - **Year published** slider sits after Youngest player: "Before 2000", then each year up to 2027.
+  - Search & Discovery: the old band Complexity filter was removed. Complexity (BGG weight), Year published and Max Players were added (Max Players is hidden by the theme).
+  - Tested on Board Games and pushed live.

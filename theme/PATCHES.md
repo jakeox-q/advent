@@ -122,3 +122,10 @@ The repo is public, so Enterprise's files are not committed. These are the only 
   - `layout/theme.liquid`: loads `advent-site.js` after `advent-filters.js`.
   - `locales/en.default.json`: `advent.toolbar.show`, `advent.toolbar.per_page`; `products.product.pay_with` now ends "Google Pay or bank transfer".
   - `config/settings_data.json`: `slider_items_per_nav` is `page`, so carousel arrows move a full row.
+- **PATCH 41, raw-field sliders (3 December 2026):** `snippets/facet-filters.liquid`:
+  - `filter.p.m.bgg.weight` (raw complexity) renders the `decimal` slider (0.1 steps).
+  - `filter.p.m.bgg.year_published` renders the `years` slider (before 2000 is one stop).
+  - `filter.p.m.bgg.max_players` isn't drawn as a group; its value "1" is a hidden `.js-advent-solo` input in Players, driven by a "Solo only" chip.
+  - All three get one pill each and count as one applied filter.
+  - In Search & Discovery the band-based Complexity filter was removed and replaced by Complexity (BGG weight). Year published and Max Players were added.
+  - `locales/en.default.json` adds `advent.filters.solo_only`.

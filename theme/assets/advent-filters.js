@@ -66,19 +66,20 @@
   };
 
   // Shared dual-handle slider. stops = labels under the track; value pair is in stop positions.
-  const slider = (box, stops, lo, hi, onDone) => {
-    const max = stops.length - 1;
-    box.innerHTML = `<div class="advent-slider" style="--n:${max}">
+  const slider = (box, stops, lo, hi, onDone, readout, max = stops.length - 1) => {
+    box.innerHTML = `${readout ? '<div class="advent-slider__readout" aria-live="polite"></div>' : ''}<div class="advent-slider" style="--n:${max}">
         <div class="advent-slider__track"><span class="advent-slider__fill"></span></div>
         <input type="range" min="0" max="${max}" step="1" value="${lo}" aria-label="From">
         <input type="range" min="0" max="${max}" step="1" value="${hi}" aria-label="To">
       </div>
       <div class="advent-slider__labels">${stops.map((s) => `<span>${s}</span>`).join('')}</div>`;
     const [a, b] = box.querySelectorAll('input[type="range"]');
+    const out = box.querySelector('.advent-slider__readout');
     const paint = () => {
       const l = Math.min(+a.value, +b.value); const h = Math.max(+a.value, +b.value);
       box.style.setProperty('--lo', max ? l / max : 0);
       box.style.setProperty('--hi', max ? h / max : 1);
+      if (out) out.textContent = readout(l, h);
     };
     const done = () => { onDone(Math.min(+a.value, +b.value), Math.max(+a.value, +b.value)); };
     [a, b].forEach((r) => {
@@ -104,6 +105,35 @@
         setRange(items, l, h - 1); submit(box.parentElement);
       });
     },
+    // Complexity on the raw BGG weight (one decimal): 0.1 steps from 1.0 to 5.0, ticks every whole point (BugHerd #20).
+    decimal(box, items) {
+      const min = 10; const max = 50; // tenths
+      const tenth = (it) => Math.round(parseFloat(it.label) * 10);
+      const on = items.filter((it) => it.input.checked).map(tenth);
+      const lo = on.length ? Math.min(...on) - min : 0;
+      const hi = on.length ? Math.max(...on) - min : max - min;
+      const fmt1 = (t) => ((t + min) / 10).toFixed(1);
+      slider(box, ['1', '2', '3', '4', '5'], lo, hi, (l, h) => {
+        const all = l === 0 && h === max - min;
+        items.forEach((it) => { const t = tenth(it) - min; it.input.checked = !all && t >= l && t <= h; });
+        submit(box.parentElement);
+      }, (l, h) => (l === 0 && h === max - min ? 'Any' : `${fmt1(l)} to ${fmt1(h)}`), max - min);
+    },
+    // Year published (BugHerd #51): everything before 2000 is one stop, then one stop per year that has games.
+    years(box, items) {
+      const old = items.filter((it) => parseInt(it.label, 10) < 2000);
+      const recent = items.filter((it) => parseInt(it.label, 10) >= 2000);
+      const stops = (old.length ? [{ label: 'Before 2000', items: old }] : []).concat(recent.map((it) => ({ label: it.label, items: [it] })));
+      const last = stops.length - 1;
+      const on = stops.map((st, i) => (st.items.some((it) => it.input.checked) ? i : -1)).filter((i) => i >= 0);
+      const lo = on.length ? on[0] : 0;
+      const hi = on.length ? on[on.length - 1] : last;
+      slider(box, [stops[0].label, stops[last].label], lo, hi, (l, h) => {
+        const all = l === 0 && h === last;
+        stops.forEach((st, i) => st.items.forEach((it) => { it.input.checked = !all && i >= l && i <= h; }));
+        submit(box.parentElement);
+      }, (l, h) => (l === 0 && h === last ? 'Any' : (l === h ? stops[l].label : `${stops[l].label} to ${stops[h].label}`)), last);
+    },
     // Players: From/To boxes plus 1..6+ chips (6+ covers 6, 7, 8 and 9+), as in the design.
     players(box, items) {
       const chipOf = (label) => { const n = parseInt(label, 10); return n >= 6 ? 6 : n; };
@@ -114,6 +144,17 @@
       const label = (c) => (c === 6 ? '6+' : String(c));
       box.innerHTML = `<div class="advent-players__rng"><label><input inputmode="numeric" aria-label="From" placeholder="Any" value="${lo ? label(lo) : ''}"></label><span>to</span><label><input inputmode="numeric" aria-label="To" placeholder="Any" value="${hi ? label(hi) : ''}"></label></div>
         <div class="advent-players__chips" role="group" aria-label="Player count">${chips.map((c) => `<button type="button" data-c="${c}" aria-pressed="${lo !== null && c >= lo && c <= hi}">${label(c)}</button>`).join('')}</div>`;
+      // "Solo only" (BugHerd #33): games whose maximum is 1 player, via the hidden Max players filter.
+      const solo = box.parentElement.querySelector('.js-advent-solo');
+      if (solo) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'advent-players__solo';
+        btn.setAttribute('aria-pressed', String(solo.checked));
+        btn.textContent = 'Solo only';
+        btn.addEventListener('click', () => { solo.checked = !solo.checked; solo.dispatchEvent(new Event('input', { bubbles: true })); });
+        box.appendChild(btn);
+      }
       const apply = () => {
         items.forEach((it) => { it.input.checked = false; });
         if (lo !== null) for (let c = lo; c <= hi; c += 1) chipItems(c).forEach((i) => { items[i].input.checked = true; });

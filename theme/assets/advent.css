@@ -1681,3 +1681,7 @@ body .product-info .product-info__block.product-price { border-top: 1px solid va
 .products-toolbar .advent-tb-pp + .products-toolbar__sort { margin-inline-start: 0; }
 /* List view: the buttons sat flush against the card's right and bottom edges */
 custom-pagination[data-layout="list"] .card .card__quick-add { padding-right: 24px !important; padding-bottom: 24px !important; }
+/* Complexity (0.1 steps) and Year published sliders show the chosen range above the track; "Solo only" sits under the player chips */
+.advent-slider__readout { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--ag-ink); }
+.advent-players__solo { margin-top: 10px; height: 34px; padding: 0 14px; border: 1px solid var(--ag-border-strong); border-radius: 6px; background: #fff; font-size: 14px; color: var(--ag-ink); cursor: pointer; }
+.advent-players__solo[aria-pressed="true"] { background: var(--ag-blue); border-color: var(--ag-blue); color: #fff; }
