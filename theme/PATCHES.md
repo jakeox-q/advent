@@ -107,3 +107,18 @@ The repo is public, so Enterprise's files are not committed. These are the only 
   - `sections/header.liquid`: the account (3 places, was `icon-customer`) and cart (was `icon-cart`) icons, and the wishlist heart, now render `snippets/advent-header-icon.liquid` (ours): the design's line icons, 24px grid, 1.6 stroke, so all three match in size and weight. Re-apply by swapping those renders back in.
   - `sections/header.liquid`: the `advent-wishlist.js` script tag moved to after the cart link. Between the heart and cart it broke Enterprise's `.header__icon + .header__icon` spacing, so the heart sat hard against the cart.
   - `assets/advent.css`: removed the wishlist count's own offset, so it uses the cart count's position and the two badges line up.
+- **PATCH 40, BugHerd round 4 (2 December 2026):**
+  - `snippets/facet-filters.liquid`:
+    - Only the first group (Availability) and groups in use start open.
+    - Players, Play time, Complexity and Youngest player render an `.advent-range` box above a hidden checkbox list (`.advent-range-source`); range bands keep their zero-count values and are never `disabled`.
+    - Normal lists skip values with 0 results.
+    - "Show more" only appears when it would hide 3 or more values; Availability and range filters never get it.
+    - Range filters and Coming soon show one active pill and count as one applied filter.
+    - The Expected Arrival (month) filter (`filter.p.m.advent.eta`, added in Search & Discovery as "Coming soon") isn't drawn as a group; it becomes a "Coming soon" option in Availability that ticks every month.
+    - A hidden `[data-advent-count]` carries the results count for `advent-filters.js`.
+  - `sections/main-collection-banner.liquid`: the count is `collection.products_count` (matches the filters), not `all_products_count`.
+  - `sections/main-collection-products.liquid`: paginates by the `_advent_per_page` cart attribute (48, 96 or 200, else the section setting), minus 1 when the section has a card promotion, so page 1's rows stay full.
+  - `snippets/products-toolbar.liquid`: "Show 48 / 96 / 200" select on collection templates (`.js-advent-per-page`, saved by `advent-site.js`).
+  - `layout/theme.liquid`: loads `advent-site.js` after `advent-filters.js`.
+  - `locales/en.default.json`: `advent.toolbar.show`, `advent.toolbar.per_page`; `products.product.pay_with` now ends "Google Pay or bank transfer".
+  - `config/settings_data.json`: `slider_items_per_nav` is `page`, so carousel arrows move a full row.
