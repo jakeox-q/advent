@@ -1679,3 +1679,5 @@ body .product-info .product-info__block.product-price { border-top: 1px solid va
 .advent-tb-pp select { height: 36px; padding: 0 28px 0 10px; border: 1px solid var(--ag-border); border-radius: 6px; background-color: #fff; color: var(--ag-ink); font: inherit; font-size: 14px; }
 /* Products per page sits beside Sort by, as in the design toolbar */
 .products-toolbar .advent-tb-pp + .products-toolbar__sort { margin-inline-start: 0; }
+/* List view: the buttons sat flush against the card's right and bottom edges */
+custom-pagination[data-layout="list"] .card .card__quick-add { padding-right: 24px !important; padding-bottom: 24px !important; }
