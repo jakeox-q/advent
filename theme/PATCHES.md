@@ -129,3 +129,4 @@ The repo is public, so Enterprise's files are not committed. These are the only 
   - All three get one pill each and count as one applied filter.
   - In Search & Discovery the band-based Complexity filter was removed and replaced by Complexity (BGG weight). Year published and Max Players were added.
   - `locales/en.default.json` adds `advent.filters.solo_only`.
+- **PATCH 42, raw play time (3 December 2026):** `snippets/facet-filters.liquid`: `filter.p.m.bgg.max_playtime` renders the `playmax` slider (0, 15m, 30m, 45m, 1h, 90m, 2h, 3h, 4h, 4h+), with one pill ("up to 45 min", "60-120 min", "over 4h") counted as one applied filter. In Search & Discovery the band-based Play time filter (Play Time (filter)) was removed and replaced by Play time (Max Play Time (mins)), placed after Players.

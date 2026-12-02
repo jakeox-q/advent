@@ -348,3 +348,4 @@ Built on "Advent menu icons (preview)" (#160970703040), checked there, then push
   - **Year published** slider sits after Youngest player: "Before 2000", then each year up to 2027.
   - Search & Discovery: the old band Complexity filter was removed. Complexity (BGG weight), Year published and Max Players were added (Max Players is hidden by the theme).
   - Tested on Board Games and pushed live.
+- **Play time on raw max play time (3 Dec, BugHerd #19):** Dean asked whether Play time used the bands or the real play times. It now filters on `bgg.max_playtime` (57 values, 2 to 6,000 minutes): a slider with stops at 15m, 30m, 45m, 1h, 90m, 2h, 3h, 4h and 4h+. "Up to 45m" on Board Games = 1,629, every one finishing in 45 minutes or less. The old band filter was removed from Search & Discovery; old `playtime_band` links are simply ignored. Tested on Board Games and pushed live.

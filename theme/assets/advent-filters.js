@@ -105,6 +105,30 @@
         setRange(items, l, h - 1); submit(box.parentElement);
       });
     },
+    // Play time on each game's maximum play time (BugHerd #19): stops at 15, 30, 45, 60, 90 min, 2h, 3h, 4h and 4h+.
+    // A game is in the range when its maximum play time falls between the two handles, so "up to 45 min" = finishes within 45 minutes.
+    playmax(box, items) {
+      const stops = [0, 15, 30, 45, 60, 90, 120, 180, 240, Infinity];
+      const names = ['0', '15m', '30m', '45m', '1h', '90m', '2h', '3h', '4h', '4h+'];
+      const last = stops.length - 1;
+      const val = (it) => parseInt(it.label, 10);
+      const stopOf = (v) => stops.findIndex((st, i) => i > 0 && v <= st);
+      const on = items.filter((it) => it.input.checked).map((it) => stopOf(val(it)));
+      const lo = on.length ? Math.min(...on) - 1 : 0;
+      const hi = on.length ? Math.max(...on) : last;
+      const say = (l, h) => {
+        if (l === 0 && h === last) return 'Any';
+        if (h === last) return `Over ${names[l]}`;
+        if (l === 0) return `Up to ${names[h]}`;
+        return `${names[l]} to ${names[h]}`;
+      };
+      slider(box, ['0', '45m', '2h', '4h+'], Math.max(0, lo), hi, (l, h) => {
+        if (h === l) h = Math.min(l + 1, last);
+        const all = l === 0 && h === last;
+        items.forEach((it) => { const v = val(it); it.input.checked = !all && v > stops[l] && v <= stops[h]; });
+        submit(box.parentElement);
+      }, say, last);
+    },
     // Complexity on the raw BGG weight (one decimal): 0.1 steps from 1.0 to 5.0, ticks every whole point (BugHerd #20).
     decimal(box, items) {
       const min = 10; const max = 50; // tenths
