@@ -174,6 +174,19 @@
     document.querySelectorAll('.advent-tb-count, .collection-banner__count').forEach((c) => { c.textContent = text; });
   };
 
+  // "Coming soon" (BugHerd #42): ticks or clears every Expected Arrival month, then lets Enterprise reload the results.
+  document.addEventListener('change', (evt) => {
+    const box = evt.target.closest && evt.target.closest('.js-advent-coming');
+    if (!box) return;
+    const li = box.closest('li');
+    const values = li.querySelectorAll('.js-advent-coming-value');
+    values.forEach((v) => { v.checked = box.checked; });
+    if (values[0]) values[0].dispatchEvent(new Event('input', { bubbles: true }));
+  }, true);
+  document.addEventListener('input', (evt) => {
+    if (evt.target.closest && evt.target.closest('.js-advent-coming')) evt.stopPropagation();
+  }, true);
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   document.addEventListener('on:facet-filters:updated', () => { init(); syncCounts(); });
 })();
