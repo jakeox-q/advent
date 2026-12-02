@@ -381,7 +381,8 @@
         "color_scheme": "none",
         "button_style": "btn btn--secondary",
         "advent_subheading": "The games our customers keep coming back for."
-      }
+      },
+      "disabled": true
     },
     "staff": {
       "type": "product-list",
@@ -408,7 +409,8 @@
         "color_scheme": "1",
         "button_style": "btn btn--secondary",
         "advent_subheading": "What have we been playing this week?"
-      }
+      },
+      "disabled": true
     },
     "beginners": {
       "type": "media-with-text",

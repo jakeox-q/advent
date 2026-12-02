@@ -126,7 +126,7 @@
           "settings": {
             "heading": "Delivery & pickup",
             "icon": "none",
-            "text": "<p>We ship Australia-wide with Australia Post eParcel, tracked. Games are boxed and padded; small items may go in a satchel.</p><p>In-stock games are dispatched in 1-3 business days. Games we order in from our supplier ship in 2-7 business days. Mixed orders are held and shipped together unless you ask us to split.</p>"
+            "text": "<p>We ship Australia-wide with Australia Post eParcel, tracked. Games are boxed and padded in recycled boxes and paper padding. We never use unpadded satchels.</p><p>In-stock games are dispatched in 1-3 business days. Games we order in from our supplier ship in 2-7 business days. Mixed orders are held and shipped together unless you ask us to split the order for a separate shipping charge.</p>"
           }
         },
         "returns_acc": {
@@ -134,7 +134,7 @@
           "settings": {
             "heading": "Returns & damaged games",
             "icon": "none",
-            "text": "<p><strong>Change of mind:</strong> let us know in writing within 7 days of delivery. The game must be unopened and in its original packaging.</p><p><strong>Arrived damaged?</strong> Email us and we'll replace it, or give you a credit or refund.</p>"
+            "text": "<p><strong>Change of mind:</strong> let us know in writing within 7 days of delivery. The game must be unopened and in its original packaging, and we'll help you return it for a store credit (less all original and return shipping charges).</p><p><strong>Arrived damaged?</strong> Email us and we'll replace it, or give you a credit or refund.</p>"
           }
         }
       },
