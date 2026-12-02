@@ -90,6 +90,7 @@
     "card_show_rating": false,
     "card_show_inventory": true,
     "card_price_bottom": false,
+    "card_url_within_coll": false,
     "enable_quick_add": true,
     "card_atc_mobile": "text_button_bottom",
     "card_atc_desktop": "text_button_bottom",
@@ -174,7 +175,13 @@
     "vibrate_on_atc": false,
     "custom_html_head": "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-TCCNXF3M');</script>\n<!-- End Google Tag Manager -->\n<!-- BugHerd: Advent Games Shopify build (project 554029) -->\n<script type=\"text/javascript\" src=\"https://www.bugherd.com/sidebarv2.js?apikey=x7izfak4lpgdfrpppptgqw\" async=\"true\"></script>",
     "content_for_index": [],
-    "card_url_within_coll": false
+    "blocks": {
+      "208873322266159137": {
+        "type": "shopify://apps/searchanise-search-filter/blocks/app-embed-v2/d8f24ada-02b1-458a-bbeb-5bf16d5c921e",
+        "disabled": true,
+        "settings": {}
+      }
+    }
   },
   "presets": {
     "Enterprise": {
