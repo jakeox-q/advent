@@ -43,6 +43,7 @@ theme/snippets/*
 !theme/templates/page.help.json
 !theme/templates/page.brands.json
 !theme/templates/page.wishlist.json
+!theme/templates/collection.feed.liquid
 !theme/snippets/advent-*.liquid
 !theme/sections/advent-*.liquid
 !theme/assets/advent-*.js
