@@ -24,34 +24,28 @@
     "systems": {
       "type": "collection-list",
       "blocks": {
-        "alien": {
+        "dungeons-dragons": {
           "type": "collection",
           "settings": {
-            "collection": "alien"
+            "collection": "dungeons-dragons"
           }
         },
-        "blade-runner": {
+        "warhammer-fantasy-roleplay": {
           "type": "collection",
           "settings": {
-            "collection": "blade-runner"
+            "collection": "warhammer-fantasy-roleplay"
           }
         },
-        "arkham-horror-rpg": {
+        "vampire-the-masquerade": {
           "type": "collection",
           "settings": {
-            "collection": "arkham-horror-rpg"
+            "collection": "vampire-the-masquerade"
           }
         },
-        "call-of-cthulhu": {
+        "dune-adventures-in-the-imperium": {
           "type": "collection",
           "settings": {
-            "collection": "call-of-cthulhu"
-          }
-        },
-        "avatar-legends": {
-          "type": "collection",
-          "settings": {
-            "collection": "avatar-legends"
+            "collection": "dune-adventures-in-the-imperium"
           }
         },
         "animal-adventures": {
@@ -59,15 +53,21 @@
           "settings": {
             "collection": "animal-adventures"
           }
+        },
+        "alien": {
+          "type": "collection",
+          "settings": {
+            "collection": "alien"
+          }
         }
       },
       "block_order": [
-        "alien",
-        "blade-runner",
-        "arkham-horror-rpg",
-        "call-of-cthulhu",
-        "avatar-legends",
-        "animal-adventures"
+        "dungeons-dragons",
+        "warhammer-fantasy-roleplay",
+        "vampire-the-masquerade",
+        "dune-adventures-in-the-imperium",
+        "animal-adventures",
+        "alien"
       ],
       "settings": {
         "title": "Shop by system",
@@ -105,7 +105,7 @@
           "type": "button",
           "settings": {
             "button_label": "Shop starter sets",
-            "button_link": "shopify://collections/roleplaying",
+            "button_link": "/collections/roleplaying?filter.p.m.rpg.product_kind=Quick+Start+%2F+Fast+Play+Rules",
             "button_style": "btn btn--primary"
           }
         }
