@@ -1673,3 +1673,6 @@ body .product-info .product-info__block.product-price { border-top: 1px solid va
 .product-info .advent-summary { margin: 4px 0 0; }
 .advent-bgg__link { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--ag-border-strong); }
 .advent-bgg__link:hover { color: var(--ag-blue); text-decoration-color: currentColor; }
+/* #11 Products per page in the toolbar (design .tb-pp) */
+.advent-tb-pp { align-items: center; gap: 8px; margin-inline-start: auto; margin-inline-end: 24px; font-size: 14px; color: var(--ag-ink-muted); white-space: nowrap; }
+.advent-tb-pp select { height: 36px; padding: 0 28px 0 10px; border: 1px solid var(--ag-border); border-radius: 6px; background-color: #fff; color: var(--ag-ink); font: inherit; font-size: 14px; }

@@ -40,3 +40,22 @@
     window.location.href = deptUrl[type.toLowerCase()] || `/collections/types?q=${encodeURIComponent(type)}`;
   }, true);
 })();
+
+/* BugHerd #11: products per page (48 / 96 / 200). Saved as a hidden cart attribute (underscore = not shown at checkout),
+   which main-collection-products.liquid reads when it paginates. Reloads on page 1 of the current filters and sort. */
+document.addEventListener('change', async (evt) => {
+  const select = evt.target.closest && evt.target.closest('.js-advent-per-page');
+  if (!select) return;
+  evt.stopPropagation();
+  select.disabled = true;
+  try {
+    await fetch(`${(window.Shopify && Shopify.routes && Shopify.routes.root) || '/'}cart/update.js`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ attributes: { _advent_per_page: select.value } })
+    });
+  } catch (e) { /* reload anyway */ }
+  const url = new URL(window.location.href);
+  url.searchParams.delete('page');
+  window.location.href = url.toString();
+}, true);
