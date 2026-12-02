@@ -64,7 +64,7 @@
     "input_button_border_radius": 10,
     "slider_show_arrows": "always",
     "slider_button_style": "btn--secondary",
-    "slider_items_per_nav": "slide",
+    "slider_items_per_nav": "page",
     "drawer_border_radius": 16,
     "overlay_border_radius": 10,
     "disclosure_toggle": "arrow",

@@ -1667,3 +1667,5 @@ body .product-info .product-info__block.product-price { border-top: 1px solid va
 .advent-fselect { height: 38px; width: 100%; border: 1px solid var(--ag-border-strong); border-radius: 6px; padding: 0 10px; font: inherit; font-size: 14px; background: #fff; color: var(--ag-ink); }
 /* #12 The first checkbox in each filter was clipped under the group title: give the list room above it */
 .main-products-grid__filters .filter__content > ul, .main-products-grid__filters .advent-fscroll { padding-top: 3px; }
+/* #1 No grey flash while the desktop mega menu's overlay fades out (advent-site.js adds the class for the fade) */
+.overlay.advent-nav-closing { background-color: transparent !important; }
