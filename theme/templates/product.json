@@ -1,30 +1,22 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {
-        "stick_on_scroll": true,
-        "select_first_variant": true,
-        "sticky_atc_panel": false,
-        "media_layout": "slider",
-        "media_size": "default",
-        "media_ratio": "1",
-        "media_crop": "none",
-        "enable_zoom": true,
-        "zoom_mode": "hover",
-        "media_arrows": "desktop",
-        "show_slide_count": false,
-        "media_thumbs": "always",
-        "thumb_ratio": "1",
-        "thumb_crop": "none",
-        "border_color": "#e3e7ec",
-        "bg_color": "#f6f8fa"
-      },
       "blocks": {
         "badges": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "{% render 'advent-card-badges', product: product, hide_heart: true %}"
+            "custom_liquid": "{% render 'advent-card-badges', product: product, hide_heart: true %}",
+            "variant_content": false
           }
         },
         "vendor": {
@@ -44,13 +36,22 @@
         "bgg": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "{% render 'advent-pdp-bgg', product: product %}"
+            "custom_liquid": "{% render 'advent-pdp-bgg', product: product %}",
+            "variant_content": false
+          }
+        },
+        "summary": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "{%- if product.metafields.custom.game_summary != blank -%}<p class=\"advent-summary\">{{ product.metafields.custom.game_summary.value | escape }}</p>{%- endif -%}",
+            "variant_content": false
           }
         },
         "expansion": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "{% render 'advent-pdp-expansion', product: product %}"
+            "custom_liquid": "{% render 'advent-pdp-expansion', product: product %}",
+            "variant_content": false
           }
         },
         "price": {
@@ -62,13 +63,15 @@
         "rrp": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "{% render 'advent-pdp-rrp', product: product %}"
+            "custom_liquid": "{% render 'advent-pdp-rrp', product: product %}",
+            "variant_content": false
           }
         },
         "availability": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "{% render 'advent-pdp-availability', product: product %}"
+            "custom_liquid": "{% render 'advent-pdp-availability', product: product %}",
+            "variant_content": false
           }
         },
         "buy": {
@@ -92,13 +95,15 @@
         "stats": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "{% render 'advent-pdp-stats', product: product %}"
+            "custom_liquid": "{% render 'advent-pdp-stats', product: product %}",
+            "variant_content": false
           }
         },
         "tags": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "{% render 'advent-pdp-tags', product: product %}"
+            "custom_liquid": "{% render 'advent-pdp-tags', product: product %}",
+            "variant_content": false
           }
         },
         "complementary": {
@@ -106,19 +111,21 @@
           "settings": {
             "heading": "You might also need...",
             "products_to_show": 5,
-            "layout": "slider"
+            "layout": "carousel"
           }
         },
         "delivery": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "{% render 'advent-pdp-delivery' %}"
+            "custom_liquid": "{% render 'advent-pdp-delivery' %}",
+            "variant_content": false
           }
         },
         "jumps": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "{% render 'advent-pdp-jumps', product: product %}"
+            "custom_liquid": "{% render 'advent-pdp-jumps', product: product %}",
+            "variant_content": false
           }
         },
         "delivery_acc": {
@@ -126,7 +133,9 @@
           "settings": {
             "heading": "Delivery & pickup",
             "icon": "none",
-            "text": "<p>We ship Australia-wide with Australia Post eParcel, tracked. Games are boxed and padded in recycled boxes and paper padding. We never use unpadded satchels.</p><p>In-stock games are dispatched in 1-3 business days. Games we order in from our supplier ship in 2-7 business days. Mixed orders are held and shipped together unless you ask us to split the order for a separate shipping charge.</p>"
+            "text": "<p>We ship Australia-wide with Australia Post eParcel, tracked. Games are boxed and padded in recycled boxes and paper padding. We never use unpadded satchels.</p><p>In-stock games are dispatched in 1-3 business days. Games we order in from our supplier ship in 2-7 business days. Mixed orders are held and shipped together unless you ask us to split the order for a separate shipping charge.</p>",
+            "page": "",
+            "open": false
           }
         },
         "returns_acc": {
@@ -134,13 +143,9 @@
           "settings": {
             "heading": "Returns & damaged games",
             "icon": "none",
-            "text": "<p><strong>Change of mind:</strong> let us know in writing within 7 days of delivery. The game must be unopened and in its original packaging, and we'll help you return it for a store credit (less all original and return shipping charges).</p><p><strong>Arrived damaged?</strong> Email us and we'll replace it, or give you a credit or refund.</p>"
-          }
-        },
-        "summary": {
-          "type": "custom-liquid",
-          "settings": {
-            "custom_liquid": "{%- if product.metafields.custom.game_summary != blank -%}<p class=\"advent-summary\">{{ product.metafields.custom.game_summary.value | escape }}</p>{%- endif -%}"
+            "text": "<p><strong>Change of mind:</strong> let us know in writing within 7 days of delivery. The game must be unopened and in its original packaging, and we'll help you return it for a store credit (less all original and return shipping charges).</p><p><strong>Arrived damaged?</strong> Email us and we'll replace it, or give you a credit or refund.</p>",
+            "page": "",
+            "open": false
           }
         }
       },
@@ -148,8 +153,8 @@
         "badges",
         "vendor",
         "title",
-        "summary",
         "bgg",
+        "summary",
         "expansion",
         "price",
         "rrp",
@@ -163,7 +168,35 @@
         "jumps",
         "delivery_acc",
         "returns_acc"
-      ]
+      ],
+      "settings": {
+        "stick_on_scroll": true,
+        "select_first_variant": true,
+        "sticky_atc_panel": false,
+        "sticky_atc_position": "end",
+        "sticky_atc_mobile": true,
+        "media_layout": "slider",
+        "media_size": "default",
+        "media_ratio": "1",
+        "media_crop": "none",
+        "enable_video_looping": false,
+        "enable_zoom": true,
+        "zoom_mode": "hover",
+        "enable_lightbox_mobile": false,
+        "hover_zoom": "large",
+        "stacked_scroll": "always",
+        "underline_active": true,
+        "media_arrows": "desktop",
+        "show_slide_count": false,
+        "media_thumbs": "always",
+        "lightbox_thumbnails": true,
+        "thumb_ratio": "1",
+        "thumb_crop": "none",
+        "border_color": "#e3e7ec",
+        "bg_color": "#f6f8fa",
+        "enable_media_grouping": false,
+        "media_grouping_option": "Color,Colour,Couleur,Farbe"
+      }
     },
     "details": {
       "type": "advent-product-details",
@@ -291,6 +324,9 @@
       ],
       "settings": {
         "image": "shopify://shop_images/story.jpg",
+        "video_external": "",
+        "video_description": "",
+        "video_autoplay": false,
         "layout": "left",
         "image_fit": "cover",
         "media_width": 50,
