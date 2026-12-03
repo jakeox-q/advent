@@ -8,6 +8,7 @@
   Headings can use [title], [series], [system] and [size].
 {%- endcomment -%}
 {{ 'product.css' | asset_url | stylesheet_tag }}
+{{ 'featured-collection.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign source = section.settings.source
   assign row_products = blank
@@ -65,16 +66,36 @@
         </div>
         {%- if row_url != blank -%}<a class="link" href="{{ row_url }}">{{ 'advent.pdp.view_all' | t }}</a>{%- endif -%}
       </div>
-      <ul class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-theme gap-y-8 small-cards-mobile" role="list">
-        {%- assign rendered = 0 -%}
-        {%- for p in row_products -%}
-          {%- if p.id != product.id and rendered < 4 -%}
-            {%- assign rendered = rendered | plus: 1 -%}
-            <li>{% render 'product-card', product: p %}</li>
-          {%- endif -%}
-        {%- endfor -%}
-      </ul>
     </div>
+    {%- comment -%}Advent (BugHerd #52 #57): a swipeable row on mobile and desktop (Enterprise's carousel), so a game with
+      many expansions doesn't turn into a long block. Shows up to 12; arrows on desktop when there are more than fit.{%- endcomment -%}
+    <carousel-slider class="carousel block" inactive>
+      <div class="container relative featured-collection-products">
+        <div class="slider" id="slider-{{ section.id }}">
+          <ul class="slider__grid grid grid-flow-col auto-cols-2 small-cards-mobile sm:auto-cols-3 xl:auto-cols-4 gap-x-theme" role="list">
+            {%- assign rendered = 0 -%}
+            {%- for p in row_products -%}
+              {%- if p.id != product.id and rendered < 12 -%}
+                {%- assign rendered = rendered | plus: 1 -%}
+                <li class="slider__item">{% render 'product-card', product: p %}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+        {%- if settings.slider_show_arrows != 'never' -%}
+          <div class="slider-nav absolute top-middle end {% if settings.slider_show_arrows == 'hover' %}slider-nav--show-on-hover no-hover-hidden {% endif %}hidden md:block no-js-hidden">
+            <button type="button" class="slider-nav__btn tap-target btn {{ settings.slider_button_style }} has-ltr-icon" name="next" aria-controls="slider-{{ section.id }}">
+              <span class="visually-hidden">{{ 'general.slider.next' | t }}</span>
+              {% render 'icon-chevron-right' %}
+            </button>
+            <button type="button" class="slider-nav__btn tap-target btn {{ settings.slider_button_style }} has-ltr-icon" name="prev" aria-controls="slider-{{ section.id }}">
+              <span class="visually-hidden">{{ 'general.slider.previous' | t }}</span>
+              {% render 'icon-chevron-left' %}
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    </carousel-slider>
   </div>
 {%- endif -%}
 {% schema %}

@@ -1691,3 +1691,13 @@ custom-pagination[data-layout="list"] .card .card__quick-add { padding-right: 24
 .advent-slider__readout { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--ag-ink); }
 .advent-players__solo { margin-top: 10px; height: 34px; padding: 0 14px; border: 1px solid var(--ag-border-strong); border-radius: 6px; background: #fff; font-size: 14px; color: var(--ag-ink); cursor: pointer; }
 .advent-players__solo[aria-pressed="true"] { background: var(--ag-blue); border-color: var(--ag-blue); color: #fff; }
+/* Mobile menu drawer: white with ink text, like the desktop dropdowns (the header's blue colours were carrying into it) */
+@media (max-width: 768.98px) {
+  [id$="__header"] .main-menu__content,
+  [id$="__header"] .main-menu__content .main-nav__child {
+    --nav-child-bg-color: 255 255 255;
+    --nav-child-text-color: 22 33 58;
+    --nav-text-color: 22 33 58;
+    --nav-line-color: rgba(22 33 58 / 0.12);
+  }
+}
