@@ -32,7 +32,7 @@ Updated 3 December 2026. Owner in brackets.
 ## Apps and trials
 - [ ] Starshipit: 30-day trial from 1 Dec; Dean picks a plan (Starter is cheapest at his volume) (Dean)
 - [ ] ShipTuner (the $10 metro rate): check the trial end and plan (Dean)
-- [ ] Searchanise: trial only, not being used; uninstall and delete the "Advent build (Searchanise test)" theme #161269940416 so Dean isn't charged (Jake to confirm)
+- [ ] Searchanise: trial only, not being used. **After launch:** uninstall it and delete the "Advent build (Searchanise test)" theme #161269940416 so Dean isn't charged (Jake approved 3 Dec)
 
 ## After launch (tracked, not blocking)
 - [ ] Ben's sync tags `new-arrival`, `new-preorder`, `coming-soon`; then we switch Just Arrived / New to Preorder / Coming Soon to them (they use the old AShop categories until then)
