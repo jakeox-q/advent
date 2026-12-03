@@ -1,8 +1,8 @@
 Hey Ben, here are the items from Dean's BugHerd round that touch the middleware or the import. Numbers are the BugHerd task numbers.
 
-1. **Created dates (#3, #10, #13, #18, #29).** You mentioned the stock update webhooks reset them. This breaks Just Arrived, New to Preorder and the "Date, new to old" sort. What's the plan and timing?
+1. **Created dates and arrival dates (#3, #10, #29).** Every product (11,005) was created between 11:00 and 12:00 on 30 Nov, during the import, and Shopify won't let anyone backdate a created date. So "Date, new to old" is just the order the import ran in (Rome & Roll, Catapult Feud and Barenpark were created last, so they show first). Could the re-import create products oldest first, by Dean's original "date added", so the newest products are created last? Also, `advent.arrived_at` is 30 Nov 2026 (the import date) on 9,459 products, including out-of-stock ones like Barenpark. Can it hold the real date the item last came into stock, or stay empty? (Just Arrived and New to Preorder no longer depend on dates: they now use Dean's old AShop categories, 4554354 and 4560837, as Coming Soon already did with 4566077. Please confirm the sync keeps Ashop Category IDs up to date when Dean changes them in AShop.)
 
-2. **Preorders before release date (#4).** Namiji and Braided Skies (street date 4 Dec) came through as `in_stock` once Dean had stock, so they look ready to ship. `advent.release_date` is empty on every product. Can the middleware keep `availability_state` as `preorder` until the release date, and fill `advent.release_date`? Also, `advent.eta` stays set after stock arrives. Can it be cleared on arrival?
+2. **Preorders before release date (#4).** Namiji and Braided Skies (street date 4 Dec) came through as `in_stock` because Dean entered his stock in AShop early, so on the data alone they are in stock. Holding them as preorders until the street date needs a release date: `advent.release_date` is empty on every product. Can the middleware fill it and keep `availability_state` as `preorder` until then? Also, `advent.eta` stays set after stock arrives (Namiji still says "December 2026"). Can it be cleared on arrival? (Until then, Dean's workaround is to enter stock for embargoed games on the release day.)
 
 3. **Game type (#21, #26–32).** `bgg.type` is only on about 3,240 products (BGG's own subtype). Can the import write Dean's `derived_category` into `bgg.type` for Board Game, Card Game and Expansion products, with "Uncategorised" where there's no match?
 
@@ -18,4 +18,4 @@ Hey Ben, here are the items from Dean's BugHerd round that touch the middleware 
 
 9. **Heads-up, waiting on Dean:** if he wants one combined Board Games collection, we'll need the import to add a tag or field marking what should show in it (for example, everything buyable).
 
-10. **Videos (#58, #60).** Did the product videos come across in the migration? The descriptions look like the embedded videos were stripped. If the video links exist in the old data, can the import put them in a product field (for example a list of YouTube URLs) so the product page can show them where the design has a video slot?
+10. **Videos (#58, #60).** No action needed: videos did come across, in `bgg.videos` (1,674 products), and descriptions keep their YouTube embeds. Showing `bgg.videos` on the product page is theme work on our side.
