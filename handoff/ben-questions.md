@@ -17,3 +17,5 @@ Hey Ben, here are the items from Dean's BugHerd round that touch the middleware 
 8. **Order additions code.** Does the code email go out on every order with a preorder or supplier item? And does the addition refund shipping when the combined order passes $300?
 
 9. **Heads-up, waiting on Dean:** if he wants one combined Board Games collection, we'll need the import to add a tag or field marking what should show in it (for example, everything buyable).
+
+10. **Videos (#58, #60).** Did the product videos come across in the migration? The descriptions look like the embedded videos were stripped. If the video links exist in the old data, can the import put them in a product field (for example a list of YouTube URLs) so the product page can show them where the design has a video slot?
