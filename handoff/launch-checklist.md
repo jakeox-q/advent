@@ -5,7 +5,7 @@ Updated 3 December 2026. Owner in brackets.
 ## Before switching the domain
 - [ ] Fresh product re-import, created oldest first so "Date, new to old" is right (Ben)
 - [ ] Full order history imported (only 13 sample AS- orders, tagged `migration-test`, are in so far), then spot-check a customer login shows their past orders (Ben, then Jake)
-- [ ] Hold any Namiji / Braided Skies orders until their 4 Dec street date (Dean)
+- [ ] Pre-release games held as preorders until their street date: release date rule in the sync, and Namiji / Braided Skies set to 4 Dec now (Ben, see ben-questions.md item 2). Until that's live, Dean holds any orders for them.
 - [ ] Archive the 8 Shopify test orders in Starshipit (Orders > select all > Actions > Archive (will not re-import)): #1072, #1066, #1065, #1064, #1063, #1062-2, #1053-3, #1052-2 (Jake, check with Ben first)
 - [ ] Decide what happens to the middleware test orders in Shopify (#1059 to #1072, tagged `middleware-test-orders`) so they don't sit in Dean's order list (Ben / Dean)
 

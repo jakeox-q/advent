@@ -16,7 +16,19 @@ Hey Ben, here are the items from Dean's BugHerd round that touch the middleware 
    - **The 30-day removals** need something that runs daily. Can the middleware do that? If not, we can do it with Shopify Flow (free on his plan), provided the dates above are set correctly.
    - Once the tags are in place we switch the three collection conditions to them (a few minutes on our side).
 
-2. **Preorders before release date (#4).** Namiji and Braided Skies (street date 4 Dec) came through as `in_stock` because Dean entered his stock in AShop early, so on the data alone they are in stock. Holding them as preorders until the street date needs a release date: `advent.release_date` is empty on every product. Can the middleware fill it and keep `availability_state` as `preorder` until then? Also, `advent.eta` stays set after stock arrives (Namiji still says "December 2026"). Can it be cleared on arrival? (Until then, Dean's workaround is to enter stock for embargoed games on the release day.)
+2. **BEFORE LAUNCH: hold games as preorders until their street date (#4).** Namiji (Stonemaier edition, product 10396275998912) and Braided Skies (10396273901760) release on 4 Dec. Dean has stock in AShop, so the sync made them `in_stock` and they can be bought and shipped today. Stonemaier is strict about street dates.
+
+   **How the theme decides:** a product shows as a preorder (badge, "Preorder" label, Preorders collection) when `advent.availability_state` is `preorder` **or** it has the tag `preorder`. Either one overrides in-stock. If `advent.eta` is also set, it shows as "Coming soon · Expected <month>" instead.
+
+   **What the sync needs to do:**
+   1. **Release date:** read `advent.release_date` (date field, already defined, currently empty on every product). Fill it from the supplier feeds where they carry one, and never overwrite a date Dean has typed in Shopify with a blank.
+   2. **Before the date:** while `release_date` is after today (Sydney time), set `availability_state` = `preorder` and add the `preorder` tag, **even if there is stock**. Clear `advent.eta` once the stock is in hand, so it shows "Preorder", not "Expected December 2026".
+   3. **On the date:** a daily run just after midnight (Sydney) switches items whose release date has arrived and that have stock to `in_stock`, and removes the `preorder` tag.
+   4. **Orders:** orders containing a pre-release item should stay on hold, or tagged awaiting stock, until the release date, as the middleware already does for preorders. That way Dean (and Starshipit) don't ship them early.
+   5. **Now, for launch:** set `release_date` = 2026-12-04 on Namiji and Braided Skies, and run the rule so they show as preorders today.
+   6. **General:** clear `advent.eta` whenever an item arrives in stock (Namiji still says "December 2026").
+
+   (On our side we can show "Releases 4 December" on the product page from `release_date`, if you want it.)
 
 3. **Game type (#21, #26–32).** `bgg.type` is only on about 3,240 products (BGG's own subtype). Can the import write Dean's `derived_category` into `bgg.type` for Board Game, Card Game and Expansion products, with "Uncategorised" where there's no match?
 
