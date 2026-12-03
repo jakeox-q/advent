@@ -18,4 +18,4 @@ Hey Ben, here are the items from Dean's BugHerd round that touch the middleware 
 
 9. **Heads-up, waiting on Dean:** if he wants one combined Board Games collection, we'll need the import to add a tag or field marking what should show in it (for example, everything buyable).
 
-10. **Videos (#58, #60).** No action needed: videos did come across, in `bgg.videos` (1,674 products), and descriptions keep their YouTube embeds. Showing `bgg.videos` on the product page is theme work on our side.
+10. **Videos (#58, #60).** No action needed: videos did come across, in `bgg.videos` (1,674 products), and descriptions keep their YouTube embeds. They now show in "Watch before you buy" on the product page.

@@ -1,25 +1,96 @@
 {%- comment -%}
-  Advent: "Watch before you buy". Only shows when the product has video media (YouTube or Vimeo added to the product).
-  Each video's label comes from its alt text. The channel name is the part after " | " in the alt text, e.g. "How to play | Watch It Played".
+  Advent: "Watch before you buy".
+  Source 1 (BugHerd #60): the import's bgg.videos JSON list of {role, url, title, date}. Shown in role order: how to play
+  (instructional, howtoplay), overview (summary), spotlight (focus), review, playthrough, then any other role. Label = role, subline = video title, thumbnail from YouTube.
+  Source 2 (fallback): YouTube or Vimeo media added to the product; label from its alt text ("How to play | Channel").
 {%- endcomment -%}
-{%- assign videos = product.media | where: 'media_type', 'external_video' -%}
-{%- if videos.size > 0 -%}
+{%- liquid
+  assign list = product.metafields.bgg.videos.value
+  assign order = 'instructional,howtoplay,summary,focus,review,playthrough,unboxing,trailer,other' | split: ','
+  assign shown = 0
+-%}
+{%- capture advent_cards -%}
+  {%- if list != blank -%}
+    {%- for r in order -%}
+      {%- for v in list -%}
+        {%- liquid
+          assign role = v.role | default: 'other' | downcase
+          assign is_known = false
+          if order contains role
+            assign is_known = true
+          endif
+          if role != r
+            if r != 'other' or is_known
+              continue
+            endif
+          endif
+          if shown >= section.settings.limit
+            break
+          endif
+          assign url = v.url | default: ''
+          assign yt = ''
+          if url contains 'watch?v='
+            assign yt = url | split: 'watch?v=' | last | split: '&' | first
+          elsif url contains 'youtu.be/'
+            assign yt = url | split: 'youtu.be/' | last | split: '?' | first
+          elsif url contains '/embed/'
+            assign yt = url | split: '/embed/' | last | split: '?' | first
+          endif
+          if yt == ''
+            continue
+          endif
+          assign shown = shown | plus: 1
+          case role
+            when 'instructional', 'howtoplay'
+              assign label = 'How to play'
+            when 'summary'
+              assign label = 'Overview'
+            when 'focus'
+              assign label = 'Spotlight'
+            when 'review'
+              assign label = 'Review'
+            when 'playthrough'
+              assign label = 'Playthrough'
+            when 'unboxing'
+              assign label = 'Unboxing'
+            when 'trailer'
+              assign label = 'Trailer'
+            else
+              assign label = role | replace: '_', ' ' | capitalize
+          endcase
+        -%}
+        <a class="advent-video" href="https://www.youtube.com/watch?v={{ yt | escape }}" target="_blank" rel="noopener">
+          <span class="advent-video__thumb">
+            <img src="https://i.ytimg.com/vi/{{ yt | escape }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+            <span class="advent-video__play">{% render 'advent-icon', name: 'playf', size: 22 %}</span>
+          </span>
+          <strong>{{ label | escape }}</strong>
+          {%- if v.title != blank -%}<span>{{ v.title | escape }}</span>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if shown == 0 -%}
+    {%- assign videos = product.media | where: 'media_type', 'external_video' -%}
+    {%- for video in videos limit: section.settings.limit -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {%- assign label = video.alt | split: ' | ' -%}
+      <a class="advent-video" href="{{ video.external_id | prepend: 'https://www.youtube.com/watch?v=' }}" target="_blank" rel="noopener">
+        <span class="advent-video__thumb">
+          {{ video.preview_image | image_url: width: 720 | image_tag: loading: 'lazy', alt: '' }}
+          <span class="advent-video__play">{% render 'advent-icon', name: 'playf', size: 22 %}</span>
+        </span>
+        {%- if label[0] != blank -%}<strong>{{ label[0] | escape }}</strong>{%- endif -%}
+        {%- if label[1] != blank -%}<span>{{ label[1] | escape }}</span>{%- endif -%}
+      </a>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
   <div class="section" id="videos">
     <div class="container">
       <h2 class="advent-row-title">{{ section.settings.heading | escape }}</h2>
-      <div class="advent-videos">
-        {%- for video in videos limit: section.settings.limit -%}
-          {%- assign label = video.alt | split: ' | ' -%}
-          <a class="advent-video" href="{{ video.external_id | prepend: 'https://www.youtube.com/watch?v=' }}" target="_blank" rel="noopener">
-            <span class="advent-video__thumb">
-              {{ video.preview_image | image_url: width: 720 | image_tag: loading: 'lazy', alt: '' }}
-              <span class="advent-video__play">{% render 'advent-icon', name: 'playf', size: 22 %}</span>
-            </span>
-            {%- if label[0] != blank -%}<strong>{{ label[0] | escape }}</strong>{%- endif -%}
-            {%- if label[1] != blank -%}<span>{{ label[1] | escape }}</span>{%- endif -%}
-          </a>
-        {%- endfor -%}
-      </div>
+      <div class="advent-videos">{{ advent_cards }}</div>
     </div>
   </div>
 {%- endif -%}
