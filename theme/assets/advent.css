@@ -939,6 +939,12 @@ body { overflow-x: clip; }
 .advent-statbox span { font-size: 12px; line-height: 16px; color: var(--ag-ink-muted); }
 .advent-statbox strong { font-size: 16px; line-height: 22px; }
 @media (max-width: 899px) { .advent-statbox { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); } .advent-statbox > div:nth-child(3) { border-inline-start: 0; } .advent-statbox > div:nth-child(n+3) { border-top: 1px solid var(--ag-border); } }
+/* BugHerd #56: with 3 stats the 2x2 mobile grid left an empty cell, so 3 stats stay on one row; a single stat spans the box */
+@media (max-width: 899px) {
+  .advent-statbox:has(> div:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+  .advent-statbox:has(> div:nth-child(3):last-child) > div:nth-child(3) { border-inline-start: 1px solid var(--ag-border); border-top: 0; }
+  .advent-statbox > div:only-child { grid-column: 1 / -1; }
+}
 .advent-tagrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; font-size: 13px; }
 .advent-tagrow b { margin-inline-end: 2px; font-weight: 600; color: var(--ag-ink-muted); }
 .advent-pill { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border: 1px solid var(--ag-border); border-radius: 999px; background: var(--ag-surface-subtle); color: var(--ag-ink); font-size: 13px; text-decoration: none; }
