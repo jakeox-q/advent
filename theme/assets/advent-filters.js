@@ -29,7 +29,7 @@
   }, true);
 })();
 
-/* Advent: range controls from the design (BugHerd #19 #20 #23): Players (from-to with 1-6+ chips), Play time (stepped slider),
+/* Advent: range controls from the design (BugHerd #19 #20 #23): Players (1 to 8+ slider), Play time (stepped slider),
    Complexity (1-5 slider) and Youngest player (dropdown). They sit on top of the band filters Shopify already has
    (bgg.supports_players, playtime_band, weight_band, age_band): the hidden checkboxes stay in the form and the control ticks
    every band between its handles, so Shopify returns games in any of them. No app, no extra product data.
@@ -158,49 +158,31 @@
         submit(box.parentElement);
       }, (l, h) => (l === 0 && h === last ? 'Any' : (l === h ? stops[l].label : `${stops[l].label} to ${stops[h].label}`)), last);
     },
-    // Players: From/To boxes plus 1..6+ chips (6+ covers 6, 7, 8 and 9+), as in the design.
+    // Players (BugHerd #23 #33): a 1 to 8+ slider on each game's own player range. A game shows when its whole range fits
+    // between the handles: Min players and Max players both between them, so 2 to 2 = two-player only, 1 to 1 = solo only,
+    // and 2 to 4 leaves out a 4-8 game. 8+ leaves the top open (Max players isn't used).
     players(box, items) {
-      const chipOf = (label) => { const n = parseInt(label, 10); return n >= 6 ? 6 : n; };
-      const chips = [1, 2, 3, 4, 5, 6];
-      const chipItems = (c) => items.map((it, i) => (chipOf(it.label) === c ? i : -1)).filter((i) => i >= 0);
-      const on = items.filter((it) => it.input.checked).map((it) => chipOf(it.label));
-      let lo = on.length ? Math.min(...on) : null; let hi = on.length ? Math.max(...on) : null;
-      const label = (c) => (c === 6 ? '6+' : String(c));
-      box.innerHTML = `<div class="advent-players__rng"><label><input inputmode="numeric" aria-label="From" placeholder="Any" value="${lo ? label(lo) : ''}"></label><span>to</span><label><input inputmode="numeric" aria-label="To" placeholder="Any" value="${hi ? label(hi) : ''}"></label></div>
-        <div class="advent-players__chips" role="group" aria-label="Player count">${chips.map((c) => `<button type="button" data-c="${c}" aria-pressed="${lo !== null && c >= lo && c <= hi}">${label(c)}</button>`).join('')}</div>`;
-      // "Solo only" (BugHerd #33): games whose maximum is 1 player, via the hidden Max players filter.
-      const solo = box.parentElement.querySelector('.js-advent-solo');
-      if (solo) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'advent-players__solo';
-        btn.setAttribute('aria-pressed', String(solo.checked));
-        btn.textContent = 'Solo only';
-        btn.addEventListener('click', () => { solo.checked = !solo.checked; solo.dispatchEvent(new Event('input', { bubbles: true })); });
-        box.appendChild(btn);
-      }
-      const apply = () => {
-        items.forEach((it) => { it.input.checked = false; });
-        if (lo !== null) for (let c = lo; c <= hi; c += 1) chipItems(c).forEach((i) => { items[i].input.checked = true; });
-        submit(box.parentElement);
+      const maxItems = [...box.parentElement.querySelectorAll('.advent-range-max input')];
+      const last = 7; // stops 1..7 and 8+
+      const num = (el) => parseInt(el.value, 10);
+      const minOn = items.filter((it) => it.input.checked).map((it) => parseInt(it.label, 10));
+      const maxOn = maxItems.filter((el) => el.checked).map(num);
+      const lo = minOn.length ? Math.min(...minOn) - 1 : 0;
+      const hi = maxOn.length ? Math.min(Math.max(...maxOn), 8) - 1 : last;
+      const name = (i) => (i === last ? '8+' : String(i + 1));
+      const say = (l, h) => {
+        if (l === 0 && h === last) return 'Any';
+        if (h === last) return `${l + 1}+ players`;
+        if (l === h) return l === 0 ? 'Solo only' : `${l + 1} players only`;
+        return `${l + 1} to ${h + 1} players`;
       };
-      box.querySelectorAll('button[data-c]').forEach((btn) => btn.addEventListener('click', () => {
-        const c = +btn.dataset.c;
-        if (lo === null || lo !== hi) { lo = c; hi = c; } else if (c === lo) { lo = null; hi = null; } else { lo = Math.min(lo, c); hi = Math.max(hi, c); }
-        apply();
-      }));
-      const [from, to] = box.querySelectorAll('input');
-      const read = (v) => { const n = parseInt(v, 10); return Number.isNaN(n) ? null : Math.max(1, Math.min(6, n)); };
-      [from, to].forEach((el) => {
-        el.addEventListener('input', (e) => e.stopPropagation());
-        el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
-        el.addEventListener('change', (e) => {
-          e.stopPropagation();
-          let f = read(from.value); let t = read(to.value);
-          if (f === null && t === null) { lo = null; hi = null; } else { f = f || 1; t = t || 6; lo = Math.min(f, t); hi = Math.max(f, t); }
-          apply();
-        });
-      });
+      slider(box, [0, 1, 2, 3, 4, 5, 6, 7].map(name), Math.max(0, Math.min(lo, hi)), Math.max(0, hi), (l, h) => {
+        const open = h === last;
+        const L = l + 1; const H = h + 1;
+        items.forEach((it) => { const v = parseInt(it.label, 10); it.input.checked = l > 0 && v >= L && (open || v <= H); });
+        maxItems.forEach((el) => { const v = num(el); el.checked = !open && v >= L && v <= H; });
+        submit(box.parentElement);
+      }, say, last);
     },
     // Youngest player: a dropdown; choosing an age shows games playable from that age down (every band up to it).
     age(box, items) {
