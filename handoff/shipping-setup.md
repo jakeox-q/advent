@@ -93,3 +93,9 @@
 - Checkout rechecked: 2000 shows Local pickup + Sydney Metro ($10); 3000 (VIC) shows Local pickup + Standard shipping ($15). ShipTuner's rule still lists Order additions, which is harmless while the rate is inactive.
 - Note: the Markets shipping list sometimes showed Sydney Metro as "Inactive" when it was live (stale view). Reload the page before saving there, or a save could switch it off.
 - Help page FAQ ("Can I add items to an order that hasn't shipped?") and the live shipping policy ("Adding to an order") now describe the emailed code instead of the shipping option.
+
+## 3 December 2026: eParcel API connected in Starshipit
+- Jake entered the eParcel account number, API key and secret (Settings > Couriers > Australia Post). Lookup filled MLID SW2 and increment 3400000; settings saved. Credentials are not stored anywhere in this repo.
+- "Test to ensure it works" returned "The request failed authentication", but Lookup and "Load products from AusPost" both succeeded with the same credentials, so the key works. Starshipit's guide verifies by printing a label for a test order.
+- Product codes loaded: domestic 3D55 Parcel Post + Signature and 3J55 Express Post + Signature; international PTI7, PTI8, ECM8, ECD8. Starshipit ticked 3J55 (Express) as the domestic default and PTI8 internationally; the domestic default should probably be 3D55 (Parcel Post), waiting on Jake/Dean.
+- Next: one test label on a test order, deleted before any manifest (eParcel charges when shipments are manifested and lodged), to confirm label and tracking writeback.
