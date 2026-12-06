@@ -109,7 +109,6 @@
     },
     "hero_sale": {
       "type": "promo-grid",
-      "disabled": true,
       "blocks": {
         "big": {
           "type": "media",
@@ -192,6 +191,7 @@
         "arrived",
         "preorders"
       ],
+      "disabled": true,
       "settings": {
         "title": "",
         "heading_align": "text-start",
@@ -278,6 +278,7 @@
       ],
       "settings": {
         "title": "Find your next game",
+        "advent_subheading": "Browse by the way you like to play.",
         "heading_align": "text-start",
         "button_label": "",
         "button_link": "",
@@ -287,14 +288,14 @@
         "circle_image": false,
         "show_border": false,
         "color_scheme": "none",
-        "full_width": true,
-        "advent_subheading": "Browse by the way you like to play."
+        "full_width": true
       }
     },
     "just_arrived": {
       "type": "featured-collection",
       "settings": {
         "title": "Just arrived",
+        "advent_subheading": "Fresh off the truck and ready to ship from Sydney.",
         "heading_align": "text-start",
         "show_view_all": true,
         "collection": "just-arrived",
@@ -310,14 +311,14 @@
         "link_url": "",
         "button_label": "",
         "color_scheme": "none",
-        "button_style": "btn btn--secondary",
-        "advent_subheading": "Fresh off the truck and ready to ship from Sydney."
+        "button_style": "btn btn--secondary"
       }
     },
     "new_preorder": {
       "type": "featured-collection",
       "settings": {
         "title": "New to preorder",
+        "advent_subheading": "Charged now, shipped the day they land. Cancel any time before they leave our supplier.",
         "heading_align": "text-start",
         "show_view_all": true,
         "collection": "new-to-preorder",
@@ -333,14 +334,14 @@
         "link_url": "",
         "button_label": "",
         "color_scheme": "1",
-        "button_style": "btn btn--secondary",
-        "advent_subheading": "Charged now, shipped the day they land. Cancel any time before they leave our supplier."
+        "button_style": "btn btn--secondary"
       }
     },
     "coming_soon": {
       "type": "featured-collection",
       "settings": {
         "title": "Coming soon",
+        "advent_subheading": "On the way from our suppliers, with a due date. Preorder now to lock in your copy.",
         "heading_align": "text-start",
         "show_view_all": true,
         "collection": "coming-soon",
@@ -356,14 +357,15 @@
         "link_url": "",
         "button_label": "",
         "color_scheme": "none",
-        "button_style": "btn btn--secondary",
-        "advent_subheading": "On the way from our suppliers, with a due date. Preorder now to lock in your copy."
+        "button_style": "btn btn--secondary"
       }
     },
     "best_sellers": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
         "title": "Best sellers",
+        "advent_subheading": "The games our customers keep coming back for.",
         "heading_align": "text-start",
         "show_view_all": true,
         "collection": "best-sellers",
@@ -379,15 +381,15 @@
         "link_url": "",
         "button_label": "",
         "color_scheme": "none",
-        "button_style": "btn btn--secondary",
-        "advent_subheading": "The games our customers keep coming back for."
-      },
-      "disabled": true
+        "button_style": "btn btn--secondary"
+      }
     },
     "staff": {
       "type": "product-list",
+      "disabled": true,
       "settings": {
         "title": "Staff recommendations",
+        "advent_subheading": "What have we been playing this week?",
         "heading_align": "text-start",
         "view_all_url": "/collections/staff-picks",
         "product_list": [
@@ -407,10 +409,8 @@
         "link_url": "",
         "button_label": "",
         "color_scheme": "1",
-        "button_style": "btn btn--secondary",
-        "advent_subheading": "What have we been playing this week?"
-      },
-      "disabled": true
+        "button_style": "btn btn--secondary"
+      }
     },
     "beginners": {
       "type": "media-with-text",
@@ -704,7 +704,6 @@
     },
     "reviews": {
       "type": "testimonials",
-      "disabled": false,
       "blocks": {
         "fb0": {
           "type": "testimonial",
@@ -744,6 +743,8 @@
       ],
       "settings": {
         "heading": "What our customers say",
+        "advent_link_label": "Leave us a review",
+        "advent_link_url": "https://g.page/r/CTycGBNiao7oEBM/review",
         "show_quotes": false,
         "testimonial_size": "h6",
         "text_position": "justify-center",

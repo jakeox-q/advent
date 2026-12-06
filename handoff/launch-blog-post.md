@@ -44,7 +44,7 @@ Tap the heart on any game to add it to your wishlist, then share the list with f
 
 ## Tell me what you think
 
-A new site always has a few rough edges. If something doesn't look right, or you can't find a game you're after, please let me know. And if you'd like first word on new arrivals and preorders, sign up to the newsletter at the bottom of any page.
+A new site always has a few rough edges. If something doesn't look right, or you can't find a game you're after, please let me know. And if you've enjoyed shopping with us, I'd really appreciate a Google review: [leave us a review](https://g.page/r/CTycGBNiao7oEBM/review). And if you'd like first word on new arrivals and preorders, sign up to the newsletter at the bottom of any page.
 
 Thanks for sticking with Advent Games. Happy gaming!
 
