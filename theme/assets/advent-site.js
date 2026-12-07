@@ -59,3 +59,66 @@ document.addEventListener('change', async (evt) => {
   url.searchParams.delete('page');
   window.location.href = url.toString();
 }, true);
+
+/* Notify me (out-of-stock product page) -> Klaviyo back in stock. The form is Enterprise's product sign-up block
+   (a contact form). With script, the sign-up goes to Klaviyo's client API (public key only) for the selected variant,
+   and Klaviyo's Back in Stock flow emails the customer when stock returns. If Klaviyo refuses the variant (e.g. not yet
+   synced) or can't be reached, the form posts as before and Dean gets the request by email, so nothing is lost. */
+(() => {
+  const KLAVIYO_PUBLIC_KEY = 'UtTzjy';
+  const ENDPOINT = `https://a.klaviyo.com/client/back-in-stock-subscriptions?company_id=${KLAVIYO_PUBLIC_KEY}`;
+  const fallback = (form) => HTMLFormElement.prototype.submit.call(form);
+  const message = (form, ok, text) => {
+    let el = form.querySelector('.advent-bis-msg');
+    if (!el) {
+      el = document.createElement('div');
+      el.setAttribute('role', 'status');
+      form.appendChild(el);
+    }
+    el.className = `advent-bis-msg alert mt-4 ${ok ? 'bg-success-bg text-success-text' : 'bg-error-bg text-error-text'}`;
+    el.textContent = text;
+  };
+
+  document.addEventListener('submit', async (evt) => {
+    const form = evt.target;
+    if (!form || !form.closest || !form.closest('.product-signup')) return;
+    const email = form.querySelector('input[name="contact[email]"]');
+    const variant = form.querySelector('input[name="contact[Variant ID]"]');
+    if (!email || !variant || !variant.value || !email.value.trim()) return;
+    evt.preventDefault();
+    evt.stopPropagation();
+    const button = form.querySelector('button');
+    if (button) button.disabled = true;
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/vnd.api+json', Accept: 'application/vnd.api+json', revision: '2026-10-15' },
+        body: JSON.stringify({
+          data: {
+            type: 'back-in-stock-subscription',
+            attributes: {
+              channels: ['EMAIL'],
+              profile: { data: { type: 'profile', attributes: { email: email.value.trim() } } }
+            },
+            relationships: { variant: { data: { type: 'catalog-variant', id: `$shopify:::$default:::${variant.value}` } } }
+          }
+        })
+      });
+      if (res.ok) {
+        message(form, true, "Thanks. We'll email you as soon as it's back.");
+        email.value = '';
+      } else if (res.status === 400) {
+        let detail = '';
+        try { detail = ((await res.json()).errors || [])[0]?.detail || ''; } catch (e) { /* no body */ }
+        if (/email/i.test(detail)) message(form, false, 'Please check your email address.');
+        else fallback(form);
+      } else {
+        fallback(form);
+      }
+    } catch (e) {
+      fallback(form);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }, true);
+})();
