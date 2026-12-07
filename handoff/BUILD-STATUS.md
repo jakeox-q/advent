@@ -392,3 +392,9 @@ Built on "Advent menu icons (preview)" (#160970703040), checked there, then push
   - Klaviyo flow "Back In Stock Flow - Standard" is live: on sign-up, waits until the item is back, then sends "The wait is over!" from Advent Games <dean@adventgames.com.au> (template with product image, name and "View Product"). Back in stock settings: minimum 1 unit, notify all at once. Smart Sending off.
   - Tested: Potion Explosion (out of stock) sign-up through the real form, accepted by Klaviyo. A dummy profile bis-test@example.com exists from testing (subscribed to Potion Explosion); delete it in Klaviyo > Profiles if wanted.
   - Known gaps: Klaviyo goes by Shopify stock, so a game arriving before its street date notifies early (needs Ben's release-date rule), and a product that becomes orderable "from supplier" without Dean's stock going up won't notify.
+- **Klaviyo branded sending domain (7 Dec):** Klaviyo will soon skip flow emails without one (the back-in-stock email shows that warning). Set up as send.adventgames.com.au (Marketing, dynamic routing), waiting on DNS. Records for Ben:
+  - NS `send` → ns1.klaviyo.com, ns2.klaviyo.com, ns3.klaviyo.com, ns4.klaviyo.com
+  - TXT `@` → `klaviyo-site-verification=UtTzjy`
+  - Recommended as well (not listed by Klaviyo): TXT `_dmarc` → `v=DMARC1; p=none;` if the domain has no DMARC record yet.
+  - Then Klaviyo > Settings > Domains > Verify.
+  - 7 Dec check: nameservers still ns1/ns2.ashopcommerce.com; apex lookups (MX, TXT) came back NXDOMAIN while www resolved, so Ben should confirm Dean's mail (MX) records carry over in the switch.
