@@ -12,6 +12,7 @@ Updated 3 December 2026. Owner in brackets.
 ## Launch
 - [ ] DNS: point adventgames.com.au and www to Shopify, add both in Settings > Domains, set www.adventgames.com.au as primary (Ben)
 - [ ] Remove the storefront password: Online Store > Preferences (Jake / Dean)
+- [ ] **m.adventgames.com.au (old AShop mobile site, indexed in Google):** Ben adds DNS `m` CNAME → `shops.myshopify.com`; we add m.adventgames.com.au in Shopify Settings > Domains set to redirect to the primary domain. Shopify then 301s every m. URL to the same path on www, where Sophie's old-URL redirects take over. Check a few indexed m. URLs end on the right page; if AShop's mobile paths differ from desktop, add redirects for those patterns.
 - [ ] Redirects from the old site (pages and old images) (Sophie)
 - [ ] Quick check on the live domain: home, a collection with filters, a product, search dropdown, cart, checkout to the payment step, account login
 
